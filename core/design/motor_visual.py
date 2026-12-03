@@ -575,11 +575,11 @@ def _gerar_carrossel(img, W_full, H, dados):
             except Exception:
                 pass
             ctas_disponiveis = [
-                f"Quer o guia completo sobre isso? Comenta SABEDORIA abaixo que te envio no Direct",
-                f"Esse conteúdo tem um material completo. Comenta SABEDORIA e recebe o ebook '{titulo_pdf_cta}' no Direct.",
-                f"Aprofunde esse conhecimento. Comenta SABEDORIA abaixo e receba o material da semana no Direct.",
-                f"Quer aplicar isso na prática? Comenta SABEDORIA que te envio o guia completo agora",
-                f"O ebook '{titulo_pdf_cta}' está gratuito. Comenta SABEDORIA e receba no Direct."
+                f"Se você curtiu, comenta SABEDORIA — toda semana um novo e-book para sua evolução.",
+                f"Se você curtiu, comenta SABEDORIA e receba '{titulo_pdf_cta}' no Direct. Toda semana um novo e-book.",
+                f"Se você curtiu, comenta SABEDORIA abaixo — toda semana um novo e-book para blindar sua mente.",
+                f"Se você curtiu, comenta SABEDORIA que te envio no Direct. Novo e-book gratuito toda semana.",
+                f"Se você curtiu, comenta SABEDORIA e garanta '{titulo_pdf_cta}' no Direct — toda semana um novo e-book."
             ]
             linhas_cta = random.choice(ctas_disponiveis)
             slide_img = _gerar_slide_cta_carrossel(slide_bg.convert("RGB"), linhas_cta, estilo_sorteado)

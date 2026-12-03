@@ -551,8 +551,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
           Mostre que o material da semana "{titulo_pdf_tarde}" aprofunda e resolve exatamente essa questão de forma prática.
         
         - Slide 5 — CTA DIRETO CONTEXTUALIZADO (MÁXIMO 10 a 12 palavras):
-          Crie uma chamada final convidativa para direct usando a palavra-chave oficial do tema: '{cta_do_dia}' (em aspas simples).
-          O CTA deve ser: "Comente '{cta_do_dia}' no Direct para receber o material." ou equivalente de direct.
+          Crie uma chamada curta com micro-compromisso usando a palavra-chave oficial: '{cta_do_dia}' (em aspas simples).
+          Exemplo: "Curtiu? Comenta '{cta_do_dia}' e receba o e-book da semana."
 
         ═══════════════════════════════════════════════════
         REGRAS ABSOLUTAS DE ESCRITA:
@@ -567,7 +567,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         LEGENDA (3 a 4 linhas):
         - Fale de forma próxima sobre a transformação prática do material.
-        - Termine com: "Comente '{cta_do_dia}' no direct que te envio o link direto 👇"
+        - Termine adaptando ao tema da mensagem: "Se você curtiu, comenta '{cta_do_dia}' — toda semana um novo e-book para [benefício ligado à mensagem, ex: blindar sua mente / seu crescimento]. 👇"
 
         Responda APENAS em formato JSON válido (o array 'slides' DEVE ter entre 4 e 5 itens):
         {{
@@ -702,7 +702,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         - Fale de igual para igual, como um irmão ou amigo leal que não passa a mão na cabeça.
         - FOCAR ESTRITAMENTE NO TEMA DO DIA: Extraia a sabedoria de {detalhes_tema['nome']} sem citar nome de livro ou autor.
         - NÃO use pontos de exclamação no texto da tela.
-        - LEGENDA (2 a 4 linhas diretas): Aprofunde o raciocínio prático em linguagem direta e termine com uma pergunta curta de resposta rápida OU chamando para comentar 'SABEDORIA' (para receber o e-book gratuito no Direct). NÃO use hashtags.
+        - LEGENDA (2 a 4 linhas diretas): Aprofunde o raciocínio prático em linguagem direta e termine com uma pergunta curta de resposta rápida OU adaptando ao tema: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para [benefício conectado à mensagem]." NÃO use hashtags.
 
         Responda APENAS em formato JSON válido assim:
         {{
@@ -1062,7 +1062,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         LEGENDA (3 a 4 linhas):
         - Fale de forma proxima e madura sobre o beneficio do material.
-        - Termine com variacao do CTA: "Comente '{cta_do_dia}' que te envio no Direct"
+        - Termine adaptando ao tema da mensagem: "Se você curtiu, comenta '{cta_do_dia}' — toda semana um novo e-book para [beneficio ligado ao post, ex: blindar sua mente / seu crescimento / sua disciplina]."
         - NAO inclua hashtags.
 
         Responda APENAS em formato JSON valido:

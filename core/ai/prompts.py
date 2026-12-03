@@ -301,7 +301,7 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     Referência: "{referencia_cta}"
 
     REGRAS ABSOLUTAS DO CTA E DA CAPA:
-    1. PALAVRA-CHAVE OFICIAL ÚNICA DO PERFIL: Sempre que houver chamada para comentários/e-book/Direct, a palavra-chave é EXCLUSIVAMENTE 'SABEDORIA' (ex: "Comente 'SABEDORIA' que te envio o e-book no Direct 👇"). É TERMINANTEMENTE PROIBIDO inventar outras palavras como FOCO, MAPA, ROTINA, MENTE ou CONEXAO.
+    1. PALAVRA-CHAVE OFICIAL ÚNICA DO PERFIL: Sempre que houver chamada para comentários/e-book/Direct, a palavra-chave é EXCLUSIVAMENTE 'SABEDORIA'. Use o padrão de micro-compromisso adaptado ao tema do post: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para [benefício conectado à mensagem, ex: blindar sua mente / seu crescimento / sua disciplina]." É TERMINANTEMENTE PROIBIDO inventar outras palavras como FOCO, MAPA, ROTINA, MENTE ou CONEXAO.
     2. CAPA LIMPA DE ALTO IMPACTO (SLIDE 1): A frase do primeiro slide DEVE ser um gancho visceral de no MÁXIMO 5 a 8 PALAVRAS que quebre o scroll imediatamente.
     3. RECHEIO OBRIGATÓRIO (SLIDES 2 E 3): Nunca faça apenas perguntas. Entregue o diagnóstico e a solução/sabedoria antes de qualquer chamada.
     4. PROIBIDO CTA SECO: O CTA deve nascer como extensão natural do valor entregue.
