@@ -552,8 +552,10 @@ def _gerar_carrossel(img, W_full, H, dados):
     
 
     # Fontes maiores para garantir legibilidade no carrossel 1080x1080
-    font_capa, font_slides, _ = carregar_fontes(tamanho_display=86, tamanho_body=72, tamanho_detalhe=26, estilo=estilo_sorteado)
-    font_sub = carregar_fontes(tamanho_display=30, tamanho_body=30, tamanho_detalhe=30, estilo=estilo_sorteado)[0]
+    # Capa usa BebasNeue (alto impacto); slides internos usam Montserrat (leitura editorial limpa)
+    font_capa, _, _ = carregar_fontes(tamanho_display=84, tamanho_body=64, tamanho_detalhe=26, estilo="BebasNeue")
+    _, font_slides, _ = carregar_fontes(tamanho_display=64, tamanho_body=54, tamanho_detalhe=26, estilo="Montserrat")
+    font_sub = carregar_fontes(tamanho_display=28, tamanho_body=28, tamanho_detalhe=28, estilo="Montserrat")[0]
     
     for idx, texto in enumerate(slides_conteudo):
         x_offset = int(idx * step)
@@ -595,13 +597,13 @@ def _gerar_carrossel(img, W_full, H, dados):
             if os.path.exists(path_logo):
                 try:
                     logo_img = Image.open(path_logo)
-                    largura_desejada = 250
+                    largura_desejada = 120
                     aspect_ratio = logo_img.height / logo_img.width
                     altura_desejada = int(largura_desejada * aspect_ratio)
                     logo_redimensionado = logo_img.resize((largura_desejada, altura_desejada), Image.Resampling.LANCZOS).convert("RGBA")
 
                     x_pos = int((slide_W - largura_desejada) / 2)
-                    y_pos = int(slide_H - altura_desejada - 70)
+                    y_pos = int(slide_H - altura_desejada - 85) if idx == 0 else int(slide_H - altura_desejada - 35)
 
                     slide_rgba = slide_img.convert("RGBA")
                     slide_rgba.paste(logo_redimensionado, (x_pos, y_pos), logo_redimensionado)
@@ -613,7 +615,7 @@ def _gerar_carrossel(img, W_full, H, dados):
 
             if not logo_aplicado:
                 font_marca_serif, _, _ = carregar_fontes(50, 72, 26, estilo="BebasNeue")
-                desenhar_marca_dagua_ouro(draw, (slide_W/2, slide_H - 80), "GUSTAVO_8K_", font_marca_serif)
+                desenhar_marca_dagua_ouro(draw, (slide_W/2, slide_H - 80), "@CODIGODASABEDORIA.8", font_marca_serif)
 
             # Texto com degradê completo da marca via _adicionar_texto_degrade
             from core.media.pexels_story import PALETA_PADRAO_MARCA, _adicionar_texto_degrade
@@ -689,8 +691,19 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
     if not linhas_gancho:
         linhas_gancho = [gancho_txt]
 
-    y_gancho = 260
-    espaco_linhas_gancho = 16
+    y_gancho = 430
+    espaco_linhas_gancho = 18
+
+    # Faixa de contraste sutil atrás do gancho para leitura instantânea mesmo em fundos iluminados
+    alturas_g = []
+    for linha in linhas_gancho:
+        bb_g = draw_topo.textbbox((0, 0), linha, font=font_gancho)
+        alturas_g.append(bb_g[3] - bb_g[1])
+    total_h_g = sum(alturas_g) + espaco_linhas_gancho * (len(linhas_gancho) - 1)
+    draw_topo.rectangle(
+        [(0, y_gancho - 45), (W, y_gancho + total_h_g + 45)],
+        fill=(0, 0, 0, 115)
+    )
 
     for idx_linha, linha in enumerate(linhas_gancho):
         bb = draw_topo.textbbox((0, 0), linha, font=font_gancho)
@@ -733,7 +746,7 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
 
     if not logo_aplicado:
         font_marca, _, _ = carregar_fontes(44, 22, 22, estilo="BebasNeue")
-        desenhar_marca_dagua_ouro(draw_topo, (W // 2, H - 120), "GUSTAVO_8K_", font_marca)
+        desenhar_marca_dagua_ouro(draw_topo, (W // 2, H - 120), "@CODIGODASABEDORIA.8", font_marca)
 
     # ─────────────────────────────────────────────────────────────────
     # 2. BLOCO CENTRAL — PROBLEMA / DIAGNÓSTICO (NA CAMADA_PROBLEMA)
