@@ -1178,7 +1178,11 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         
         for tentativa in range(max_tentativas_por_chave):
             try:
-                resposta = client.models.generate_content(model="gemini-flash-latest", contents=prompt)
+                try:
+                    resposta = client.models.generate_content(model="gemini-flash-latest", contents=prompt)
+                except Exception as e_flash:
+                    logger.warning(f"⚠️ gemini-flash-latest falhou ({e_flash}). Tentando gemini-flash-lite-latest...")
+                    resposta = client.models.generate_content(model="gemini-flash-lite-latest", contents=prompt)
                 
                 # Extração e parse robusto
                 try:
