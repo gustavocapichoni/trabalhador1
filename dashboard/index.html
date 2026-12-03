@@ -193,57 +193,6 @@
                 </div>
             </div>
 
-            <!-- YOUTUBE -->
-            <div class="platform-header" style="margin-top:2.5rem">
-                <span class="platform-badge yt"><i data-lucide="youtube"></i> YouTube</span>
-                <hr>
-            </div>
-            <div class="metrics" id="yt-metrics">
-                <div class="mcard yt-card active-yt" id="card-yt-views" onclick="mudarMétricaYT('views', this)">
-                    <span class="active-indicator">Ativo</span>
-                    <div class="micon yt"><i data-lucide="play-circle"></i></div>
-                    <div><div class="mlabel">Views Totais</div><div class="mvalue" id="yt-views">--</div></div>
-                </div>
-                <div class="mcard yt-card" id="card-yt-likes" onclick="mudarMétricaYT('likes', this)">
-                    <span class="active-indicator">Ativo</span>
-                    <div class="micon yt"><i data-lucide="heart"></i></div>
-                    <div><div class="mlabel">Curtidas</div><div class="mvalue" id="yt-likes">--</div></div>
-                </div>
-                <div class="mcard yt-card" id="card-yt-comments" onclick="mudarMétricaYT('comments', this)">
-                    <span class="active-indicator">Ativo</span>
-                    <div class="micon eng"><i data-lucide="message-circle"></i></div>
-                    <div><div class="mlabel">Comentários</div><div class="mvalue" id="yt-comments">--</div></div>
-                </div>
-                <div class="mcard yt-card" id="card-yt-shares" onclick="mudarMétricaYT('shares', this)">
-                    <span class="active-indicator">Ativo</span>
-                    <div class="micon grn"><i data-lucide="share-2"></i></div>
-                    <div><div class="mlabel">Compartilhamentos</div><div class="mvalue" id="yt-shares">--</div></div>
-                </div>
-                <div class="mcard yt-card" id="card-yt-minutes" onclick="mudarMétricaYT('minutes', this)">
-                    <span class="active-indicator">Ativo</span>
-                    <div class="micon org"><i data-lucide="clock"></i></div>
-                    <div><div class="mlabel">Minutos Assistidos</div><div class="mvalue" id="yt-minutes">--</div></div>
-                </div>
-            </div>
-
-            <div class="charts-row single">
-                <div class="ccard yt-ccard">
-                    <div class="ccard-header">
-                        <h3 id="yt-chart-title">📈 Views por vídeo (YouTube)</h3>
-                    </div>
-                    <div class="chart-wrap"><canvas id="chart-yt-line"></canvas></div>
-                    <div class="zoom-controls">
-                        <button class="zbtn" onclick="alterarZoomYT(5)" title="Afastar (vídeos anteriores)">
-                            <i data-lucide="minus"></i>
-                        </button>
-                        <span class="zlabel" id="lbl-zoom-yt" style="font-size:0.78rem; color:var(--text-sec); display:flex; align-items:center; font-weight:600; padding:0 0.5rem;">Exibindo 15 vídeos</span>
-                        <button class="zbtn" onclick="alterarZoomYT(-5)" title="Aproximar (dia atual)">
-                            <i data-lucide="plus"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
         </div>
 
         <!-- ═══════ TAB: CIENTISTA DE DADOS ═══════ -->

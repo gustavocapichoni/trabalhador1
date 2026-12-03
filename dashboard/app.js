@@ -206,14 +206,8 @@ async function carregarTudo() {
             .filter(p => p.post_id)
             .sort((a, b) => new Date(b.data) - new Date(a.data));
 
-        // 5. Métricas YouTube
-        const ytSnap = await db.collection('metricas_posts_youtube').get();
-        metricasYT = {};
-        ytSnap.forEach(doc => { metricasYT[doc.id] = doc.data().metricas || {}; });
-
         // 6. Renders
         renderMetricasIG();
-        renderMetricasYT();
         renderFunilEstrategico();
         renderGraficos();
         renderPosts(filtroAtivo);
@@ -412,7 +406,6 @@ function renderMetricasYT() {
 // ── GRÁFICOS ─────────────────────────────────────────────
 function renderGraficos() {
     if (chartIGLine) chartIGLine.destroy();
-    if (chartYTLine) chartYTLine.destroy();
     if (chartFormatos) chartFormatos.destroy();
 
     // IG Line
@@ -450,40 +443,6 @@ function renderGraficos() {
             }]
         },
         options: chartOpts('#e1306c')
-    });
-
-    // YT Line
-    let postsYT = [...postsData].filter(p => p.video_id_yt).reverse();
-    const totalVideos = postsYT.length || 15;
-    ytZoomCount = Math.min(ytZoomCount, totalVideos);
-    postsYT = postsYT.slice(-ytZoomCount);
-
-    const lblYt = document.getElementById('lbl-zoom-yt');
-    if (lblYt) lblYt.innerText = ytZoomCount >= totalVideos ? 'Exibindo tudo' : `Exibindo ${ytZoomCount} vídeos`;
-
-    const ytDataMapeada = postsYT.map(p => {
-        const m = metricasYT[p.video_id_yt] || {};
-        if (ytMetricaAtiva === 'likes') return m.likes || 0;
-        if (ytMetricaAtiva === 'comments') return m.comments || 0;
-        if (ytMetricaAtiva === 'shares') return m.shares || 0;
-        if (ytMetricaAtiva === 'minutes') return Math.round(m.watch_time_minutes || m.estimated_minutes_watched || m.estimatedMinutesWatched || 0);
-        return m.views || 0;
-    });
-
-    chartYTLine = new Chart(document.getElementById('chart-yt-line'), {
-        type: 'line',
-        data: {
-            labels: postsYT.length ? postsYT.map(p => fmtData(p.data)) : ['Sem dados'],
-            datasets: [{
-                label: NOMES_METRICAS[ytMetricaAtiva] || ytMetricaAtiva,
-                data: ytDataMapeada.length ? ytDataMapeada : [0],
-                borderColor: '#ff1e1e',
-                backgroundColor: 'rgba(255,30,30,.08)',
-                borderWidth: 2.5, fill: true, tension: .4,
-                pointRadius: 4, pointHoverRadius: 7
-            }]
-        },
-        options: chartOpts('#ff1e1e')
     });
 
     // Donut Formatos
