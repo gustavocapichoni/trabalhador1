@@ -1178,7 +1178,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         
         for tentativa in range(max_tentativas_por_chave):
             try:
-                resposta = client.models.generate_content(model="gemini-3.6-flash", contents=prompt)
+                resposta = client.models.generate_content(model="gemini-flash-latest", contents=prompt)
                 
                 # Extração e parse robusto
                 try:
@@ -1209,7 +1209,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                     logger.error(f"❌ Falha ao obter resposta na chave {key_index + 1} após {max_tentativas_por_chave} tentativas.")
                     
     # Se sair do loop do Gemini, todas as chaves falharam.
-    logger.warning("⚠️ Gemini esgotado. Tentando GROQ (llama-3.3-70b)...")
+    logger.warning("⚠️ Gemini esgotado. Tentando GROQ (openai/gpt-oss-120b)...")
 
     # ─── FALLBACK 1: GROQ ───
     for groq_index, groq_key in enumerate(GROQ_KEYS):
@@ -1219,7 +1219,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
             groq_resp = _req.post(
                 "https://api.groq.com/openai/v1/chat/completions",
                 headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
-                json={"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "max_tokens": 4096, "temperature": 0.9},
+                json={"model": "openai/gpt-oss-120b", "messages": [{"role": "user", "content": prompt}], "max_tokens": 4096, "temperature": 0.9},
                 timeout=60
             )
             if groq_resp.status_code == 200:
