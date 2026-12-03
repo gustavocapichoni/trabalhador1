@@ -297,7 +297,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
             logger.info(f"📚 Histórico unificado do tema '{tema_escolhido}' carregado (todos os formatos).")
 
         # NOVO FLUXO: Lê diretamente o contexto mestre gerado pela IA Estrategista
-        recomendacoes_file = "analytics/dados/recomendacoes.json"
+        recomendacoes_file = "core/analytics/dados/recomendacoes.json"
         
         try:
             if os.path.exists(recomendacoes_file):

@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from loguru import logger
 
-MEMORIA_FILE = "analytics/dados/memoria_estrategica.json"
+MEMORIA_FILE = "core/analytics/dados/memoria_estrategica.json"
 AMOSTRA_MINIMA = 3           # Posts mínimos por grupo para considerar válido (otimizado para início rápido)
 DIFERENCA_MINIMA = 0.15      # 15% de diferença entre grupos A e B para confirmar
 CONFIANCA_CONFIRMACAO = 0.65 # Confiança mínima para marcar como "confirmada"

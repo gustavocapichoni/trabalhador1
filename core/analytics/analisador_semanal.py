@@ -10,8 +10,8 @@ sys.path.append(ROOT_DIR)
 from core.analytics.coletor import carregar_metricas
 from core.analytics.analisador import calcular_score
 
-METRICAS_FILE = "analytics/dados/metricas.json"
-RECOMENDACOES_SEMANAIS_FILE = "analytics/dados/recomendacoes_semanais.json"
+METRICAS_FILE = "core/analytics/dados/metricas.json"
+RECOMENDACOES_SEMANAIS_FILE = "core/analytics/dados/recomendacoes_semanais.json"
 
 def analisar_semana():
     """

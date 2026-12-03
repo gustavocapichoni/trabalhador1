@@ -17,7 +17,7 @@ IG_ACCOUNT_ID_1 = os.getenv("IG_ACCOUNT_ID")
 # Conta 2 (@codigo.da.sabedoria_)
 IG_ACCESS_TOKEN_2 = os.getenv("IG_ACCESS_TOKEN_9") or os.getenv("IG_ACCESS_TOKEN_2")
 IG_ACCOUNT_ID_2 = os.getenv("IG_ACCOUNT_ID_9") or os.getenv("IG_ACCOUNT_ID_2")
-METRICAS_FILE = "analytics/dados/metricas.json"  # mantido como fallback local
+METRICAS_FILE = "core/analytics/dados/metricas.json"  # mantido como fallback local
 
 def carregar_metricas_local():
     if os.path.exists(METRICAS_FILE):

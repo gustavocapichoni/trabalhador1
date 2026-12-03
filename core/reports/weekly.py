@@ -106,7 +106,7 @@ def carregar_historico_recente():
 
 def analisar_melhores_horarios():
     """Lê os dados de métricas locais e calcula os 6 horários com maior média de views e detalha formatos, temas e abordagens campeãs."""
-    metricas_file = "analytics/dados/metricas.json"
+    metricas_file = "core/analytics/dados/metricas.json"
     if not os.path.exists(metricas_file):
         return None
         
@@ -179,7 +179,7 @@ def analisar_melhores_horarios():
         return None
 
 def obter_top_posts_semanais():
-    metricas_file = "analytics/dados/metricas.json"
+    metricas_file = "core/analytics/dados/metricas.json"
     if not os.path.exists(metricas_file):
         return None
         

@@ -3,7 +3,7 @@ import json
 from datetime import datetime
 from loguru import logger
 
-METRICAS_FILE = "analytics/dados/metricas.json"
+METRICAS_FILE = "core/analytics/dados/metricas.json"
 
 def calcular_score(metricas, tipo_post="feed"):
     """

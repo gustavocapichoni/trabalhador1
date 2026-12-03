@@ -4,7 +4,7 @@ import requests
 import time
 from datetime import datetime, timezone
 
-RECOMENDACOES_FILE = "analytics/dados/recomendacoes.json"
+RECOMENDACOES_FILE = "core/analytics/dados/recomendacoes.json"
 
 # Pesos dos ciclos temporais (mantidos para o sistema matemático e para o Dashboard)
 PESOS_CICLO = {
