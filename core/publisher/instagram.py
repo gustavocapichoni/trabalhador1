@@ -151,6 +151,8 @@ def postar_no_instagram(tipo, midia, legenda, dry_run=False, access_token=None, 
     # 1. Story único / Teste
     # -------------------------------------------------------
     if tipo in ["story", "test"]:
+        if isinstance(midia, list):
+            midia = midia[0] if midia else ""
         if dry_run:
             logger.info(f"[DRY-RUN] Enviaria imagem {midia} e criaria o container.")
             return "DRY_RUN_ID"

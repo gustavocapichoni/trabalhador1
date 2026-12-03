@@ -22,21 +22,19 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 
 from core.config.settings import IG_ACCESS_TOKEN, IG_ACCOUNT_ID
 
-# Palavras-chave gerais ativas para disparar a resposta
+# Palavras-chave gerais ativas para disparar a resposta (oficial: SABEDORIA)
 PALAVRAS_CHAVE_PADRAO = [
-    "SABEDORIA", "FOCO", "LIBERDADE", "DISCIPLINA", "CLAREZA", "PAZ", "LIVRO", "PDF", "QUERO", "LINK", "EBOOK", "BAIXAR"
+    "SABEDORIA", "LIVRO", "PDF", "QUERO", "LINK", "EBOOK", "BAIXAR"
 ]
 
-# Variações de resposta — uma diferente a cada comentário respondido
+# Variações de resposta — todas avisam que precisa seguir a página para receber o link no Direct
 MENSAGENS_RESPOSTA = [
-    "Já te mandei no direct ✨ Espero que faça sentido pra você 🙏",
-    "Enviado no direct pra você 📩 Aproveita bem esse material!",
-    "Vai chegar no seu direct agora 🙌 Que bom que você pediu!",
-    "Te mandei lá no direct 💬 Qualquer dúvida é só falar!",
-    "Feito ✅ Chegou no seu direct. Boa leitura e bons insights!",
-    "Acabei de te enviar no direct 📖 Espero que abra novas perspectivas!",
-    "Pronto, foi pro seu direct 🤝 Esse material pode te surpreender!",
-    "Já enviado 📩 Fique de olho no seu direct. Valeu pela interação!",
+    "Já te enviei no Direct! ✨ Importante: para o link do e-book chegar certinho, você precisa estar seguindo a página @codigodasabedoria.8 🙌",
+    "Acabei de mandar no seu Direct 📩 Lembre-se de seguir o perfil @codigodasabedoria.8 para liberar o recebimento do link do e-book!",
+    "Foi pro seu Direct 🙌 Só garanta que já está seguindo a página @codigodasabedoria.8 — o envio do e-book só funciona para seguidores!",
+    "Enviado no Direct pra você 📖 Atenção: se você ainda não segue @codigodasabedoria.8, siga agora para conseguir receber o link por lá!",
+    "Pronto, disparado no Direct ✅ Lembrete: o link do e-book só é entregue para quem segue a página @codigodasabedoria.8 🤝",
+    "Te mandei lá no Direct 💬 Para receber o link completo do e-book sem erro, certifique-se de que já segue @codigodasabedoria.8 ✨",
 ]
 
 
@@ -232,41 +230,12 @@ def monitorar_e_responder_comentarios(palavras_chave: list[str] | None = None, l
     """
     base_palavras = list(palavras_chave) if palavras_chave else list(PALAVRAS_CHAVE_PADRAO)
     
-    # Tenta carregar a palavra-chave dinâmica do direct a partir do último PDF da semana
-    try:
-        dir_atual = os.path.dirname(os.path.abspath(__file__))
-        caminho_pdf = os.path.abspath(os.path.join(dir_atual, "..", "..", "gerador_pdf", "output", "ultimo_conteudo.json"))
-        if os.path.exists(caminho_pdf):
-            with open(caminho_pdf, "r", encoding="utf-8") as f:
-                dados_pdf = json.load(f)
-            titulo_pdf = dados_pdf.get("titulo_pdf", "").lower()
-            if titulo_pdf:
-                tema_pdf = "sabedoria"
-                if any(x in titulo_pdf for x in ["finance", "salário", "dinheiro", "riqueza", "economia", "riquezas", "pobre", "rico"]):
-                    tema_pdf = "liberdade"
-                elif any(x in titulo_pdf for x in ["hábito", "rotina", "disciplina", "ação", "foco", "atômicos"]):
-                    tema_pdf = "foco"
-                elif any(x in titulo_pdf for x in ["mente", "cérebro", "psicologia", "pensar", "mental", "pensamento"]):
-                    tema_pdf = "clareza"
-                elif any(x in titulo_pdf for x in ["relacionamento", "família", "amor", "laços", "pertencimento", "amizade"]):
-                    tema_pdf = "lacos"
-                
-                mapa_palavras = {
-                    "liberdade": "MAPA",
-                    "foco": "ROTINA",
-                    "clareza": "MENTE",
-                    "lacos": "CONEXAO",
-                    "sabedoria": "SABEDORIA"
-                }
-                palavra_dinamica = mapa_palavras.get(tema_pdf, "SABEDORIA")
-                if palavra_dinamica not in base_palavras:
-                    base_palavras.append(palavra_dinamica)
-                    logger.info(f"✨ Palavra-chave dinâmica da semana detectada e adicionada: {palavra_dinamica}")
-    except Exception as e:
-        logger.warning(f"⚠️ Erro leve ao ler último PDF no gerenciador de comentários: {e}")
+    # Palavra-chave oficial única do SendPulse: SABEDORIA
+    if "SABEDORIA" not in base_palavras:
+        base_palavras.append("SABEDORIA")
 
     palavras = [p.upper() for p in base_palavras]
-    logger.info(f"🔎 Iniciando monitoramento nas 2 contas com palavras-chave: {palavras}")
+    logger.info(f"🔎 Iniciando monitoramento em @codigodasabedoria.8 com palavras-chave: {palavras}")
 
     historico_respondidos = carregar_historico_respondidos()
 

@@ -509,34 +509,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
             except Exception as _e:
                 logger.warning(f"Erro ao carregar PDF para story_tarde: {_e}")
 
-        # Deduz palavra-chave de CTA dinamicamente baseada no tema do PDF ou título
-        tema_pdf = "sabedoria"
-        if os.path.exists(caminho_pdf_tarde):
-            try:
-                import json as _json
-                with open(caminho_pdf_tarde, "r", encoding="utf-8") as _f:
-                    _dados_pdf_tarde = _json.load(_f)
-                titulo_pdf_tarde = _dados_pdf_tarde.get("titulo_pdf", "Material da Semana")
-                tit_lower = titulo_pdf_tarde.lower()
-                if any(x in tit_lower for x in ["finance", "salário", "dinheiro", "riqueza", "economia", "riquezas", "pobre", "rico"]):
-                    tema_pdf = "liberdade"
-                elif any(x in tit_lower for x in ["hábito", "rotina", "disciplina", "ação", "foco", "atômicos"]):
-                    tema_pdf = "foco"
-                elif any(x in tit_lower for x in ["mente", "cérebro", "psicologia", "pensar", "mental", "pensamento"]):
-                    tema_pdf = "clareza"
-                elif any(x in tit_lower for x in ["relacionamento", "família", "amor", "laços", "pertencimento", "amizade"]):
-                    tema_pdf = "lacos"
-            except Exception as _e:
-                logger.warning(f"Erro ao deduzir palavra-chave do PDF para story_tarde: {_e}")
-
-        mapa_palavras = {
-            "liberdade": "MAPA",
-            "foco": "ROTINA",
-            "clareza": "MENTE",
-            "lacos": "CONEXAO",
-            "sabedoria": "SABEDORIA"
-        }
-        cta_do_dia = mapa_palavras.get(tema_pdf, "SABEDORIA")
+        # Palavra-chave oficial única do SendPulse para disparar o e-book no Direct
+        cta_do_dia = "SABEDORIA"
 
         prompt = f"""
         Você é um estrategista de conversão e comportamento humano, especialista em copywriting e funis no Instagram.
@@ -628,8 +602,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
           * Declaração de identidade: "Dois tipos de pessoa. Qual é você?"
         - PROIBIDO: títulos com "dicas", "aprenda a", "como fazer", "passos para", "top X".
 
-        2. SLIDES DE CONTEÚDO (entre 5 e 8 slides — o número exato deve variar livremente conforme a necessidade da mensagem):
-        - Cada slide: frase curtíssima e cirúrgica de no entre 10 e 15 palavras (ideal: entre 5 e 8). Sem rodeios.
+        2. SLIDES DE CONTEÚDO (entre 5 e 7 slides — enxuto, direto e de leitura rápida):
+        - Cada slide: frase curtíssima e cirúrgica de 5 a 10 palavras. Sem textão e sem rodeios.
         - PROIBIDO usar "..." em todo slide — use no máximo 1 vez por carrossel, somente quando criar tensão real.
         - A sequência dos slides deve seguir esta arquitetura narrativa FLUIDA:
 
@@ -688,7 +662,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         """
     elif tipo in ["reels", "reels_noite"]:
         prompt = f"""
-        Você é o mentor de sabedoria prática e alta retenção do perfil @codigo.da.sabedoria_.
+        Você é o mentor de sabedoria prática e alta retenção do perfil @codigodasabedoria.8.
         Sua missão é criar uma CENA ÚNICA DE ALTÍSSIMO IMPACTO para Reels/Shorts, que quebra o scroll nos primeiros 3 segundos.
 
         TEMA CENTRAL OBRIGATÓRIO DE HOJE:
@@ -728,7 +702,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         - Fale de igual para igual, como um irmão ou amigo leal que não passa a mão na cabeça.
         - FOCAR ESTRITAMENTE NO TEMA DO DIA: Extraia a sabedoria de {detalhes_tema['nome']} sem citar nome de livro ou autor.
         - NÃO use pontos de exclamação no texto da tela.
-        - LEGENDA (2 a 4 linhas diretas): Aprofunde o raciocínio prático de como solucionar esse problema na prática e termine com uma provocação reflexiva. NÃO use hashtags.
+        - LEGENDA (2 a 4 linhas diretas): Aprofunde o raciocínio prático em linguagem direta e termine com uma pergunta curta de resposta rápida OU chamando para comentar 'SABEDORIA' (para receber o e-book gratuito no Direct). NÃO use hashtags.
 
         Responda APENAS em formato JSON válido assim:
         {{
@@ -929,34 +903,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
             except Exception as e:
                 logger.warning(f"Erro ao obter titulo e solucao do PDF: {e}")
 
-        # Deduz palavra-chave de CTA dinamicamente baseada no tema do PDF ou título para reels_leads
-        tema_pdf = "sabedoria"
-        if os.path.exists(caminho_arquivo):
-            try:
-                import json as _json
-                with open(caminho_arquivo, "r", encoding="utf-8") as _f:
-                    _dados_pdf = _json.load(_f)
-                titulo_pdf_limpo = _dados_pdf.get("titulo_pdf", "Material Exclusivo")
-                tit_lower = titulo_pdf_limpo.lower()
-                if any(x in tit_lower for x in ["finance", "salário", "dinheiro", "riqueza", "economia", "riquezas", "pobre", "rico"]):
-                    tema_pdf = "liberdade"
-                elif any(x in tit_lower for x in ["hábito", "rotina", "disciplina", "ação", "foco", "atômicos"]):
-                    tema_pdf = "foco"
-                elif any(x in tit_lower for x in ["mente", "cérebro", "psicologia", "pensar", "mental", "pensamento"]):
-                    tema_pdf = "clareza"
-                elif any(x in tit_lower for x in ["relacionamento", "família", "amor", "laços", "pertencimento", "amizade"]):
-                    tema_pdf = "lacos"
-            except Exception as _e:
-                logger.warning(f"Erro ao deduzir palavra-chave do PDF para reels_leads: {_e}")
-
-        mapa_palavras = {
-            "liberdade": "MAPA",
-            "foco": "ROTINA",
-            "clareza": "MENTE",
-            "lacos": "CONEXAO",
-            "sabedoria": "SABEDORIA"
-        }
-        cta_do_dia = mapa_palavras.get(tema_pdf, "SABEDORIA")
+        # Palavra-chave oficial única do SendPulse para disparar o e-book no Direct
+        cta_do_dia = "SABEDORIA"
 
         # ── Rotação sequencial dos 5 pilares visuais de alta classe ───────────
         PILARES_VISUAIS_LEADS = [

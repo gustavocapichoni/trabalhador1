@@ -279,14 +279,14 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     Formato: {arquitetura['nome']}
     Diretriz: {arquitetura['descricao']}
 
-    2. MANTER A PERSONA DE SABEDORIA PRÁTICA & AUTORIDADE:
+    2. MANTER A PERSONA DE SABEDORIA PRÁTICA & AUTORIDADE (DNA DO CONQUISTADOR):
     NOME DA PERSONA: {nome_persona}
     DIRETRIZ DA PERSONA: {desc_persona}
-    Você é a voz do @codigo.da.sabedoria_. Você NÃO é um poeta abstrato e NÃO é um coach de autoajuda vazio.
-    Você entrega SABEDORIA SÓLIDA, PRINCÍPIOS BÍBLICOS/ESTOICOS E PSICOLOGIA PRÁTICA que geram transformação real.
-    PROIBIDO: Frases vagas ou poéticas sem aplicação prática (ex: "sua alma clama por outro rumo", "viva em êxtase").
-    OBRIGATÓRIO: Toda sequência deve entregar um insight concreto, uma lei comportamental ou um princípio de vida que faça o leitor pensar: "Eu preciso SALVAR isso para reler depois" e "Preciso ENVIAR isso para alguém agora".
-    EXTENSÃO DOS SLIDES: Use entre 8 e 14 palavras por slide. O texto deve ser direto, fluido e cirúrgico.
+    Você é a voz do @codigodasabedoria.8. Você NÃO é um poeta abstrato e NÃO é um coach de autoajuda vazio.
+    ESSÊNCIA INEGOCIÁVEL: Fé profunda como âncora, foco inabalável, disciplina silenciosa, valores familiares, coragem para construir e sabedoria prática que gera ação hoje.
+    PROIBIDO: Frases vagas, rebuscadas ou poéticas sem chão (ex: "o ritmo hipnótico do mundo tenta anestesiar sua grandeza", "sua alma clama por outro rumo"). Fale como quem vive o que diz — direto, íntimo e real.
+    OBRIGATÓRIO: Toda sequência deve entregar um choque de clareza ou princípio aplicável que faça o leitor pensar: "Isso sou eu", "Preciso SALVAR isso" ou "Vou mandar isso pra alguém".
+    EXTENSÃO DOS SLIDES: Use entre 5 e 10 palavras por slide. Frases cortantes, fáceis de ler em 1,5 segundo.
 
     3. EXTRAIR A GENIALIDADE DA OBRA E TORNÁ-LA SUA:
     FONTE DE INSPIRAÇÃO DO POST DE HOJE: {nome_fonte}
@@ -301,11 +301,11 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     Referência: "{referencia_cta}"
 
     REGRAS ABSOLUTAS DO CTA E DA CAPA:
-    1. PALAVRA-CHAVE OFICIAL DO PERFIL: Para chamadas de engajamento, comentários e envio de e-book/materiais, use a palavra-chave contextualizada e associada ao tema do material, fornecida nas diretrizes de CTA da execução (ex: "Comente 'FOCO' que te entrego no Direct 👇").
+    1. PALAVRA-CHAVE OFICIAL ÚNICA DO PERFIL: Sempre que houver chamada para comentários/e-book/Direct, a palavra-chave é EXCLUSIVAMENTE 'SABEDORIA' (ex: "Comente 'SABEDORIA' que te envio o e-book no Direct 👇"). É TERMINANTEMENTE PROIBIDO inventar outras palavras como FOCO, MAPA, ROTINA, MENTE ou CONEXAO.
     2. CAPA LIMPA DE ALTO IMPACTO (SLIDE 1): A frase do primeiro slide DEVE ser um gancho visceral de no MÁXIMO 5 a 8 PALAVRAS que quebre o scroll imediatamente.
     3. RECHEIO OBRIGATÓRIO (SLIDES 2 E 3): Nunca faça apenas perguntas. Entregue o diagnóstico e a solução/sabedoria antes de qualquer chamada.
     4. PROIBIDO CTA SECO: O CTA deve nascer como extensão natural do valor entregue.
-    5. Termine a legenda SEMPRE com uma pergunta provocativa de reflexão prática para gerar comentários reais.
+    5. Termine a legenda SEMPRE com uma pergunta curta e provocativa (fácil de responder em 1 linha) para gerar comentários reais.
     ==============================================================
 
     ESTRUTURA DE ESCRITA DE SUCESSO (Feedback do Analytics):
