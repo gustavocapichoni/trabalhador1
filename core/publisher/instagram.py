@@ -3,7 +3,7 @@ import time
 import os
 from loguru import logger
 
-from core.config.settings import IG_ACCESS_TOKEN, IG_ACCOUNT_ID, IG_ACCESS_TOKEN_2, IG_ACCOUNT_ID_2
+from core.config.settings import IG_ACCESS_TOKEN, IG_ACCOUNT_ID
 from core.publisher.uploader import upload_temporario, obter_urls_temporarias
 
 # ============================================================
