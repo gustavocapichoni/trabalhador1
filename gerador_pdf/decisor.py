@@ -11,7 +11,7 @@ import random
 
 # Raiz do repositório do bot (pasta pai do gerador_pdf)
 BOT_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-RECOMENDACOES_PATH = os.path.join(BOT_PATH, "analytics", "dados", "recomendacoes.json")
+RECOMENDACOES_PATH = os.path.join(BOT_PATH, "core", "analytics", "dados", "recomendacoes.json")
 
 sys.path.insert(0, BOT_PATH)
 

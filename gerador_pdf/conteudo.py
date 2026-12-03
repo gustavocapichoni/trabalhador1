@@ -165,16 +165,24 @@ def gerar_conteudo_pdf(briefing: dict) -> dict:
             
         try:
             print(f"[Conteudo] Tentando gerar conteúdo com GEMINI_API_KEY_{num_chave}...")
-            client_atual = genai.Client(api_key=chave_atual)
-            
-            response = client_atual.models.generate_content(
-                model="gemini-3.6-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    temperature=0.85,
-                    max_output_tokens=8192,
-                )
+            client_atual = genai.Client(api_key=chave_atual, http_options={'api_version': 'v1beta'})
+            gen_config = types.GenerateContentConfig(
+                temperature=0.85,
+                max_output_tokens=8192,
             )
+            try:
+                response = client_atual.models.generate_content(
+                    model="gemini-flash-latest",
+                    contents=prompt,
+                    config=gen_config
+                )
+            except Exception as e_flash:
+                print(f"⚠️ gemini-flash-latest falhou ({str(e_flash)[:80]}). Tentando gemini-flash-lite-latest...")
+                response = client_atual.models.generate_content(
+                    model="gemini-flash-lite-latest",
+                    contents=prompt,
+                    config=gen_config
+                )
 
             texto_resposta = response.text.strip()
 

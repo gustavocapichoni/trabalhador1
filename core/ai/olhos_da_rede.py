@@ -167,7 +167,7 @@ def gerar_contexto_mundo_real(dias=7, tema_especifico=None):
     logger.info("👁️ [Olhos da Rede] Contexto semanal não encontrado. Coletando ao vivo...")
     noticias = coletar_rss(dias=dias)
     trends = coletar_trends()
-    youtube = coletar_youtube(dias=dias, tema_especifico=tema_especifico)
+    youtube = []
     return _montar_texto_contexto(youtube, trends, noticias)
 
 
@@ -185,7 +185,7 @@ def coletar_e_salvar_semanal():
 
     noticias = coletar_rss(dias=7)
     trends = coletar_trends()
-    youtube = coletar_youtube(dias=7)
+    youtube = []
     contexto_texto = _montar_texto_contexto(youtube, trends, noticias)
 
     agora = datetime.now(timezone.utc)
