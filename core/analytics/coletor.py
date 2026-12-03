@@ -186,8 +186,7 @@ def buscar_metricas_api(post_id, tipo_post="feed"):
 def buscar_posts_recentes_api():
     """Busca os posts mais recentes diretamente dos dois perfis do Instagram (Centralizado)."""
     contas = [
-        {"token": IG_ACCESS_TOKEN_1, "id": IG_ACCOUNT_ID_1, "nome": "Conta 1"},
-        {"token": IG_ACCESS_TOKEN_2, "id": IG_ACCOUNT_ID_2, "nome": "Conta 2"}
+        {"token": IG_ACCESS_TOKEN_1, "id": IG_ACCOUNT_ID_1, "nome": "Conta 1"}
     ]
     posts_descobertos = []
     
@@ -239,8 +238,7 @@ def buscar_insights_conta_api():
     (Reach e Impressions de 28 dias, Profile Views e Follows diários acumulados).
     """
     contas = [
-        {"token": IG_ACCESS_TOKEN_1, "id": IG_ACCOUNT_ID_1},
-        {"token": IG_ACCESS_TOKEN_2, "id": IG_ACCOUNT_ID_2}
+        {"token": IG_ACCESS_TOKEN_1, "id": IG_ACCOUNT_ID_1}
     ]
     
     reach_total = 0

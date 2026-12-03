@@ -122,11 +122,7 @@ def apenas_coletar():
     Nenhuma recomendação nova é gerada. Roda todo dia às 4h."""
     print("=== [INGESTÃO DIÁRIA] Coletando métricas frescas da API do Instagram ===")
     metricas = rodar_coleta()
-    print("=== [INGESTÃO DIÁRIA] Coletando métricas frescas da API do YouTube ===")
-    try:
-        rodar_coleta_youtube()
-    except Exception as e:
-        print(f"⚠️ Coleta YouTube com erro (não crítico): {e}")
+    print("=== [INGESTÃO DIÁRIA] Coleta YouTube desativada (foco exclusivo no Instagram) ===")
     
     # Envia e-mail de notificação diária
     enviar_email_coleta_diaria(metricas)
@@ -215,10 +211,7 @@ def principal():
         # Comportamento legado: coleta + análise completa (mantida para compatibilidade)
         print("=== INICIANDO SISTEMA DE ANALYTICS CRUZADO E AUTO-AJUSTE ===")
         rodar_coleta()
-        try:
-            rodar_coleta_youtube()
-        except Exception as e:
-            print(f"⚠️ Coleta YouTube com erro (não crítico): {e}")
+        # Coleta YouTube desativada (foco exclusivo no Instagram)
         metricas = carregar_metricas_local()
         
         # Envia e-mail de notificação diária

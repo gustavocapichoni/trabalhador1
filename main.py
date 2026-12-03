@@ -12,8 +12,6 @@ from core.ai.gemini import gerar_conteudo_gemini
 from core.design.motor_visual import criar_arte
 from core.publisher.instagram import postar_no_instagram
 from core.publisher.email_notifier import enviar_email_notificacao
-from core.config.settings import POSTAR_NO_YOUTUBE
-from core.publisher.youtube import postar_no_youtube
 
 def registrar_postagem(tipo, tema, post_id, estilo, frase_visual="", legenda="", gancho_categoria="", tipo_cta="", duracao_video=0, subtema="", objetivo="", categoria_imagem="", categoria_musica="", tom_emocional="", estrutura_narrativa="", complexidade="", video_id_yt=""):
     from core.analytics.db import get_db
@@ -302,57 +300,7 @@ def main():
                 frase_visual = " | ".join(frase_visual)
 
         post_id = postar_no_instagram(args.type, midia, legenda, dry_run=args.dry_run)
-
-        # -------------------------------------------------------
-        # Postagem na segunda conta (@codigo.da.sabedoria_)
-        # -------------------------------------------------------
-        from core.config.settings import IG_ACCESS_TOKEN_2, IG_ACCOUNT_ID_2
-        if IG_ACCESS_TOKEN_2 and IG_ACCOUNT_ID_2:
-            try:
-                print("📲 Postando também na conta 2 (@codigo.da.sabedoria_)...")
-                post_id_2 = postar_no_instagram(
-                    args.type, midia, legenda, dry_run=args.dry_run,
-                    access_token=IG_ACCESS_TOKEN_2, account_id=IG_ACCOUNT_ID_2
-                )
-                if post_id_2:
-                    print(f"✅ Conta 2 publicada com sucesso! ID: {post_id_2}")
-            except Exception as e:
-                print(f"⚠️ Falha ao postar na conta 2 (conta 1 OK): {e}")
-        
         yt_video_id = ""
-        # Postagem opcional no YouTube Shorts para formatos de vídeo (reels_leads é exclusivo do Instagram)
-        if POSTAR_NO_YOUTUBE and args.type in ["reels", "pexels_story", "reels_noite", "pexels_story_noite", "reels_conquistador"] and isinstance(midia, str) and midia.endswith(".mp4"):
-            try:
-                # Carrega o áudio específico do YouTube
-                from core.media.reels import trocar_audio_video, garantir_audio_reels
-                caminho_yt_audio = garantir_audio_reels(pastas=[os.path.join("biblioteca_local", "musicas-youtube")])
-                
-                if caminho_yt_audio and os.path.exists(caminho_yt_audio):
-                    # Cria um vídeo temporário substituindo o áudio
-                    nome_saida_yt = midia.replace(".mp4", "_youtube.mp4")
-                    trocar_audio_video(midia, caminho_yt_audio, nome_saida_yt)
-                    arquivos_gerados.append(nome_saida_yt)  # Garante que será limpo depois
-                    caminho_video_envio = nome_saida_yt
-                else:
-                    print("⚠️ Nenhuma música encontrada na pasta musicas-youtube. Enviando vídeo original.")
-                    caminho_video_envio = midia
-
-                titulo_yt = conteudo.get("gancho") or conteudo.get("titulo") or conteudo.get("frase") or tema_escolhido
-                if isinstance(titulo_yt, list):
-                    titulo_yt = titulo_yt[0] if titulo_yt else tema_escolhido
-                
-                # Executa o upload do vídeo com áudio trocado
-                if not args.dry_run:
-                    yt_video_id = postar_no_youtube(
-                        caminho_video=caminho_video_envio,
-                        titulo=titulo_yt,
-                        descricao=legenda
-                    )
-                else:
-                    musica_yt = os.path.basename(caminho_yt_audio) if caminho_yt_audio else "original"
-                    print(f"⚠️ [DRY-RUN] Upload simulado para YouTube. Música: {musica_yt}")
-            except Exception as e:
-                print(f"⚠️ Erro ao postar no YouTube Shorts (continuando fluxo principal): {e}")
         
         if post_id:
             gancho_cat = conteudo.get("_gancho_categoria", "")

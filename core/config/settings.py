@@ -1,8 +1,8 @@
 import os
 from dotenv import load_dotenv
 
-# Carrega as variáveis do arquivo .env localmente, forçando sobrescrita
-load_dotenv(override=True)
+# Carrega as variáveis do arquivo .env localmente sem sobrescrever Secrets do ambiente
+load_dotenv(override=False)
 
 # ==========================================
 # CHAVES DE API - GEMINI (ROTAÇÃO)
@@ -50,22 +50,9 @@ ELEVENLABS_VOICE_ID_2 = os.getenv("ELEVENLABS_VOICE_ID_2", "CstacWqMhJQlnfLPxRG4
 IG_ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
 IG_ACCOUNT_ID = os.getenv("IG_ACCOUNT_ID")
 
-# Segunda conta (@codigo.da.sabedoria_)
-IG_ACCESS_TOKEN_2 = os.getenv("IG_ACCESS_TOKEN_2")
-IG_ACCOUNT_ID_2  = os.getenv("IG_ACCOUNT_ID_2")
-
-# Terceira variável — conta @codigo.da.sabedoria_ (token permanente)
-IG_ACCESS_TOKEN_9 = os.getenv("IG_ACCESS_TOKEN_9")
-IG_ACCOUNT_ID_9   = os.getenv("IG_ACCOUNT_ID_9")
-
 # ==========================================
 # CREDENCIAIS DE E-MAIL (SMTP)
 # ==========================================
 SMTP_EMAIL = os.getenv("SMTP_EMAIL")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 NOTIFY_EMAIL = os.getenv("NOTIFY_EMAIL")
-
-# ==========================================
-# CONFIGURAÇÃO DE REDES SOCIAIS ADICIONAIS
-# ==========================================
-POSTAR_NO_YOUTUBE = os.getenv("POSTAR_NO_YOUTUBE", "False").lower() in ("true", "1", "yes", "t")

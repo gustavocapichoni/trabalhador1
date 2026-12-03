@@ -31,7 +31,7 @@ jobs:
 
       - name: Executar Resposta Automática de Comentários
         env:
-          IG_ACCESS_TOKEN_9: ${{ secrets.IG_ACCESS_TOKEN_9 }}
-          IG_ACCOUNT_ID_9: ${{ secrets.IG_ACCOUNT_ID_9 }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
         run: |
           python core/publisher/gerenciador_comentarios.py
