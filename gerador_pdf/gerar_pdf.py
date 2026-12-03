@@ -169,9 +169,11 @@ def draw_image_cover(canvas, img_path, x, y, dest_w, dest_h, mask='auto'):
                      preserveAspectRatio=False, mask=mask)
     canvas.restoreState()
 
-def draw_page_gradient(canvas, color1=None, color2=None):
+def draw_page_gradient(canvas, color1="#22d3ee", color2="#3b82f6"):
+    c1 = get_color(color1 or "#22d3ee")
+    c2 = get_color(color2 or "#3b82f6")
     canvas.saveState()
-    canvas.linearGradient(0, 841.89, 0, 0, [get_color("#1A1818"), get_color("#1A1818")])
+    canvas.linearGradient(0, 841.89, 0, 0, [c1, c2])
     canvas.restoreState()
 
 def draw_gradient_round_rect(canvas, x, y, width, height, rx, ry, color1, color2, border_color=None):
@@ -564,7 +566,7 @@ def draw_page_1_content(canvas, doc):
             "Voce sente que esta perdendo os melhores anos da sua familia para a correria implacavel? O distanciamento invisivel transforma lares em abrigos de passagem."
         ]
     
-    draw_gradient_round_rect(canvas, c1_x, c1_y, col_w, grid_height, 18, 18, "#1e3a5f", "#111111", border_color="rgba(255,255,255,0.15)")
+    draw_gradient_round_rect(canvas, c1_x, c1_y, col_w, grid_height, 18, 18, "#22d3ee", "#3b82f6", border_color="rgba(255,255,255,0.15)")
     draw_card_decorations(canvas, "nevoa", c1_x, c1_y, col_w, grid_height)
     draw_text_in_rect(canvas, c1_title, c1_paragraphs, c1_x, c1_y, col_w, grid_height, title_font_size=18, body_font_size=10, has_highlight=True)
     
@@ -576,7 +578,7 @@ def draw_page_1_content(canvas, doc):
         "A verdadeira solucao nao esta em focar apenas em mais provisao material. A resposta exige uma atitude corajosa, simples e profunda: tempo de qualidade e intencionalidade.",
         "E preciso resgatar a presenca ativa e tecer novamente os fios que mantem o amor inabalavel."
     ]
-    draw_gradient_round_rect(canvas, c2_x, c2_y, double_col_w, row_h, 18, 18, "#1e3a5f", "#111111", border_color="rgba(255,255,255,0.15)")
+    draw_gradient_round_rect(canvas, c2_x, c2_y, double_col_w, row_h, 18, 18, "#c084fc", "#f472b6", border_color="rgba(255,255,255,0.15)")
     draw_card_decorations(canvas, "solucao", c2_x, c2_y, double_col_w, row_h)
     draw_text_in_rect(canvas, c2_title, c2_paragraphs, c2_x, c2_y, double_col_w, row_h, title_font_size=18, body_font_size=10)
     
@@ -587,7 +589,7 @@ def draw_page_1_content(canvas, doc):
     c3_paragraphs = [cards[2]["texto"]] if len(cards) > 2 else [
         "Onde antes reinava o silencio, a paz verdadeira se instaura, forjada no fogo das provacoes e guiada pela uniao."
     ]
-    draw_gradient_round_rect(canvas, c3_x, c3_y, col_w, row_h, 18, 18, "#1e3a5f", "#111111", border_color="rgba(255,255,255,0.15)")
+    draw_gradient_round_rect(canvas, c3_x, c3_y, col_w, row_h, 18, 18, "#818cf8", "#a855f7", border_color="rgba(255,255,255,0.15)")
     draw_card_decorations(canvas, "proposito", c3_x, c3_y, col_w, row_h)
     draw_text_in_rect(canvas, c3_title, c3_paragraphs, c3_x, c3_y, col_w, row_h, title_font_size=16, body_font_size=10)
     
@@ -604,7 +606,7 @@ def draw_page_1_content(canvas, doc):
             "O amor exige presenca no campo de batalha da rotina.",
             "\"Onde colocamos nosso tempo, ali ancoramos nosso coracao.\""
         ]
-    draw_gradient_round_rect(canvas, c4_x, c4_y, col_w, row_h, 18, 18, "#3b82f6", "#111111", border_color="rgba(255,255,255,0.15)")
+    draw_gradient_round_rect(canvas, c4_x, c4_y, col_w, row_h, 18, 18, "#3b82f6", "#4f46e5", border_color="rgba(255,255,255,0.15)")
     draw_text_in_rect(canvas, c4_title, c4_paragraphs, c4_x, c4_y, col_w, row_h, title_font_size=16, body_font_size=10, has_italic_box=True)
 
 # --- Callback Master de Planos de Fundo (Gradients Exatos da Web) ---
@@ -748,12 +750,18 @@ def draw_bg_capitulo(canvas, doc, idx_cap):
     has_image = img_path and os.path.exists(str(img_path))
     is_split = (idx_cap % 2 == 0)
 
+    # Paleta de gradientes por capítulo (referência gerador-de-pdf)
+    _CAP_GRADIENTS = [
+        ("#3b82f6", "#a855f7", "#bfdbfe"),
+        ("#a855f7", "#d946ef", "#f5d0fe"),
+        ("#d946ef", "#6366f1", "#f5d0fe"),
+        ("#6366f1", "#2563eb", "#c7d2fe"),
+    ]
+    g_c1, g_c2, g_sub = _CAP_GRADIENTS[idx_cap % len(_CAP_GRADIENTS)]
+
     if has_image and is_split:
         SPLIT_X = 258
-        canvas.saveState()
-        canvas.setFillColor(Color(0.10, 0.09, 0.09))
-        canvas.rect(0, 0, page_width, page_height, fill=1, stroke=0)
-        canvas.restoreState()
+        draw_page_gradient(canvas, g_c1, g_c2)
         try:
             draw_image_cover(canvas, img_path, 0, 0, SPLIT_X, page_height)
             canvas.saveState()
@@ -826,11 +834,8 @@ def draw_bg_capitulo(canvas, doc, idx_cap):
         canvas.restoreState()
         draw_chapter_header(canvas, f"CapÃ­tulo {cap_num}", cap_title, subtitle_color="#d4af37")
     else:
-        canvas.saveState()
-        canvas.setFillColor(Color(0.10, 0.09, 0.09))
-        canvas.rect(0, 0, page_width, page_height, fill=1, stroke=0)
-        canvas.restoreState()
-        draw_chapter_header(canvas, f"CapÃ­tulo {cap_num}", cap_title, subtitle_color="#d4af37")
+        draw_page_gradient(canvas, g_c1, g_c2)
+        draw_chapter_header(canvas, f"CapÃ­tulo {cap_num}", cap_title, subtitle_color=g_sub)
 
     draw_page_number(canvas, canvas.getPageNumber(), get_total_pages(doc))
 
@@ -842,7 +847,7 @@ def draw_bg_fechamento(canvas, doc):
     draw_page_number(canvas, canvas.getPageNumber(), get_total_pages(doc))
 
 def draw_bg_plano(canvas, doc):
-    draw_page_gradient(canvas, "#6366f1", "#141414")
+    draw_page_gradient(canvas, "#6366f1", "#2563eb")
     draw_page_number(canvas, canvas.getPageNumber(), get_total_pages(doc))
     
     # Custom badge plano de acao
