@@ -1174,7 +1174,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
     
     for key_index, current_key in enumerate(GEMINI_KEYS):
         logger.info(f"Tentando usar chave Gemini {key_index + 1}/{len(GEMINI_KEYS)}...")
-        client = genai.Client(api_key=current_key)
+        client = genai.Client(api_key=current_key, http_options={'api_version': 'v1beta'})
         
         for tentativa in range(max_tentativas_por_chave):
             try:
