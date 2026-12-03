@@ -186,7 +186,7 @@ def _montar_prompt_estrategista(bombaram, top_10, growth_medio, contexto_matemat
 
     bloco_hipoteses = hipoteses_validadas if hipoteses_validadas else "Nenhuma hipótese confirmada ainda."
 
-    return f"""Você é o Estrategista Chefe de Conteúdo da conta @gustavo_8k_ no Instagram.
+    return f"""Você é o Estrategista Chefe de Conteúdo da conta @codigodasabedoria.8 no Instagram.
 Nicho: desenvolvimento pessoal, mentalidade financeira, disciplina, espiritualidade, propósito de vida.
 Missão: analisar os dados reais da semana e gerar as RECOMENDAÇÕES ESTRATÉGICAS que vão guiar TODAS as postagens da próxima semana.
 
@@ -242,24 +242,26 @@ def _chamar_ia_estrategista(prompt):
     from core.config.settings import GEMINI_KEYS, GROQ_KEYS, OPENROUTER_KEY
 
     for idx, key in enumerate(GEMINI_KEYS):
-        try:
-            print(f"  🤖 Tentando Gemini (chave {idx + 1}/{len(GEMINI_KEYS)})...")
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={key}"
-            payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.7, "maxOutputTokens": 2048}}
-            resp = requests.post(url, json=payload, timeout=60)
-            if resp.status_code == 200:
-                texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                dados = _extrair_json_da_resposta(texto)
-                if dados:
-                    print("  ✅ Gemini: recomendações geradas com sucesso!")
-                    return dados
-            elif resp.status_code == 429:
-                print(f"  ⚠️ Gemini chave {idx + 1}: cota esgotada.")
-                time.sleep(2)
-            else:
-                print(f"  ⚠️ Gemini chave {idx + 1}: erro {resp.status_code} — {resp.text[:120]}")
-        except Exception as e:
-            print(f"  ⚠️ Gemini chave {idx + 1} falhou: {str(e)[:80]}")
+        for modelo in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+            try:
+                print(f"  🤖 Tentando Gemini {modelo} (chave {idx + 1}/{len(GEMINI_KEYS)})...")
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={key}"
+                payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.7, "maxOutputTokens": 2048}}
+                resp = requests.post(url, json=payload, timeout=60)
+                if resp.status_code == 200:
+                    texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    dados = _extrair_json_da_resposta(texto)
+                    if dados:
+                        print(f"  ✅ Gemini ({modelo}): recomendações geradas com sucesso!")
+                        return dados
+                elif resp.status_code == 429:
+                    print(f"  ⚠️ Gemini chave {idx + 1}: cota esgotada.")
+                    time.sleep(2)
+                    break
+                else:
+                    print(f"  ⚠️ Gemini {modelo} chave {idx + 1}: erro {resp.status_code} — {resp.text[:120]}")
+            except Exception as e:
+                print(f"  ⚠️ Gemini {modelo} chave {idx + 1} falhou: {str(e)[:80]}")
 
     for idx, key in enumerate(GROQ_KEYS):
         try:
@@ -267,7 +269,7 @@ def _chamar_ia_estrategista(prompt):
             resp = requests.post(
                 "https://api.groq.com/openai/v1/chat/completions",
                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                json={"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.7, "max_tokens": 2048},
+                json={"model": "openai/gpt-oss-120b", "messages": [{"role": "user", "content": prompt}], "temperature": 0.7, "max_tokens": 2048},
                 timeout=60
             )
             if resp.status_code == 200:

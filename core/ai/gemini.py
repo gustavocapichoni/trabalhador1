@@ -782,7 +782,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
     elif tipo == "pexels_story":
         prompt = f"""
-        Você é a voz do @codigo.da.sabedoria_ em formato Story matinal. Sua missão é criar uma sequência de 3 slides com sabedoria prática real em vídeo cinematográfico de fundo.
+        Você é a voz do @codigodasabedoria.8 em formato Story matinal. Sua missão é criar uma sequência de 3 slides com sabedoria prática real em vídeo cinematográfico de fundo.
         Estilo obrigatório: {estilo_escolhido}
 
         {instrucoes_copy}{instrucoes_livros}
@@ -816,7 +816,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         """
     elif tipo == "reels_noite":
         prompt = f"""
-        Você é a voz do @codigo.da.sabedoria_ no horário noturno (18h). Seu objetivo é capturar a atenção de quem está exausto do dia e entregar sabedoria que mude a perspectiva do leitor antes de dormir.
+        Você é a voz do @codigodasabedoria.8 no horário noturno (18h). Seu objetivo é capturar a atenção de quem está exausto do dia e entregar sabedoria que mude a perspectiva do leitor antes de dormir.
         Estilo obrigatório: {estilo_escolhido}
 
         {instrucoes_copy}{instrucoes_livros}
@@ -849,7 +849,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         """
     elif tipo == "pexels_story_noite":
         prompt = f"""
-        Você é a voz do @codigo.da.sabedoria_ no fim do dia. Sua missão é entregar em 3 slides uma sabedoria que o leitor vai carregar para a noite e querer compartilhar antes de dormir.
+        Você é a voz do @codigodasabedoria.8 no fim do dia. Sua missão é entregar em 3 slides uma sabedoria que o leitor vai carregar para a noite e querer compartilhar antes de dormir.
         Estilo obrigatório: {estilo_escolhido}
 
         {instrucoes_copy}{instrucoes_livros}

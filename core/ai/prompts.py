@@ -312,7 +312,7 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     - Estude as métricas de performance recentes no bloco abaixo. Identifique quais estilos e estruturas de copy (ex: diagnóstico cirúrgico, perguntas perturbadoras, alertas de perigo) estão trazendo os maiores scores de engajamento e salvamentos no perfil. Adapte a sua forma de escrever para focar nessa estrutura de sucesso!
 
     TENDÊNCIAS EM TEMPO REAL (Olhos da Rede):
-    - Leia as notícias da semana, os vídeos mais vistos no YouTube deste tema e as buscas no Google Trends descritas no bloco abaixo.
+    - Leia as notícias da semana e as buscas no Google Trends descritas no bloco abaixo.
     - FUSÃO OBRIGATÓRIA: Não use a Fonte de forma literal e acadêmica. Junte a lição da obra com o estilo de vida, luxo, poder ou comportamento atual (trazido pelos Olhos da Rede). Use cenários de vitória, negócios, palcos e lifestyle magnético para ilustrar a lição.
 
     DADOS DE PERFORMANCE E CONTEXTO ATUAL:

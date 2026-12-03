@@ -139,12 +139,8 @@ def rodar_ciclo(ciclo):
     print(f"=== [ANALYTICS] Iniciando ciclo {ciclo.upper()} ===")
 
     # 1. Garante que os dados do Firebase estao sincronizados localmente
-    print("Sincronizando metricas do Firebase (Instagram + YouTube)...")
+    print("Sincronizando metricas do Firebase (Instagram)...")
     rodar_coleta()
-    try:
-        rodar_coleta_youtube()
-    except Exception as e:
-        print(f"⚠️ Coleta YouTube com erro (não crítico): {e}")
     metricas = carregar_metricas_local()
 
     if not metricas or "posts" not in metricas or len(metricas["posts"]) == 0:
