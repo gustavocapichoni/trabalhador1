@@ -1,6 +1,15 @@
 {
-    "index_pilar_reels_leads": 1,
+    "ultimo_dia_cta": "2026-08-23",
+    "index_conquistador": 11,
+    "indice_gancho_conquistador": 46,
+    "index_tema_diario": 14,
+    "index_animacao_conquistador": 1,
+    "indice_arquitetura": 4,
+    "ultimo_hf_token_idx": 2,
+    "ultima_img_carrocel": "ChatGPT Image 25 de ago. de 2026, 17_58_28.png",
+    "ultimos_temas": [],
     "historico_midia": [
+        "unsplash_Tw8GCX5vYZA",
         "40965432",
         "34386839",
         "9902441",
@@ -499,50 +508,14 @@
         "6474962",
         "8860240",
         "31320447",
-        "6532325",
-        "6004322"
+        "6532325"
     ],
-    "index_palette_conquistador": 1,
-    "index_cta_dia": 1,
-    "historico_angulos": [
-        "Trabalho Focado (Cal Newport)",
-        "Mais Esperto que o Diabo (Napoleon Hill)",
-        "Resumo Filosófico (Princípio da Existência)",
-        "Os Segredos da Mente Milionária (T. Harv Eker)",
-        "Preconceito e os Ciclos de Ódio",
-        "A Vontade Herdada e a Imortalidade",
-        "A Relatividade da Justiça e a Crítica ao Autoritarismo",
-        "Malcolm X / Nelson Mandela",
-        "Pai Rico, Pai Pobre (Robert Kiyosaki)",
-        "O Poder do Hábito (Charles Duhigg)",
-        "Essencialismo (Greg McKeown)",
-        "O Conceito de Liberdade Existencial",
-        "Provérbios de Salomão",
-        "Pertencimento e Laços Afetivos",
-        "Marianne Williamson",
-        "A Arte da Guerra (Sun Tzu)",
-        "Blink (Malcolm Gladwell)",
-        "O Poder da Ação (Paulo Vieira)",
-        "Meditações (Marco Aurélio)",
-        "Princípios (Ray Dalio)",
-        "Os Sonhos e a Ambição como Sentido da Vida",
-        "Hábitos Atômicos (James Clear)"
-    ],
-    "index_mecanismo_reels_leads": 4,
-    "ultimos_temas": [],
-    "data_sentimento_do_dia": "2026-08-02",
-    "indice_gancho_conquistador": 46,
-    "index_palette_leads": 1,
-    "index_tema_diario": 14,
-    "index_animacao_conquistador": 1,
-    "ultimo_dia_cta": "2026-08-23",
-    "ultimo_hf_token_idx": 2,
     "tema_do_dia": "Princípios (Ray Dalio)",
-    "sentimento_do_dia": "desafio",
-    "index_plataforma_conquistador": 1,
+    "historico_angulos": [
+        "Pai Rico, Pai Pobre (Robert Kiyosaki)"
+    ],
     "historico_estilos": [
         "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')",
-        "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')",
         "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')",
         "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')",
         "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')",
@@ -565,25 +538,13 @@
         "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')",
         "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')",
         "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')",
-        "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')"
+        "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')",
+        "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')"
     ],
+    "indice_cta": 33,
+    "indice_gancho": 37,
     "data_tema_do_dia": "2026-12-04",
-    "historico_sentimentos": [
-        "plenitude",
-        "raiva",
-        "esperanca",
-        "sensualidade",
-        "afeto",
-        "ousadia",
-        "prazer",
-        "carinho",
-        "amor",
-        "desafio"
-    ],
-    "ultima_img_carrocel": "ChatGPT Image 25 de ago. de 2026, 17_58_28.png",
-    "indice_cta": 32,
-    "indice_arquitetura": 3,
-    "indice_gancho": 36,
+    "ultimo_carousel": 3,
     "fila_musicas_musicas-youtube": [
         "A Kiss For Amanda - DJ Williams.mp3",
         "I Got You - Anno Domini Beats.mp3",
@@ -606,7 +567,24 @@
         "Halfway In - Anno Domini Beats.mp3",
         "A Free Night in Bushwick - William Rosati.mp3"
     ],
-    "index_conquistador": 11,
+    "data_sentimento_do_dia": "2026-08-02",
+    "index_plataforma_conquistador": 1,
+    "index_pilar_reels_leads": 1,
+    "index_mecanismo_reels_leads": 4,
+    "historico_sentimentos": [
+        "raiva",
+        "esperanca",
+        "sensualidade",
+        "afeto",
+        "ousadia",
+        "prazer",
+        "carinho",
+        "amor",
+        "desafio",
+        "curiosidade"
+    ],
+    "sentimento_do_dia": "curiosidade",
+    "index_cta_dia": 1,
     "fila_musicas_musicas": [
         "4.MP3",
         "17.MP3",
@@ -675,5 +653,6 @@
         "jumadiharyanto07-faded-memories-218913.mp3",
         "9.MP3"
     ],
-    "ultimo_carousel": 3
+    "index_palette_conquistador": 1,
+    "index_palette_leads": 1
 }
