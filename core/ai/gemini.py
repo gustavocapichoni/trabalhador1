@@ -849,36 +849,41 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         """
     elif tipo == "pexels_story_noite":
         prompt = f"""
-        Você é a voz do @codigodasabedoria.8 no fim do dia. Sua missão é entregar em 3 slides uma sabedoria que o leitor vai carregar para a noite e querer compartilhar antes de dormir.
+        Você é a voz do @codigodasabedoria.8 no fim do dia. Sua missão é entregar em 3 slides uma sabedoria inédita que o leitor vai carregar para a noite e querer compartilhar antes de dormir.
         Estilo obrigatório: {estilo_escolhido}
+        {evitar_repeticao_msg}
 
         {instrucoes_copy}{instrucoes_livros}
 
-        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES NOTURNOS — tom sereno, denso e de alta profundidade:
+        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES NOTURNOS — tom sereno, denso, íntimo e INÉDITO (proibido repetir estruturas ou frases de noites anteriores):
 
-        - Slide 1 (GANCHO NOTURNO): Frase cortante de 5 a 8 palavras que captura o estado mental do fim do dia. Não uma pergunta genérica — uma declaração que toca diretamente no que o leitor viveu hoje.
-        - Slide 2 (ENSINAMENTO SERENO): Princípio prático de sabedoria de 6 a 9 palavras que reorienta a perspectiva do leitor para o descanso e o crescimento. Deve ter o valor de uma frase que o leitor quer salvar.
-        - Slide 3 (CTA DE SEGUIR): Uma chamada curta e direta de 5 a 8 palavras para o leitor seguir o perfil antes de dormir.
+        - Slide 1 (GANCHO NOTURNO): Frase cortante de 5 a 8 palavras que captura um conflito real do fim do dia (cansaço mental, silêncio, escolhas do dia, consciência tranquila). Não use pergunta genérica.
+        - Slide 2 (ENSINAMENTO SERENO): Princípio prático de sabedoria de 6 a 9 palavras que reorienta a perspectiva do leitor para o descanso e a clareza. Deve ter o valor de uma frase que o leitor quer salvar.
+        - Slide 3 (FECHAMENTO / CTA): Uma chamada curta e variada de 5 a 8 palavras — pode convidar para seguir o perfil OU chamar para comentar 'SABEDORIA' se quiser o e-book da semana. NUNCA use outra palavra-chave além de 'SABEDORIA'.
 
-        PEXELS QUERY — UM ÚNICO VÍDEO DE FUNDO NOTURNO PREMIUM:
-        Crie UMA ÚNICA query em inglês evocando elegância e reflexão noturna de alto nível:
-        - Exemplos: "luxury penthouse interior night city view window cinematic", "person looking out window night city lights contemplation 4k"
+        PEXELS QUERY — VARIE O CENÁRIO NOTURNO A CADA POST (ESCOLHA UM DIFERENTE DO ÚLTIMO):
+        Crie UMA ÚNICA query em inglês escolhendo um dos cenários abaixo conforme o tema:
+        - Estrada/movimento noturno: "car driving empty highway night city lights cinematic 4k"
+        - Mesa/estudo silencioso: "person writing notebook desk warm lamp night cozy 4k"
+        - Cidade sob chuva/luzes: "rainy city street neon reflections night cinematic 4k"
+        - Varanda/horizonte urbano: "luxury penthouse balcony night city skyline view 4k"
+        - Caminhada solitária: "man walking quiet urban street night warm lights 4k"
         - PROIBIDO: festas, bebidas, esportes ou ambientes diurnos.
 
         LEGENDA:
-        - Máximo 3 linhas. Tom de mentor próximo que fala de igual para igual. SEM HASHTAGS.
+        - Máximo 3 linhas. Tom de mentor próximo que fala de igual para igual. Se mencionar o e-book, use EXCLUSIVAMENTE: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para sua evolução." SEM HASHTAGS.
 
         Responda APENAS em formato JSON válido assim (EXATAMENTE 3 SLIDES):
         {{
           "slides": [
             "Slide 1 (Gancho noturno visceral - 5 a 8 palavras)",
             "Slide 2 (Ensinamento sereno e prático - 6 a 9 palavras)",
-            "Siga o perfil para mais reflexões."
+            "Slide 3 (Convite curto para seguir ou comentar 'SABEDORIA')"
           ],
           "pexels_queries": [
-            "person looking out window night city lights contemplation 4k"
+            "rainy city street neon reflections night cinematic 4k"
           ],
-          "legenda": "Sua legenda noturna de mentor próximo sem hashtags"
+          "legenda": "Sua legenda noturna inédita sem hashtags"
         }}
         """
 
