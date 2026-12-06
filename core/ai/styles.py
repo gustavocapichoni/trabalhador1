@@ -185,8 +185,8 @@ ARQUITETURAS_NARRATIVAS = [
         "descricao": "Faça uma série de perguntas e vá guiando o leitor passo a passo para desmascarar as próprias desculpas, revelando que ele já tem o poder que procura."
     },
     {
-        "nome": "Metáfora de Alta Frequência",
-        "descricao": "Use uma analogia de poder e magnitude (como a aerodinâmica de um jato, a precisão de um atirador, a gravidade de um planeta) para explicar a mentalidade vencedora de forma puramente visual e eletrizante."
+        "nome": "Verdade Direta",
+        "descricao": "Frases curtas e sem rodeios sobre disciplina, consistência e escolhas reais do dia a dia. Nada de metáforas complicadas."
     },
     {
         "nome": "Confronto de Autoridade",
@@ -267,6 +267,7 @@ REGRAS ABSOLUTAS DE COPY (violá-las é inaceitável):
 - "O sucesso é para quem corre atrás", "A vida é uma jornada"
 - "Faça acontecer", "Você tem o poder", "Hoje é o dia"
 - NUNCA use tom professoral, arrogante ou palavras artificiais de auto-promoção (ex: "Poucos sabem disso..."). Fale de igual para igual.
+- PROIBIDO "filosofês" ou palavras rebuscadas que ninguém fala no dia a dia (ex: "arquitetura interna", "ruído público", "terreno invisível", "estagnação espiritual", "ritmo hipnótico", "estruturas opressivas"). Escreva simples e direto, como "A consistência bate o talento todos os dias".
 - Você tem total liberdade para citar livros, filósofos, teorias e autores para dar peso de autoridade à mensagem.
 
 ✅ OBRIGATÓRIO — o tom cirúrgico e atraente:

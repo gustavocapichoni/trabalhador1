@@ -130,17 +130,9 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
         slides_val = list(dados["slides"])
         if tipo in ["pexels_story", "pexels_story_noite"]:
             while len(slides_val) < 3:
-                slides_val.append("...")
+                slides_val.append("Faça no escuro o que vai te destacar no claro.")
             if len(slides_val) > 3:
                 slides_val = slides_val[:3]
-
-            ctas_follow = [
-                "Siga o perfil para não perder os próximos.\nSabedoria diária.",
-                "Quem chegou até aqui já está à frente.\nSiga para continuar crescendo.",
-                "Acompanhe o perfil para a próxima reflexão.\nNovos posts todos os dias.",
-                "Salva esse vídeo para não esquecer.\nSiga o perfil."
-            ]
-            slides_val[2] = random.choice(ctas_follow)
             dados["slides"] = slides_val
 
     # ── Truncador de segurança para imagens estáticas ──
@@ -746,30 +738,32 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         Declare. Afirme. Construa com palavras.
 
         REGRAS DE ESTILO OBRIGATÓRIAS:
-        - Tom: denso, intimo, real — como uma conversa entre pessoas que se respeitam
-        - Cada slide deve ter MÁXIMO de 5 a 8 palavras. Frases cortantes e diretas.
+        - Tom: denso, intimo, real e simples — como uma conversa direta entre pessoas que se respeitam
+        - Cada slide deve ter MÁXIMO de 5 a 8 palavras. Frases curtas, diretas e fáceis de entender em 1 segundo.
         - PROIBIDO frases de autoajuda vazias (ex: "acredite em voce", "seja sua melhor versao")
+        - PROIBIDO "filosofês" ou palavras rebuscadas de robô (ex: "arquitetura interna", "ruído público", "terreno invisível", "estagnação espiritual")
         - PROIBIDO qualquer CTA, convite para seguir, convite invisivel ou pergunta reflexiva
         - PROIBIDO ponto de exclamação
         - PROIBIDO "..." automatico — use no maximo 1 vez por sequencia, somente quando criar tensao real
-        - O arco narrativo deve ter coerencia: Slide 1 = Declaracao, Slide 2 = Valor vivido, Slide 3 = Fechamento firme
+        - O arco narrativo deve ter coerencia: Slide 1 = Declaracao direta, Slide 2 = Valor vivido na prática, Slide 3 = Fechamento firme que dá vontade de salvar
 
         EXEMPLOS DE TOM (nao copie — inspire-se):
-        - "Nao persigo o sucesso. Construo quem merece."
+        - "A consistência bate o talento todos os dias."
+        - "Não espere as condições perfeitas."
+        - "Faça no escuro o que vai te destacar no claro."
         - "Minha liberdade e fidelidade aos meus valores."
-        - "Fe e agir antes de ver acontecer."
 
         UNIVERSO VISUAL OBRIGATÓRIO:
-        Queries em inglês evocando a estética de Solidão Urbana Contemporânea: cidades grandes à noite, arranha-céus, luzes urbanas vibrantes, iluminação dourada/âmbar, atmosfera 35mm.
-        PROIBIDO: cenas de estádio de futebol, lutas, festas com bebidas, deserto ou praia diurna.
-        (ex: contemporary urban solitude night city lights 35mm, modern skyscraper rooftop night golden light, city lights reflections wet street 4k)
+        Queries em inglês evocando atmosfera limpa, serena e cinematográfica: montanhas com neblina, chuva, tempestade à noite, estradas vazias ou horizonte urbano noturno limpo.
+        PROIBIDO: cenas de estádio de futebol, lutas, festas com bebidas, trânsito caótico ou textos/placas chamativas.
+        (ex: misty mountain forest moody dark cinematic 4k, lightning storm dark sky atmospheric 4k, empty highway night rain reflections cinematic 4k)
 
         Responda APENAS em formato JSON valido assim (EXATAMENTE 3 SLIDES):
         {{
           "pexels_queries": [
-            "contemporary urban solitude night city lights 35mm",
-            "modern skyscraper rooftop night golden light cinematic",
-            "city lights reflections wet street 4k"
+            "misty mountain forest moody dark cinematic 4k",
+            "foggy pine forest atmospheric nature 4k",
+            "lightning storm dark sky atmospheric 4k"
           ],
           "slides": [
             "Texto do Slide 1 (Declaracao curta - 5 a 8 palavras)",
@@ -787,31 +781,31 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         {instrucoes_copy}{instrucoes_livros}
 
-        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES RÁPIDOS E DE ALTO VALOR:
+        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES CONECTADOS, DIRETOS E HUMANOS:
 
-        - Slide 1 (GANCHO DE PARADA): Frase visceral e cortante de 5 a 8 palavras que quebra o piloto automático do leitor. Baseada em contraste, declaração ousada ou princípio de sabedoria. PROIBIDO perguntas fracas.
-        - Slide 2 (PRINCÍPIO PRÁTICO): Entregue um ensinamento real e aplicável de 6 a 9 palavras — não outra pergunta. O leitor deve pensar: "Quero salvar isso."
-        - Slide 3 (CTA DE SEGUIR): Uma chamada curta e direta de 5 a 8 palavras para o leitor seguir o perfil.
+        - Slide 1 (GANCHO DE PARADA): Frase curta e direta de 5 a 8 palavras que qualquer pessoa entenda em 1 segundo (ex: "A consistência bate o talento todos os dias."). PROIBIDO "filosofês" ou perguntas fracas.
+        - Slide 2 (QUEBRA DE DESCULPA / VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras (ex: "Não espere as condições perfeitas.").
+        - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras que fecha a ideia e dá vontade de salvar (ex: "Faça no escuro o que vai te destacar no claro."). NÃO coloque "siga o perfil" no slide.
 
-        PEXELS QUERY — UM ÚNICO VÍDEO DE FUNDO CINEMATOGRÁFICO PREMIUM:
-        Crie UMA ÚNICA query em inglês evocando sofisticação, maestria e liderança noturna:
-        - Exemplos: "confident man standing city skyline night golden cinematic 4k", "modern architecture night golden light luxury 4k"
-        - PROIBIDO: scenes de festa, bebida, esportes ou natureza diurna.
+        PEXELS QUERY — UM ÚNICO VÍDEO DE FUNDO LIMPO E ATMOSFÉRICO:
+        Crie UMA ÚNICA query em inglês com cenário limpo (montanha, neblina, chuva, floresta, tempestade ou estrada vazia):
+        - Exemplos: "misty mountain forest moody dark cinematic 4k", "rainy window dark atmospheric moody 4k", "empty road fog sunrise cinematic 4k"
+        - PROIBIDO: cenas de festa, bebida, esportes, trânsito caótico ou textos chamativos.
 
         LEGENDA:
-        - Máximo 3 linhas. Tom de mentor próximo compartilhando sabedoria. SEM HASHTAGS.
+        - Máximo 2 linhas curtas. Reforce a ideia em linguagem simples e termine com uma pergunta fácil de responder nos comentários (ou convite curto para comentar 'SABEDORIA'). SEM HASHTAGS.
 
         Responda APENAS em formato JSON válido assim (EXATAMENTE 3 SLIDES):
         {{
           "slides": [
-            "Slide 1 (Gancho visceral - 5 a 8 palavras)",
-            "Slide 2 (Princípio prático real - 6 a 9 palavras)",
-            "Siga o perfil para mais sabedoria."
+            "Slide 1 (Gancho direto - 5 a 8 palavras)",
+            "Slide 2 (Verdade prática conectada - 5 a 8 palavras)",
+            "Slide 3 (Fechamento forte para salvar - 5 a 9 palavras)"
           ],
           "pexels_queries": [
-            "confident man standing city skyline night golden cinematic 4k"
+            "misty mountain forest moody dark cinematic 4k"
           ],
-          "legenda": "Sua legenda de mentor próximo aqui sem hashtags"
+          "legenda": "Sua legenda curta e direta aqui sem hashtags"
         }}
         """
     elif tipo == "reels_noite":
@@ -855,33 +849,31 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         {instrucoes_copy}{instrucoes_livros}
 
-        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES NOTURNOS — tom sereno, denso, íntimo e INÉDITO (proibido repetir estruturas ou frases de noites anteriores):
+        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES NOTURNOS — tom sereno, direto, humano e sem "filosofês":
 
-        - Slide 1 (GANCHO NOTURNO): Frase cortante de 5 a 8 palavras que captura um conflito real do fim do dia (cansaço mental, silêncio, escolhas do dia, consciência tranquila). Não use pergunta genérica.
-        - Slide 2 (ENSINAMENTO SERENO): Princípio prático de sabedoria de 6 a 9 palavras que reorienta a perspectiva do leitor para o descanso e a clareza. Deve ter o valor de uma frase que o leitor quer salvar.
-        - Slide 3 (FECHAMENTO / CTA): Uma chamada curta e variada de 5 a 8 palavras — pode convidar para seguir o perfil OU chamar para comentar 'SABEDORIA' se quiser o e-book da semana. NUNCA use outra palavra-chave além de 'SABEDORIA'.
+        - Slide 1 (GANCHO NOTURNO): Frase simples e cortante de 5 a 8 palavras sobre o fim do dia, escolhas ou descanso com consciência limpa.
+        - Slide 2 (VERDADE PRÁTICA): Continuação natural de 5 a 8 palavras, fácil de ler em 1 segundo.
+        - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras para a pessoa salvar antes de dormir. Deixe convites (seguir ou 'SABEDORIA') apenas na legenda.
 
-        PEXELS QUERY — VARIE O CENÁRIO NOTURNO A CADA POST (ESCOLHA UM DIFERENTE DO ÚLTIMO):
-        Crie UMA ÚNICA query em inglês escolhendo um dos cenários abaixo conforme o tema:
-        - Estrada/movimento noturno: "car driving empty highway night city lights cinematic 4k"
-        - Mesa/estudo silencioso: "person writing notebook desk warm lamp night cozy 4k"
-        - Cidade sob chuva/luzes: "rainy city street neon reflections night cinematic 4k"
-        - Varanda/horizonte urbano: "luxury penthouse balcony night city skyline view 4k"
-        - Caminhada solitária: "man walking quiet urban street night warm lights 4k"
-        - PROIBIDO: festas, bebidas, esportes ou ambientes diurnos.
+        PEXELS QUERY — CENÁRIO NOTURNO LIMPO E ATMOSFÉRICO:
+        Crie UMA ÚNICA query em inglês escolhendo um cenário limpo e sem poluição visual:
+        - Estrada vazia à noite: "empty highway night fog dark cinematic 4k"
+        - Chuva e tempestade: "night rain window moody dark atmospheric 4k"
+        - Montanha/floresta noturna: "dark misty mountain night sky stars cinematic 4k"
+        - PROIBIDO: festas, bebidas, esportes, trânsito ou ambientes claros demais.
 
         LEGENDA:
-        - Máximo 3 linhas. Tom de mentor próximo que fala de igual para igual. Se mencionar o e-book, use EXCLUSIVAMENTE: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para sua evolução." SEM HASHTAGS.
+        - Máximo 2 linhas curtas em linguagem simples. Se mencionar o e-book, use EXCLUSIVAMENTE: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para sua evolução." SEM HASHTAGS.
 
         Responda APENAS em formato JSON válido assim (EXATAMENTE 3 SLIDES):
         {{
           "slides": [
-            "Slide 1 (Gancho noturno visceral - 5 a 8 palavras)",
-            "Slide 2 (Ensinamento sereno e prático - 6 a 9 palavras)",
-            "Slide 3 (Convite curto para seguir ou comentar 'SABEDORIA')"
+            "Slide 1 (Gancho noturno direto - 5 a 8 palavras)",
+            "Slide 2 (Verdade prática conectada - 5 a 8 palavras)",
+            "Slide 3 (Fechamento forte para salvar - 5 a 9 palavras)"
           ],
           "pexels_queries": [
-            "rainy city street neon reflections night cinematic 4k"
+            "night rain window moody dark atmospheric 4k"
           ],
           "legenda": "Sua legenda noturna inédita sem hashtags"
         }}

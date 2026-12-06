@@ -66,32 +66,32 @@ FONTES_SABEDORIA = [
         "essencia": "A reprogramação dos arquivos mentais sobre riqueza. Como quebrar crenças limitantes sobre dinheiro e faturamento."
     },
     {
-        "nome": "O Conceito de Liberdade Existencial",
-        "essencia": "A verdadeira liberdade não consiste em dominar o mundo, acumular riquezas ou exercer poder sobre os outros, mas sim na capacidade de viver de forma autêntica. A busca por autonomia opõe-se ao controle e à ordem impostos a qualquer custo. Além disso, recusa-se tanto a submissão à autoridade quanto a imposição sobre o próximo: a liberdade individual só é plena quando respeita e permite que os outros também sejam livres."
+        "nome": "Consistência Diária",
+        "essencia": "A consistência bate o talento todos os dias. Fazer o básico bem feito mesmo sem vontade, sem esperar condições perfeitas."
     },
     {
-        "nome": "A Vontade Herdada e a Imortalidade",
-        "essencia": "A morte física não representa o fim definitivo de um indivíduo. O verdadeiro encerramento de uma vida ocorre apenas quando os ideais, sonhos e memórias de alguém são esquecidos. Enquanto os valores e propósitos de uma pessoa continuarem a inspirar e ser carregados por gerações futuras, sua essência permanece viva, atravessando o tempo."
+        "nome": "Disciplina Silenciosa",
+        "essencia": "Fazer no escuro o que vai te destacar no claro. Construir resultado em silêncio sem buscar aplauso imediato."
     },
     {
-        "nome": "Os Sonhos e a Ambição como Sentido da Vida",
-        "essencia": "O sentido da existência é impulsionado pela busca por ideais, independentemente de quão inalcançáveis ou incompreendidos possam parecer para a sociedade. A ausência de ambição e de propósitos equivale a uma estagnação espiritual. É a constante busca por um sonho que confere significado e movimento à vida humana."
+        "nome": "Foco e Corte de Distrações",
+        "essencia": "Cortar o que rouba sua atenção para proteger o que realmente importa na sua rotina e nos seus objetivos."
     },
     {
-        "nome": "A Relatividade da Justiça e a Crítica ao Autoritarismo",
-        "essencia": "A moralidade e a justiça não são conceitos absolutos nem binários. Frequentemente, a ideia de 'justiça' é moldada por aqueles que detêm o poder, sendo utilizada para mascarar o autoritarismo, a censura e a preservação de privilégios. Estruturas que buscam manter a ordem a qualquer custo correm o risco de cometer violência em nome do bem comum. A verdadeira ética exige o questionamento crítico das leis e o entendimento de que a visão sobre o que é 'certo' varia conforme a vivência de cada indivíduo."
+        "nome": "Liberdade com Responsabilidade",
+        "essencia": "Liberdade real não é fazer tudo o que dá na telha — é ter controle das próprias escolhas e assumir o preço delas."
     },
     {
-        "nome": "Preconceito e os Ciclos de Ódio",
-        "essencia": "O preconceito e a discriminação não são naturais, mas sim comportamentos aprendidos e perpetuados culturalmente. O trauma e a opressão do passado podem gerar um ressentimento que é transmitido até mesmo para gerações que nunca vivenciaram a violência diretamente. Esse ciclo destrutivo só pode ser quebrado por meio do diálogo, da empatia, da educação e da disposição para a convivência pacífica."
+        "nome": "Coragem para Começar Imperfeito",
+        "essencia": "Quem espera a hora certa nunca sai do lugar. A clareza só vem depois que você dá o primeiro passo."
     },
     {
-        "nome": "Pertencimento e Laços Afetivos",
-        "essencia": "Os laços humanos mais profundos não são determinados exclusivamente pelo parentesco de sangue. O verdadeiro senso de família é construído pela escolha, pelo afeto sincero, pelo respeito mútuo e por propósitos compartilhados. A convivência e a lealdade transformam indivíduos em um porto seguro uns para os outros."
+        "nome": "Família e Legado",
+        "essencia": "O sucesso só tem valor quando protege e honra quem caminha com você. Construir com raiz, lealdade e presença."
     },
     {
-        "nome": "Resumo Filosófico (Princípio da Existência)",
-        "essencia": "A existência ganha significado quando há coragem para buscar a própria liberdade, proteger os semelhantes, questionar estruturas opressivas e manter vivas as aspirações mais profundas, independentemente das adversidades do mundo."
+        "nome": "Princípio da Ação Real",
+        "essencia": "Ideia sem execução não muda nada. O que separa quem avança de quem só planeja é o que você faz hoje."
     }
 ]
 
@@ -194,10 +194,8 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     ]
 
     PADROES_RACIOCINIO = [
-        "causa -> efeito", "efeito -> causa", "comparação", "contraste", "paradoxo",
-        "dedução", "indução", "história -> princípio", "pergunta -> descoberta",
-        "erro -> correção", "mito -> verdade", "falso problema -> verdadeiro problema",
-        "analogia", "hipótese", "experimento mental"
+        "causa -> efeito", "contraste", "história -> princípio", "pergunta -> resposta direta",
+        "erro -> correção", "mito -> verdade", "desculpa -> realidade", "ação prática"
     ]
 
     GATILHOS = [
@@ -207,21 +205,19 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     ]
 
     TIPOS_REVELACAO = [
-        "Descoberta", "Confirmação", "Choque", "Alívio", "Mudança de perspectiva",
-        "Explicação científica", "Explicação psicológica", "Explicação filosófica",
-        "Princípio universal", "Erro invisível"
+        "Descoberta prática", "Choque de realidade", "Alívio", "Mudança de perspectiva",
+        "Verdade direta", "Erro invisível do dia a dia"
     ]
 
     FINAIS = [
-        "Plot Twist", "Pergunta aberta", "Desafio", "Reflexão", "Silêncio dramático",
-        "Frase memorável", "Contraste", "Resumo poderoso", "Visão futura", "Convite"
+        "Frase memorável", "Pergunta aberta", "Desafio prático", "Reflexão direta",
+        "Contraste final", "Resumo direto"
     ]
 
     DNAS_NARRATIVOS = [
-        {"nome": "DNA Explosivo", "velocidade": 0.9, "curiosidade": 0.8, "emocao": 0.6, "logica": 0.4, "historia": 0.3, "misterio": 0.7, "autoridade": 0.5, "vulnerabilidade": 0.2, "conflito": 0.8},
-        {"nome": "DNA Filosófico", "velocidade": 0.3, "curiosidade": 0.6, "emocao": 0.5, "logica": 0.9, "historia": 0.4, "misterio": 0.4, "autoridade": 0.9, "vulnerabilidade": 0.1, "conflito": 0.3},
-        {"nome": "DNA Magnético", "velocidade": 0.6, "curiosidade": 0.9, "emocao": 0.8, "logica": 0.5, "historia": 0.7, "misterio": 0.8, "autoridade": 0.8, "vulnerabilidade": 0.5, "conflito": 0.6},
-        {"nome": "DNA Vulnerável", "velocidade": 0.4, "curiosidade": 0.5, "emocao": 0.9, "logica": 0.3, "historia": 0.9, "misterio": 0.2, "autoridade": 0.4, "vulnerabilidade": 0.9, "conflito": 0.7}
+        {"nome": "DNA Direto", "velocidade": 0.9, "curiosidade": 0.7, "emocao": 0.7, "logica": 0.7, "historia": 0.4, "misterio": 0.3, "autoridade": 0.8, "vulnerabilidade": 0.3, "conflito": 0.7},
+        {"nome": "DNA Magnético", "velocidade": 0.7, "curiosidade": 0.8, "emocao": 0.8, "logica": 0.6, "historia": 0.7, "misterio": 0.5, "autoridade": 0.8, "vulnerabilidade": 0.5, "conflito": 0.6},
+        {"nome": "DNA Real", "velocidade": 0.6, "curiosidade": 0.5, "emocao": 0.9, "logica": 0.6, "historia": 0.8, "misterio": 0.2, "autoridade": 0.6, "vulnerabilidade": 0.8, "conflito": 0.7}
     ]
     
     # Sorteios
@@ -311,9 +307,8 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     ESTRUTURA DE ESCRITA DE SUCESSO (Feedback do Analytics):
     - Estude as métricas de performance recentes no bloco abaixo. Identifique quais estilos e estruturas de copy (ex: diagnóstico cirúrgico, perguntas perturbadoras, alertas de perigo) estão trazendo os maiores scores de engajamento e salvamentos no perfil. Adapte a sua forma de escrever para focar nessa estrutura de sucesso!
 
-    TENDÊNCIAS EM TEMPO REAL (Olhos da Rede):
-    - Leia as notícias da semana e as buscas no Google Trends descritas no bloco abaixo.
-    - FUSÃO OBRIGATÓRIA: Não use a Fonte de forma literal e acadêmica. Junte a lição da obra com o estilo de vida, luxo, poder ou comportamento atual (trazido pelos Olhos da Rede). Use cenários de vitória, negócios, palcos e lifestyle magnético para ilustrar a lição.
+    CONEXÃO COM A VIDA REAL:
+    - Não use a Fonte de forma literal ou acadêmica. Traga a lição para situações reais do dia a dia: rotina de trabalho, disciplina sem motivação, foco, dinheiro e decisões difíceis. Escreva de um jeito simples e humano que qualquer pessoa entenda em 1 segundo.
 
     DADOS DE PERFORMANCE E CONTEXTO ATUAL:
     {contexto_analytics}
