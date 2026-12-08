@@ -1,5 +1,5 @@
 {
-    "atualizado_em": "2026-12-07 11:10:20 UTC",
+    "atualizado_em": "2026-12-08 07:10:06 UTC",
     "ciclos_utilizados": [
         "anual",
         "semestral",
@@ -7,60 +7,61 @@
         "mensal",
         "semanal"
     ],
-    "growth_score_referencia": 0.0317,
+    "growth_score_referencia": 0.0333,
     "icc_por_tema": {},
     "tema_maior_icc": null,
     "peso_final_temas": {
-        "finanças": 0.1674,
-        "Princípios (Ray Dalio)": 0.0465,
-        "Pertencimento e Laços Afetivos": 0.0456,
-        "Essencialismo (Greg McKeown)": 0.0445,
-        "Blink (Malcolm Gladwell)": 0.0406,
-        "Os Segredos da Mente Milionária (T. Harv Eker)": 0.0396,
-        "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.0363,
-        "Resumo Filosófico (Princípio da Existência)": 0.0362,
-        "O Conceito de Liberdade Existencial": 0.034,
-        "Trabalho Focado (Cal Newport)": 0.0338,
-        "Marianne Williamson": 0.0336,
-        "Provérbios de Salomão": 0.0332,
-        "A Arte da Guerra (Sun Tzu)": 0.0323,
-        "Preconceito e os Ciclos de Ódio": 0.0314,
-        "Os Sonhos e a Ambição como Sentido da Vida": 0.0303,
-        "Meditações (Marco Aurélio)": 0.029,
-        "O Poder da Ação (Paulo Vieira)": 0.0273,
-        "A Vontade Herdada e a Imortalidade": 0.0262,
-        "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.0251,
-        "Hábitos Atômicos (James Clear)": 0.0251,
-        "O Poder do Hábito (Charles Duhigg)": 0.0238,
-        "Malcolm X / Nelson Mandela": 0.023,
-        "Mais Esperto que o Diabo (Napoleon Hill)": 0.0218,
-        "financas": 0.0216,
-        "espiritualidade": 0.0186,
-        "psicologia": 0.0168,
+        "finanças": 0.1494,
+        "Disciplina Silenciosa": 0.0468,
+        "Pertencimento e Laços Afetivos": 0.0444,
+        "Princípios (Ray Dalio)": 0.0441,
+        "Essencialismo (Greg McKeown)": 0.041,
+        "Blink (Malcolm Gladwell)": 0.0392,
+        "Os Segredos da Mente Milionária (T. Harv Eker)": 0.0376,
+        "A Arte da Guerra (Sun Tzu)": 0.0367,
+        "Resumo Filosófico (Princípio da Existência)": 0.0352,
+        "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.0349,
+        "Trabalho Focado (Cal Newport)": 0.0326,
+        "O Conceito de Liberdade Existencial": 0.0325,
+        "Marianne Williamson": 0.0323,
+        "Preconceito e os Ciclos de Ódio": 0.0304,
+        "Os Sonhos e a Ambição como Sentido da Vida": 0.0292,
+        "Provérbios de Salomão": 0.0286,
+        "Meditações (Marco Aurélio)": 0.0282,
+        "O Poder da Ação (Paulo Vieira)": 0.0281,
+        "A Vontade Herdada e a Imortalidade": 0.0257,
+        "Hábitos Atômicos (James Clear)": 0.0249,
+        "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.0242,
+        "O Poder do Hábito (Charles Duhigg)": 0.0227,
+        "Malcolm X / Nelson Mandela": 0.0225,
+        "financas": 0.021,
+        "Mais Esperto que o Diabo (Napoleon Hill)": 0.0209,
+        "espiritualidade": 0.018,
+        "psicologia": 0.0162,
         "filosofia": 0.0138,
         "superacao": 0.012,
-        "conexoes": 0.0102,
-        "liberdade": 0.009,
+        "conexoes": 0.0096,
         "proposito": 0.009,
+        "liberdade": 0.0084,
         "Descoberto Automaticamente": 0.0
     },
     "peso_final_formatos": {
-        "reels_conquistador": 0.2259,
-        "reels": 0.1998,
-        "pexels_story_noite": 0.1695,
-        "reels_noite": 0.1508,
-        "reels_leads": 0.1358,
-        "pexels_story": 0.1176
+        "reels_conquistador": 0.2262,
+        "reels": 0.2046,
+        "pexels_story_noite": 0.1678,
+        "reels_noite": 0.15,
+        "reels_leads": 0.1342,
+        "pexels_story": 0.118
     },
     "peso_final_estilos": {
-        "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.1617,
-        "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.1447,
-        "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.1365,
-        "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.1267,
+        "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.1532,
+        "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.1435,
+        "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.1379,
+        "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.1356,
         "Tom de ironia leve e verdade cotidiana: exponha contradições humanas com leveza e um toque de humor sutil (ex: 'Fofocam sobre mim, mas continuam assistindo cada passo. Engraçado como a inveja é silenciosa.')": 0.0762,
-        "Tom de humor e autoironia: ria com leveza de um padrão humano ridículo que afeta a todos, incluindo você mesmo. Sem apontar o dedo para ninguém (ex: 'A gente faz isso, fica frustrado, jura que não vai repetir, e repete amanhã mesmo.')": 0.0504,
+        "Tom de humor e autoironia: ria com leveza de um padrão humano ridículo que afeta a todos, incluindo você mesmo. Sem apontar o dedo para ninguém (ex: 'A gente faz isso, fica frustrado, jura que não vai repetir, e repete amanhã mesmo.')": 0.0498,
         "Tom de acolhimento e paz mental: reconheça a luta silenciosa do leitor sem vitimismo (ex: 'Teve dias em que sua única opção era aguentar. E você aguentou. Lembre-se disso.')": 0.0366,
-        "Tom de storytelling puro: narre uma cena real e específica com personagem, ambiente e tensão. Não entregue a moral explicitamente — deixe o leitor tirar sua própria conclusão (ex: 'Às 22h ele olhou para o celular, para a janela, para o teto. Escolheu o celular.')": 0.0348,
+        "Tom de storytelling puro: narre uma cena real e específica com personagem, ambiente e tensão. Não entregue a moral explicitamente — deixe o leitor tirar sua própria conclusão (ex: 'Às 22h ele olhou para o celular, para a janela, para o teto. Escolheu o celular.')": 0.0342,
         "Tom de conselho sereno como ordem: instrução curta e inegociável para a vida (ex: 'Delete os contatos de quem só te procura quando precisa. Pousa esse peso.')": 0.033,
         "Tom de maturidade serena e autoral: fale com quietude e sabedoria, sem gritos ou palestras (ex: 'O dia que parei de explicar minha vida foi o dia que comecei a vivê-la.')": 0.0318,
         "Tom de urgência e alerta de perigo: chame a atenção de forma protetiva, instilando medo de perder tempo (ex: 'Você tem exatamente três meses antes de...')": 0.0294,
@@ -74,10 +75,10 @@
         "Tom de observação humana e postura: linguagem direta e elegante sobre impor limites em silêncio (ex: 'A temporada de dar satisfação pra quem não merece já passou.')": 0.0084
     },
     "ganchos_growth_score": {
-        "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.": 0.0511,
-        "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": 0.0269,
+        "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.": 0.0514,
+        "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": 0.0272,
         "AFIRMAÇÃO QUE CHOCA — Abra com uma verdade impopular e ousada.": 0.0203,
-        "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.": 0.0252,
+        "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.": 0.0222,
         "AFIRMAÇÃO — Abra com uma verdade impopular e ousada.": 0.0135,
         "PARADOXO — Abra com uma contradição aparente que desafie a lógica. Quanto mais o leitor tenta resolver o paradoxo, mais fica preso no conteúdo.": 0.0083,
         "CONFLITO — Tome uma posição ousada. Provoque reacão emocional imediata.": 0.0115,
@@ -89,70 +90,70 @@
     },
     "ctas_growth_score": {
         "salvamento": 0.0383,
-        "compartilhamento": 0.0244,
-        "comentario": 0.0406,
-        "seguir": 0.0202
+        "compartilhamento": 0.0242,
+        "comentario": 0.0427,
+        "seguir": 0.0199
     },
-    "vibe_da_semana": "A postura para esta semana é de absoluta soberania intelectual e corte de ruídos. Os posts devem adotar um tom magnético, direto e inegociável, forçando o leitor a abandonar o conforto da mediocridade e assumir o controle absoluto de suas escolhas e finanças.",
-    "padroes_campeoes": "Os posts com maior Growth Score (acima de 2x a média) combinaram ganchos de Conflito e Afirmação ousada com CTA voltada para comentários e salvamentos. O uso de verdades duras sobre controle mental, finanças e rejeição a aprovação externa gerou retenção massiva.",
+    "vibe_da_semana": "A autoridade inabalável encontra-se no silêncio e na soberania interna. Vamos adotar um tom aristocrático, frio e cirúrgico, confrontando o conforto da mediocridade e exigindo uma postura de elite de quem constrói impérios sem buscar aprovação.",
+    "padroes_campeoes": "Os posts de maior destaque (como o Post #53 e #46) utilizaram ganchos de conflito e afirmações fortes combinados com a temática de disciplina silenciosa e existência inegociável. O padrão vencedor exige cortar a bajulação ao senso comum, mirar direto na ferida da procrastinação e usar CTAs focados em comentários e salvamentos.",
     "temas_prioritarios": [
         "finanças",
-        "Princípios (Ray Dalio)",
-        "Pertencimento e Laços Afetivos"
+        "Disciplina Silenciosa",
+        "Princípios (Ray Dalio)"
     ],
     "ganchos_exclusivos": [
-        "O seu salário não paga sua liberdade, ele financia a sua prisão silenciosa.",
-        "Enquanto você busca a aprovação de quem te sabota, a elite constrói impérios no silêncio.",
-        "A sua falta de disciplina financeira é apenas o reflexo de uma mente que terceiriza o próprio destino."
+        "Você continua quebrado financeiramente porque prioriza o conforto temporário enquanto os reis compram ativos no silêncio.",
+        "O seu maior obstáculo não é a falta de capital, é a sua dependência patológica da aprovação de quem não construiu nada.",
+        "Enquanto você negocia suas pausas, a elite executa a estratégia friamente no escuro."
     ],
     "ctas_testear": [
-        "Comente 'IMPÉRIO' para receber o plano de blindagem mental no Direct.",
-        "Comente qual crença limitante você decide quebrar hoje."
+        "Comente 'IMPÉRIO' se você decidiu assumir o controle do seu próprio destino hoje.",
+        "Comente 'DISCIPLINA' e receba o princípio exato que separa os donos do jogo dos meros espectadores."
     ],
     "ideias_de_narrativa": [
-        "Tema: finanças | Gancho: O seu salário não paga sua liberdade, ele financia a sua prisão silenciosa. | Desenvolvimento: Exponha a contradição entre trabalhar intensamente e gastar com gratificações instantâneas que mantêm o ciclo da escassez. | CTA: Comente 'IMPÉRIO' para receber o plano de blindagem mental no Direct.",
-        "Tema: Princípios (Ray Dalio) | Gancho: Enquanto você busca a aprovação de quem te sabota, a elite constrói impérios no silêncio. | Desenvolvimento: Quebre a crença de que agradar a todos traz segurança; mostre que a verdadeira riqueza exige decisões frias e desalinhadas com o senso comum. | CTA: Comente qual crença limitante você decide quebrar hoje."
+        "Tema: finanças | Gancho: CONFLITO — Tome uma posição ousada e polarizadora. | Desenvolvimento: Exponha como o dinheiro não foge de quem trabalha duro, mas de quem toma decisões emocionais e gasta energia com distrações. Mostre que a riqueza é um subproduto de sistemas frios e inegociáveis. | CTA: Comente 'IMPÉRIO'.",
+        "Tema: Disciplina Silenciosa | Gancho: AFIRMAÇÃO — Abra com uma visão grandiosa e ousada. | Desenvolvimento: Rompa com a necessidade patológica de mostrar progresso nas redes. O verdadeiro poder é construído no anonimato, sem aplausos, apenas com a repetição implacável de ritos diários. | CTA: salvamento"
     ],
-    "aviso_estrategico": "Evite ganchos fracos ou perguntas passivas que dão margem para o leitor hesitar. Os dados mostram que comandos diretos, confrontos de mentalidade e ganchos de conflito polarizador dominam o crescimento do perfil.",
+    "aviso_estrategico": "Evite ganchos fracos baseados em perguntas mornas ou autoajuda barata; os dados provam que o público responde massivamente a conflitos diretos e afirmações chocantes. Elimine qualquer tom de vitimismo ou busca por validação externa nas legendas.",
     "posts_que_bombaram": 54,
     "top_10_consistentes": 10,
-    "contexto_para_gemini": "Canal @codigodasabedoria.8. Nicho: desenvolvimento pessoal, mentalidade financeira, disciplina, espiritualidade e propósito. Instrução central para esta semana: use ganchos de Conflito e Afirmação Ousada, adote uma postura de absoluta autoridade e inegociabilidade, priorize temas de finanças e princípios, e direcione o CTA primariamente para comentários.",
+    "contexto_para_gemini": "Você é o Estrategista Chefe do @codigodasabedoria.8. Nossa missão é moldar uma mentalidade inabalável, voltada para finanças, disciplina silenciosa e princípios inegociáveis. Escreva com uma voz fria, aristocrática, analítica e de alta autoridade, lembrando o estilo de estoicos modernos e estrategistas como Sun Tzu e Ray Dalio. Ganchos devem ser magnéticos, cortantes e gerar conflito interno imediato no leitor, destruindo desculpas e crenças limitantes sobre dinheiro, foco e poder.",
     "analises_raw": {
         "semanal": {
             "periodo_dias": 7,
             "total_posts_analisados": 50,
-            "alcance_medio": 100.26,
-            "saves_medio": 0.66,
+            "alcance_medio": 102.46,
+            "saves_medio": 0.7,
             "distribuicao_temas": {
-                "Essencialismo (Greg McKeown)": 0.112,
-                "Princípios (Ray Dalio)": 0.085,
-                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.095,
-                "Meditações (Marco Aurélio)": 0.055,
-                "A Arte da Guerra (Sun Tzu)": 0.08,
-                "Trabalho Focado (Cal Newport)": 0.041,
-                "O Conceito de Liberdade Existencial": 0.035,
-                "Hábitos Atômicos (James Clear)": 0.046,
-                "finanças": 0.257,
-                "Provérbios de Salomão": 0.048,
-                "Malcolm X / Nelson Mandela": 0.064,
-                "Marianne Williamson": 0.082
+                "Essencialismo (Greg McKeown)": 0.098,
+                "Princípios (Ray Dalio)": 0.078,
+                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.081,
+                "Meditações (Marco Aurélio)": 0.05,
+                "Trabalho Focado (Cal Newport)": 0.038,
+                "O Conceito de Liberdade Existencial": 0.032,
+                "Hábitos Atômicos (James Clear)": 0.047,
+                "finanças": 0.218,
+                "Malcolm X / Nelson Mandela": 0.059,
+                "Disciplina Silenciosa": 0.068,
+                "Marianne Williamson": 0.073,
+                "A Arte da Guerra (Sun Tzu)": 0.159
             },
             "distribuicao_formatos": {
-                "pexels_story_noite": 0.237,
-                "reels": 0.51,
-                "reels_conquistador": 0.253
+                "pexels_story_noite": 0.228,
+                "reels": 0.517,
+                "reels_conquistador": 0.255
             },
             "distribuicao_estilos": {
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.166,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.422,
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.26,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.152
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.241,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.358,
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.248,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.153
             },
             "temas_stats": {
                 "Essencialismo (Greg McKeown)": {
-                    "growth_score": 0.063,
-                    "engagement_score": 27.6533,
-                    "ctr_feed": 0.7325,
+                    "growth_score": 0.0605,
+                    "engagement_score": 26.6683,
+                    "ctr_feed": 0.7483,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -160,9 +161,9 @@
                     "count": 6
                 },
                 "Princípios (Ray Dalio)": {
-                    "growth_score": 0.0481,
-                    "engagement_score": 20.4783,
-                    "ctr_feed": 0.6124,
+                    "growth_score": 0.0482,
+                    "engagement_score": 20.7633,
+                    "ctr_feed": 0.6146,
                     "taxa_salvamento": 0.0033,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -170,39 +171,29 @@
                     "count": 6
                 },
                 "Os Segredos da Mente Milionária (T. Harv Eker)": {
-                    "growth_score": 0.0534,
-                    "engagement_score": 16.202,
-                    "ctr_feed": 0.525,
+                    "growth_score": 0.0504,
+                    "engagement_score": 20.3717,
+                    "ctr_feed": 0.6471,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
+                    "count": 6
                 },
                 "Meditações (Marco Aurélio)": {
-                    "growth_score": 0.0312,
-                    "engagement_score": 17.4967,
-                    "ctr_feed": 0.5928,
+                    "growth_score": 0.0307,
+                    "engagement_score": 17.2917,
+                    "ctr_feed": 0.6039,
                     "taxa_salvamento": 0.0012,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 6
                 },
-                "A Arte da Guerra (Sun Tzu)": {
-                    "growth_score": 0.045,
-                    "engagement_score": 170.476,
-                    "ctr_feed": 0.8343,
-                    "taxa_salvamento": 0.0011,
-                    "taxa_compartilhamento": 0.0041,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 5
-                },
                 "Trabalho Focado (Cal Newport)": {
-                    "growth_score": 0.0234,
-                    "engagement_score": 11.805,
-                    "ctr_feed": 0.6574,
+                    "growth_score": 0.0237,
+                    "engagement_score": 11.9517,
+                    "ctr_feed": 0.6952,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -210,9 +201,9 @@
                     "count": 6
                 },
                 "O Conceito de Liberdade Existencial": {
-                    "growth_score": 0.0199,
-                    "engagement_score": 7.382,
-                    "ctr_feed": 0.437,
+                    "growth_score": 0.02,
+                    "engagement_score": 7.452,
+                    "ctr_feed": 0.4678,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -220,8 +211,8 @@
                     "count": 5
                 },
                 "Hábitos Atômicos (James Clear)": {
-                    "growth_score": 0.026,
-                    "engagement_score": 13.7383,
+                    "growth_score": 0.0289,
+                    "engagement_score": 15.0767,
                     "ctr_feed": 0.6184,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -230,19 +221,9 @@
                     "count": 6
                 },
                 "finanças": {
-                    "growth_score": 0.1451,
-                    "engagement_score": 65.81,
-                    "ctr_feed": 1.4,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "Provérbios de Salomão": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 20.13,
-                    "ctr_feed": 1.2,
+                    "growth_score": 0.1351,
+                    "engagement_score": 61.29,
+                    "ctr_feed": 1.5,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -259,9 +240,19 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
+                "Disciplina Silenciosa": {
+                    "growth_score": 0.0421,
+                    "engagement_score": 15.776,
+                    "ctr_feed": 0.8313,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
                 "Marianne Williamson": {
-                    "growth_score": 0.0463,
-                    "engagement_score": 35.94,
+                    "growth_score": 0.0453,
+                    "engagement_score": 35.29,
                     "ctr_feed": 1.2581,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -269,12 +260,12 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "Disciplina Silenciosa": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
+                "A Arte da Guerra (Sun Tzu)": {
+                    "growth_score": 0.0987,
+                    "engagement_score": 823.34,
+                    "ctr_feed": 1.3281,
+                    "taxa_salvamento": 0.0059,
+                    "taxa_compartilhamento": 0.0201,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
@@ -293,8 +284,8 @@
                 },
                 "pexels_story_noite": {
                     "growth_score": 0.0541,
-                    "engagement_score": 3.6625,
-                    "ctr_feed": 1.2028,
+                    "engagement_score": 2.8,
+                    "ctr_feed": 1.2099,
                     "taxa_salvamento": 0.0025,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -302,9 +293,9 @@
                     "count": 8
                 },
                 "reels": {
-                    "growth_score": 0.1162,
-                    "engagement_score": 52.7744,
-                    "ctr_feed": 1.4148,
+                    "growth_score": 0.1226,
+                    "engagement_score": 55.6789,
+                    "ctr_feed": 1.6377,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -323,7 +314,7 @@
                 },
                 "carousel": {
                     "growth_score": 0.0,
-                    "engagement_score": 0.4813,
+                    "engagement_score": 0.65,
                     "ctr_feed": 0.0,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -332,11 +323,11 @@
                     "count": 8
                 },
                 "reels_conquistador": {
-                    "growth_score": 0.0577,
-                    "engagement_score": 128.5478,
-                    "ctr_feed": 1.1961,
+                    "growth_score": 0.0605,
+                    "engagement_score": 133.9922,
+                    "ctr_feed": 1.192,
                     "taxa_salvamento": 0.0022,
-                    "taxa_compartilhamento": 0.0023,
+                    "taxa_compartilhamento": 0.0022,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 9
@@ -354,19 +345,19 @@
             },
             "estilos_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0299,
-                    "engagement_score": 54.83,
-                    "ctr_feed": 0.6978,
+                    "growth_score": 0.0427,
+                    "engagement_score": 65.7876,
+                    "ctr_feed": 0.9067,
                     "taxa_salvamento": 0.0003,
-                    "taxa_compartilhamento": 0.0011,
+                    "taxa_compartilhamento": 0.0012,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 19
+                    "count": 17
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0759,
-                    "engagement_score": 35.45,
-                    "ctr_feed": 0.8965,
+                    "growth_score": 0.0634,
+                    "engagement_score": 29.8075,
+                    "ctr_feed": 0.6891,
                     "taxa_salvamento": 0.0034,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -374,9 +365,9 @@
                     "count": 8
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0467,
-                    "engagement_score": 23.972,
-                    "ctr_feed": 0.6158,
+                    "growth_score": 0.0439,
+                    "engagement_score": 22.856,
+                    "ctr_feed": 0.6396,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -384,84 +375,74 @@
                     "count": 10
                 },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 7.6892,
-                    "ctr_feed": 0.5026,
-                    "taxa_salvamento": 0.0005,
+                    "growth_score": 0.0272,
+                    "engagement_score": 9.9487,
+                    "ctr_feed": 0.5216,
+                    "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 13
+                    "count": 15
                 }
             },
             "ganchos_stats": {
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
-                    "growth_score": 0.0357,
-                    "engagement_score": 12.0126,
-                    "ctr_feed": 0.5284,
+                    "growth_score": 0.0375,
+                    "engagement_score": 12.8954,
+                    "ctr_feed": 0.5956,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 39
+                    "count": 41
                 },
                 "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.": {
-                    "growth_score": 0.0577,
-                    "engagement_score": 128.5478,
-                    "ctr_feed": 1.1961,
+                    "growth_score": 0.0605,
+                    "engagement_score": 133.9922,
+                    "ctr_feed": 1.192,
                     "taxa_salvamento": 0.0022,
-                    "taxa_compartilhamento": 0.0023,
+                    "taxa_compartilhamento": 0.0022,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 9
-                },
-                "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.": {
-                    "growth_score": 0.0432,
-                    "engagement_score": 19.815,
-                    "ctr_feed": 0.875,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 2
                 }
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0783,
-                    "engagement_score": 118.7644,
-                    "ctr_feed": 1.1144,
-                    "taxa_salvamento": 0.0006,
-                    "taxa_compartilhamento": 0.0023,
+                    "growth_score": 0.092,
+                    "engagement_score": 126.2022,
+                    "ctr_feed": 1.3461,
+                    "taxa_salvamento": 0.0007,
+                    "taxa_compartilhamento": 0.0022,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 9
                 },
                 "compartilhamento": {
-                    "growth_score": 0.0237,
-                    "engagement_score": 5.8773,
-                    "ctr_feed": 0.3348,
-                    "taxa_salvamento": 0.0013,
+                    "growth_score": 0.0241,
+                    "engagement_score": 5.3744,
+                    "ctr_feed": 0.3924,
+                    "taxa_salvamento": 0.0012,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 15
+                    "count": 16
                 },
                 "seguir": {
-                    "growth_score": 0.0116,
-                    "engagement_score": 4.4618,
-                    "ctr_feed": 0.3367,
-                    "taxa_salvamento": 0.0004,
+                    "growth_score": 0.0098,
+                    "engagement_score": 4.2469,
+                    "ctr_feed": 0.289,
+                    "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 17
+                    "count": 16
                 },
                 "salvamento": {
-                    "growth_score": 0.0821,
-                    "engagement_score": 48.0178,
-                    "ctr_feed": 1.3717,
-                    "taxa_salvamento": 0.0008,
+                    "growth_score": 0.0788,
+                    "engagement_score": 49.4311,
+                    "ctr_feed": 1.3477,
+                    "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -470,19 +451,19 @@
             },
             "imagens_stats": {
                 "B-roll": {
-                    "growth_score": 0.0305,
-                    "engagement_score": 0.0833,
-                    "ctr_feed": 0.4792,
+                    "growth_score": 0.0262,
+                    "engagement_score": 0.0714,
+                    "ctr_feed": 0.4107,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 6
+                    "count": 7
                 },
                 "Cores Quentes": {
                     "growth_score": 0.0685,
-                    "engagement_score": 41.49,
-                    "ctr_feed": 1.1556,
+                    "engagement_score": 41.51,
+                    "ctr_feed": 1.1579,
                     "taxa_salvamento": 0.009,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -490,21 +471,21 @@
                     "count": 3
                 },
                 "Minimalista": {
-                    "growth_score": 0.0444,
-                    "engagement_score": 22.6423,
-                    "ctr_feed": 0.6731,
+                    "growth_score": 0.0482,
+                    "engagement_score": 24.8228,
+                    "ctr_feed": 0.7582,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 30
+                    "count": 29
                 }
             },
             "musicas_stats": {
                 "Lofi": {
-                    "growth_score": 0.0428,
-                    "engagement_score": 17.42,
-                    "ctr_feed": 0.7937,
+                    "growth_score": 0.043,
+                    "engagement_score": 17.8975,
+                    "ctr_feed": 0.8353,
                     "taxa_salvamento": 0.0049,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -512,14 +493,14 @@
                     "count": 4
                 },
                 "Misterioso": {
-                    "growth_score": 0.0517,
-                    "engagement_score": 24.4687,
-                    "ctr_feed": 0.7787,
+                    "growth_score": 0.0538,
+                    "engagement_score": 24.9372,
+                    "ctr_feed": 0.8228,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 30
+                    "count": 29
                 },
                 "Sem Música": {
                     "growth_score": 0.0,
@@ -542,14 +523,14 @@
                     "count": 1
                 },
                 "Acústico": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
+                    "growth_score": 0.0181,
+                    "engagement_score": 16.54,
+                    "ctr_feed": 0.3776,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 3
                 },
                 "Cinematográfico": {
                     "growth_score": 0.0,
@@ -564,19 +545,19 @@
             },
             "tons_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0299,
-                    "engagement_score": 54.83,
-                    "ctr_feed": 0.6978,
+                    "growth_score": 0.0427,
+                    "engagement_score": 65.7876,
+                    "ctr_feed": 0.9067,
                     "taxa_salvamento": 0.0003,
-                    "taxa_compartilhamento": 0.0011,
+                    "taxa_compartilhamento": 0.0012,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 19
+                    "count": 17
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0759,
-                    "engagement_score": 35.45,
-                    "ctr_feed": 0.8965,
+                    "growth_score": 0.0634,
+                    "engagement_score": 29.8075,
+                    "ctr_feed": 0.6891,
                     "taxa_salvamento": 0.0034,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -584,9 +565,9 @@
                     "count": 8
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0467,
-                    "engagement_score": 23.972,
-                    "ctr_feed": 0.6158,
+                    "growth_score": 0.0439,
+                    "engagement_score": 22.856,
+                    "ctr_feed": 0.6396,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -594,41 +575,31 @@
                     "count": 10
                 },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 7.6892,
-                    "ctr_feed": 0.5026,
-                    "taxa_salvamento": 0.0005,
+                    "growth_score": 0.0272,
+                    "engagement_score": 9.9487,
+                    "ctr_feed": 0.5216,
+                    "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 13
+                    "count": 15
                 }
             },
             "estruturas_stats": {
                 "Problema-Solução": {
-                    "growth_score": 0.0474,
-                    "engagement_score": 15.8222,
-                    "ctr_feed": 0.6301,
-                    "taxa_salvamento": 0.0009,
+                    "growth_score": 0.0487,
+                    "engagement_score": 15.9542,
+                    "ctr_feed": 0.7265,
+                    "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 23
-                },
-                "Mito-Verdade": {
-                    "growth_score": 0.04,
-                    "engagement_score": 8.5,
-                    "ctr_feed": 1.1,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 24
                 },
                 "Storytelling": {
-                    "growth_score": 0.0359,
-                    "engagement_score": 30.266,
-                    "ctr_feed": 0.8263,
+                    "growth_score": 0.0384,
+                    "engagement_score": 33.271,
+                    "ctr_feed": 0.8212,
                     "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -637,8 +608,8 @@
                 },
                 "Declaração-Valor-Convicção": {
                     "growth_score": 0.0616,
-                    "engagement_score": 50.92,
-                    "ctr_feed": 1.181,
+                    "engagement_score": 50.98,
+                    "ctr_feed": 1.188,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -647,7 +618,7 @@
                 },
                 "Ameaça-Alívio": {
                     "growth_score": 0.0861,
-                    "engagement_score": 39.125,
+                    "engagement_score": 39.15,
                     "ctr_feed": 0.75,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -678,24 +649,34 @@
             },
             "complexidades_stats": {
                 "Alta": {
-                    "growth_score": 0.0342,
-                    "engagement_score": 16.8923,
-                    "ctr_feed": 0.7037,
-                    "taxa_salvamento": 0.0015,
+                    "growth_score": 0.0378,
+                    "engagement_score": 19.6008,
+                    "ctr_feed": 0.7224,
+                    "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 22
+                    "count": 24
                 },
                 "Média": {
-                    "growth_score": 0.0571,
-                    "engagement_score": 25.4476,
-                    "ctr_feed": 0.6503,
+                    "growth_score": 0.0599,
+                    "engagement_score": 26.6336,
+                    "ctr_feed": 0.703,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 17
+                    "count": 14
+                },
+                "Baixa": {
+                    "growth_score": 0.04,
+                    "engagement_score": 1.6,
+                    "ctr_feed": 1.1562,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "icc_por_tema": {}
@@ -703,69 +684,60 @@
         "mensal": {
             "periodo_dias": 30,
             "total_posts_analisados": 183,
-            "alcance_medio": 36.92,
-            "saves_medio": 0.2,
+            "alcance_medio": 38.11,
+            "saves_medio": 0.21,
             "distribuicao_temas": {
-                "Essencialismo (Greg McKeown)": 0.051,
-                "Marianne Williamson": 0.036,
-                "Princípios (Ray Dalio)": 0.047,
-                "A Vontade Herdada e a Imortalidade": 0.031,
-                "Blink (Malcolm Gladwell)": 0.054,
-                "Trabalho Focado (Cal Newport)": 0.046,
-                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.043,
-                "O Poder da Ação (Paulo Vieira)": 0.036,
-                "O Conceito de Liberdade Existencial": 0.035,
-                "Meditações (Marco Aurélio)": 0.035,
-                "Os Sonhos e a Ambição como Sentido da Vida": 0.039,
-                "A Arte da Guerra (Sun Tzu)": 0.038,
-                "Hábitos Atômicos (James Clear)": 0.027,
-                "Resumo Filosófico (Princípio da Existência)": 0.032,
-                "Malcolm X / Nelson Mandela": 0.021,
-                "Pertencimento e Laços Afetivos": 0.032,
-                "Preconceito e os Ciclos de Ódio": 0.026,
-                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.058,
-                "O Poder do Hábito (Charles Duhigg)": 0.035,
-                "Provérbios de Salomão": 0.034,
-                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.033,
-                "finanças": 0.185,
-                "Mais Esperto que o Diabo (Napoleon Hill)": 0.025
+                "Essencialismo (Greg McKeown)": 0.047,
+                "Princípios (Ray Dalio)": 0.045,
+                "A Vontade Herdada e a Imortalidade": 0.03,
+                "Blink (Malcolm Gladwell)": 0.051,
+                "Trabalho Focado (Cal Newport)": 0.044,
+                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.041,
+                "O Poder da Ação (Paulo Vieira)": 0.041,
+                "O Conceito de Liberdade Existencial": 0.033,
+                "Meditações (Marco Aurélio)": 0.033,
+                "Marianne Williamson": 0.037,
+                "Os Sonhos e a Ambição como Sentido da Vida": 0.037,
+                "A Arte da Guerra (Sun Tzu)": 0.035,
+                "Hábitos Atômicos (James Clear)": 0.028,
+                "Resumo Filosófico (Princípio da Existência)": 0.031,
+                "Malcolm X / Nelson Mandela": 0.02,
+                "Pertencimento e Laços Afetivos": 0.031,
+                "Preconceito e os Ciclos de Ódio": 0.025,
+                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.055,
+                "O Poder do Hábito (Charles Duhigg)": 0.033,
+                "Provérbios de Salomão": 0.032,
+                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.032,
+                "finanças": 0.164,
+                "Mais Esperto que o Diabo (Napoleon Hill)": 0.024,
+                "Disciplina Silenciosa": 0.051
             },
             "distribuicao_formatos": {
-                "pexels_story_noite": 0.21,
-                "reels_conquistador": 0.272,
-                "reels": 0.518
+                "pexels_story_noite": 0.202,
+                "reels_conquistador": 0.269,
+                "reels": 0.529
             },
             "distribuicao_estilos": {
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.222,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.266,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.256,
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.243,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.249,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.253,
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.255
             },
             "temas_stats": {
                 "Essencialismo (Greg McKeown)": {
-                    "growth_score": 0.0397,
-                    "engagement_score": 18.1518,
-                    "ctr_feed": 0.6016,
+                    "growth_score": 0.0383,
+                    "engagement_score": 17.6145,
+                    "ctr_feed": 0.6102,
                     "taxa_salvamento": 0.0027,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 11
                 },
-                "Marianne Williamson": {
-                    "growth_score": 0.0281,
-                    "engagement_score": 12.3855,
-                    "ctr_feed": 0.7192,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 11
-                },
                 "Princípios (Ray Dalio)": {
-                    "growth_score": 0.0368,
-                    "engagement_score": 15.6758,
-                    "ctr_feed": 0.6552,
+                    "growth_score": 0.0369,
+                    "engagement_score": 15.8183,
+                    "ctr_feed": 0.6563,
                     "taxa_salvamento": 0.0016,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -783,9 +755,9 @@
                     "count": 6
                 },
                 "Blink (Malcolm Gladwell)": {
-                    "growth_score": 0.0423,
-                    "engagement_score": 19.3333,
-                    "ctr_feed": 0.9222,
+                    "growth_score": 0.042,
+                    "engagement_score": 19.14,
+                    "ctr_feed": 0.9361,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -793,9 +765,9 @@
                     "count": 6
                 },
                 "Trabalho Focado (Cal Newport)": {
-                    "growth_score": 0.0358,
-                    "engagement_score": 17.6983,
-                    "ctr_feed": 0.5936,
+                    "growth_score": 0.036,
+                    "engagement_score": 17.7717,
+                    "ctr_feed": 0.6125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -803,29 +775,29 @@
                     "count": 12
                 },
                 "Os Segredos da Mente Milionária (T. Harv Eker)": {
-                    "growth_score": 0.0338,
-                    "engagement_score": 12.36,
-                    "ctr_feed": 0.5241,
+                    "growth_score": 0.0339,
+                    "engagement_score": 14.765,
+                    "ctr_feed": 0.5853,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 11
+                    "count": 12
                 },
                 "O Poder da Ação (Paulo Vieira)": {
-                    "growth_score": 0.0285,
-                    "engagement_score": 14.3557,
-                    "ctr_feed": 0.6704,
+                    "growth_score": 0.0335,
+                    "engagement_score": 15.1067,
+                    "ctr_feed": 0.5837,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 7
+                    "count": 6
                 },
                 "O Conceito de Liberdade Existencial": {
                     "growth_score": 0.027,
-                    "engagement_score": 12.265,
-                    "ctr_feed": 0.5792,
+                    "engagement_score": 12.3,
+                    "ctr_feed": 0.5946,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -833,14 +805,24 @@
                     "count": 10
                 },
                 "Meditações (Marco Aurélio)": {
-                    "growth_score": 0.0276,
-                    "engagement_score": 16.6,
-                    "ctr_feed": 0.5925,
+                    "growth_score": 0.0273,
+                    "engagement_score": 16.4975,
+                    "ctr_feed": 0.5981,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 12
+                },
+                "Marianne Williamson": {
+                    "growth_score": 0.0307,
+                    "engagement_score": 16.6243,
+                    "ctr_feed": 0.7814,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 7
                 },
                 "Os Sonhos e a Ambição como Sentido da Vida": {
                     "growth_score": 0.0304,
@@ -853,18 +835,18 @@
                     "count": 6
                 },
                 "A Arte da Guerra (Sun Tzu)": {
-                    "growth_score": 0.0294,
-                    "engagement_score": 76.6775,
-                    "ctr_feed": 0.6457,
+                    "growth_score": 0.0289,
+                    "engagement_score": 78.1108,
+                    "ctr_feed": 0.6393,
                     "taxa_salvamento": 0.0005,
-                    "taxa_compartilhamento": 0.0024,
+                    "taxa_compartilhamento": 0.0023,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 12
                 },
                 "Hábitos Atômicos (James Clear)": {
-                    "growth_score": 0.0212,
-                    "engagement_score": 10.3883,
+                    "growth_score": 0.0227,
+                    "engagement_score": 11.0575,
                     "ctr_feed": 0.7414,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -873,9 +855,9 @@
                     "count": 12
                 },
                 "Resumo Filosófico (Princípio da Existência)": {
-                    "growth_score": 0.025,
-                    "engagement_score": 12.0683,
-                    "ctr_feed": 0.6877,
+                    "growth_score": 0.0255,
+                    "engagement_score": 12.4,
+                    "ctr_feed": 0.7206,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -883,8 +865,8 @@
                     "count": 6
                 },
                 "Malcolm X / Nelson Mandela": {
-                    "growth_score": 0.0167,
-                    "engagement_score": 10.0614,
+                    "growth_score": 0.0168,
+                    "engagement_score": 10.1271,
                     "ctr_feed": 0.6061,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -933,9 +915,9 @@
                     "count": 6
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0269,
-                    "engagement_score": 12.19,
-                    "ctr_feed": 0.6632,
+                    "growth_score": 0.0259,
+                    "engagement_score": 11.7614,
+                    "ctr_feed": 0.6791,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -943,9 +925,9 @@
                     "count": 7
                 },
                 "Pai Rico, Pai Pobre (Robert Kiyosaki)": {
-                    "growth_score": 0.0262,
-                    "engagement_score": 9.2783,
-                    "ctr_feed": 0.5741,
+                    "growth_score": 0.0267,
+                    "engagement_score": 9.635,
+                    "ctr_feed": 0.5667,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -953,9 +935,9 @@
                     "count": 6
                 },
                 "finanças": {
-                    "growth_score": 0.1451,
-                    "engagement_score": 65.81,
-                    "ctr_feed": 1.4,
+                    "growth_score": 0.1351,
+                    "engagement_score": 61.29,
+                    "ctr_feed": 1.5,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -973,14 +955,14 @@
                     "count": 6
                 },
                 "Disciplina Silenciosa": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
+                    "growth_score": 0.0421,
+                    "engagement_score": 15.776,
+                    "ctr_feed": 0.8313,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 5
                 }
             },
             "formatos_stats": {
@@ -995,9 +977,9 @@
                     "count": 30
                 },
                 "pexels_story_noite": {
-                    "growth_score": 0.0368,
-                    "engagement_score": 2.3217,
-                    "ctr_feed": 1.1688,
+                    "growth_score": 0.0363,
+                    "engagement_score": 2.3317,
+                    "ctr_feed": 1.174,
                     "taxa_salvamento": 0.0023,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1005,9 +987,9 @@
                     "count": 30
                 },
                 "reels_conquistador": {
-                    "growth_score": 0.0477,
-                    "engagement_score": 60.7981,
-                    "ctr_feed": 1.2188,
+                    "growth_score": 0.0484,
+                    "engagement_score": 62.2475,
+                    "ctr_feed": 1.2254,
                     "taxa_salvamento": 0.0013,
                     "taxa_compartilhamento": 0.0012,
                     "taxa_visita_perfil": 0.0,
@@ -1016,7 +998,7 @@
                 },
                 "carousel": {
                     "growth_score": 0.0,
-                    "engagement_score": 0.8138,
+                    "engagement_score": 0.9,
                     "ctr_feed": 0.0,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -1025,9 +1007,9 @@
                     "count": 29
                 },
                 "reels": {
-                    "growth_score": 0.0908,
-                    "engagement_score": 41.4,
-                    "ctr_feed": 1.538,
+                    "growth_score": 0.095,
+                    "engagement_score": 43.2755,
+                    "ctr_feed": 1.6135,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1057,19 +1039,19 @@
             },
             "estilos_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0264,
-                    "engagement_score": 29.5095,
-                    "ctr_feed": 0.5792,
+                    "growth_score": 0.0296,
+                    "engagement_score": 31.2062,
+                    "ctr_feed": 0.6431,
                     "taxa_salvamento": 0.0001,
-                    "taxa_compartilhamento": 0.0007,
+                    "taxa_compartilhamento": 0.0006,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 44
+                    "count": 45
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0317,
-                    "engagement_score": 14.2803,
-                    "ctr_feed": 0.6922,
+                    "growth_score": 0.0304,
+                    "engagement_score": 13.6877,
+                    "ctr_feed": 0.654,
                     "taxa_salvamento": 0.0018,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1077,9 +1059,9 @@
                     "count": 39
                 },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.0305,
-                    "engagement_score": 13.2062,
-                    "ctr_feed": 0.6852,
+                    "growth_score": 0.0308,
+                    "engagement_score": 13.6835,
+                    "ctr_feed": 0.6934,
                     "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1087,31 +1069,31 @@
                     "count": 48
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0304,
-                    "engagement_score": 16.0181,
-                    "ctr_feed": 0.6995,
+                    "growth_score": 0.0311,
+                    "engagement_score": 16.3647,
+                    "ctr_feed": 0.72,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 52
+                    "count": 51
                 }
             },
             "ganchos_stats": {
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
-                    "growth_score": 0.026,
-                    "engagement_score": 9.0944,
-                    "ctr_feed": 0.5358,
+                    "growth_score": 0.0267,
+                    "engagement_score": 9.5256,
+                    "ctr_feed": 0.5508,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 132
+                    "count": 133
                 },
                 "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.": {
-                    "growth_score": 0.0477,
-                    "engagement_score": 60.7981,
-                    "ctr_feed": 1.2188,
+                    "growth_score": 0.0484,
+                    "engagement_score": 62.2475,
+                    "ctr_feed": 1.2254,
                     "taxa_salvamento": 0.0013,
                     "taxa_compartilhamento": 0.0012,
                     "taxa_visita_perfil": 0.0,
@@ -1119,21 +1101,21 @@
                     "count": 32
                 },
                 "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.": {
-                    "growth_score": 0.0258,
-                    "engagement_score": 9.2732,
-                    "ctr_feed": 0.6321,
-                    "taxa_salvamento": 0.0023,
+                    "growth_score": 0.0265,
+                    "engagement_score": 9.4828,
+                    "ctr_feed": 0.6659,
+                    "taxa_salvamento": 0.0024,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 19
+                    "count": 18
                 }
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0472,
-                    "engagement_score": 43.1189,
-                    "ctr_feed": 0.9934,
+                    "growth_score": 0.0504,
+                    "engagement_score": 45.1118,
+                    "ctr_feed": 1.0466,
                     "taxa_salvamento": 0.0013,
                     "taxa_compartilhamento": 0.0005,
                     "taxa_visita_perfil": 0.0,
@@ -1141,9 +1123,9 @@
                     "count": 38
                 },
                 "compartilhamento": {
-                    "growth_score": 0.0164,
-                    "engagement_score": 7.4246,
-                    "ctr_feed": 0.3874,
+                    "growth_score": 0.0159,
+                    "engagement_score": 7.3877,
+                    "ctr_feed": 0.3923,
                     "taxa_salvamento": 0.0009,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
@@ -1152,7 +1134,7 @@
                 },
                 "seguir": {
                     "growth_score": 0.0192,
-                    "engagement_score": 6.1347,
+                    "engagement_score": 6.1384,
                     "ctr_feed": 0.5673,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0,
@@ -1161,9 +1143,9 @@
                     "count": 55
                 },
                 "salvamento": {
-                    "growth_score": 0.0459,
-                    "engagement_score": 25.2679,
-                    "ctr_feed": 0.8592,
+                    "growth_score": 0.0469,
+                    "engagement_score": 26.1445,
+                    "ctr_feed": 0.8705,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
@@ -1173,9 +1155,9 @@
             },
             "imagens_stats": {
                 "B-roll": {
-                    "growth_score": 0.0302,
-                    "engagement_score": 9.4167,
-                    "ctr_feed": 0.9057,
+                    "growth_score": 0.0279,
+                    "engagement_score": 9.3971,
+                    "ctr_feed": 0.8757,
                     "taxa_salvamento": 0.0028,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1184,8 +1166,8 @@
                 },
                 "Cores Quentes": {
                     "growth_score": 0.0685,
-                    "engagement_score": 41.49,
-                    "ctr_feed": 1.1556,
+                    "engagement_score": 41.51,
+                    "ctr_feed": 1.1579,
                     "taxa_salvamento": 0.009,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1193,14 +1175,14 @@
                     "count": 3
                 },
                 "Minimalista": {
-                    "growth_score": 0.0289,
-                    "engagement_score": 14.5161,
-                    "ctr_feed": 0.6031,
+                    "growth_score": 0.0301,
+                    "engagement_score": 15.0637,
+                    "ctr_feed": 0.6229,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 124
+                    "count": 125
                 },
                 "Dark Luxury Cinematic": {
                     "growth_score": 0.0,
@@ -1210,12 +1192,12 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 3
+                    "count": 2
                 },
                 "Texto Dinâmico": {
-                    "growth_score": 0.0289,
-                    "engagement_score": 20.71,
-                    "ctr_feed": 1.4444,
+                    "growth_score": 0.0319,
+                    "engagement_score": 22.85,
+                    "ctr_feed": 1.4,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1245,9 +1227,9 @@
             },
             "musicas_stats": {
                 "Lofi": {
-                    "growth_score": 0.0342,
-                    "engagement_score": 13.936,
-                    "ctr_feed": 0.6349,
+                    "growth_score": 0.0344,
+                    "engagement_score": 14.318,
+                    "ctr_feed": 0.6683,
                     "taxa_salvamento": 0.0039,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1255,18 +1237,18 @@
                     "count": 5
                 },
                 "Misterioso": {
-                    "growth_score": 0.0332,
-                    "engagement_score": 15.8676,
-                    "ctr_feed": 0.736,
-                    "taxa_salvamento": 0.0007,
+                    "growth_score": 0.0335,
+                    "engagement_score": 15.9944,
+                    "ctr_feed": 0.7503,
+                    "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 123
+                    "count": 124
                 },
                 "Épico Minimalista": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -1275,21 +1257,11 @@
                     "count": 1
                 },
                 "Sem Música": {
-                    "growth_score": 0.0158,
-                    "engagement_score": 10.1645,
-                    "ctr_feed": 0.4684,
+                    "growth_score": 0.0174,
+                    "engagement_score": 11.181,
+                    "ctr_feed": 0.5153,
                     "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0008,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 11
-                },
-                "Acústico": {
-                    "growth_score": 0.0031,
-                    "engagement_score": 1.431,
-                    "ctr_feed": 0.15,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
+                    "taxa_compartilhamento": 0.0009,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 10
@@ -1314,6 +1286,16 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
+                "Acústico": {
+                    "growth_score": 0.0054,
+                    "engagement_score": 4.962,
+                    "ctr_feed": 0.1133,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 10
+                },
                 "Cinematográfico": {
                     "growth_score": 0.0177,
                     "engagement_score": 8.0525,
@@ -1337,19 +1319,19 @@
             },
             "tons_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0264,
-                    "engagement_score": 29.5095,
-                    "ctr_feed": 0.5792,
+                    "growth_score": 0.0296,
+                    "engagement_score": 31.2062,
+                    "ctr_feed": 0.6431,
                     "taxa_salvamento": 0.0001,
-                    "taxa_compartilhamento": 0.0007,
+                    "taxa_compartilhamento": 0.0006,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 44
+                    "count": 45
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0317,
-                    "engagement_score": 14.2803,
-                    "ctr_feed": 0.6922,
+                    "growth_score": 0.0304,
+                    "engagement_score": 13.6877,
+                    "ctr_feed": 0.654,
                     "taxa_salvamento": 0.0018,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1357,9 +1339,9 @@
                     "count": 39
                 },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.0305,
-                    "engagement_score": 13.2062,
-                    "ctr_feed": 0.6852,
+                    "growth_score": 0.0308,
+                    "engagement_score": 13.6835,
+                    "ctr_feed": 0.6934,
                     "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1367,21 +1349,21 @@
                     "count": 48
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0304,
-                    "engagement_score": 16.0181,
-                    "ctr_feed": 0.6995,
+                    "growth_score": 0.0311,
+                    "engagement_score": 16.3647,
+                    "ctr_feed": 0.72,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 52
+                    "count": 51
                 }
             },
             "estruturas_stats": {
                 "Problema-Solução": {
-                    "growth_score": 0.0268,
-                    "engagement_score": 9.1749,
-                    "ctr_feed": 0.5774,
+                    "growth_score": 0.0276,
+                    "engagement_score": 9.6084,
+                    "ctr_feed": 0.5996,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1389,8 +1371,8 @@
                     "count": 95
                 },
                 "Contradição Internalizada": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -1400,7 +1382,7 @@
                 },
                 "Ameaça-Alívio": {
                     "growth_score": 0.0266,
-                    "engagement_score": 8.554,
+                    "engagement_score": 8.564,
                     "ctr_feed": 0.5585,
                     "taxa_salvamento": 0.0029,
                     "taxa_compartilhamento": 0.0,
@@ -1429,9 +1411,9 @@
                     "count": 1
                 },
                 "Storytelling": {
-                    "growth_score": 0.0385,
-                    "engagement_score": 31.0879,
-                    "ctr_feed": 1.0195,
+                    "growth_score": 0.0392,
+                    "engagement_score": 31.9191,
+                    "ctr_feed": 1.0254,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0005,
                     "taxa_visita_perfil": 0.0,
@@ -1450,8 +1432,8 @@
                 },
                 "Declaração-Valor-Convicção": {
                     "growth_score": 0.0616,
-                    "engagement_score": 50.92,
-                    "ctr_feed": 1.181,
+                    "engagement_score": 50.98,
+                    "ctr_feed": 1.188,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1511,77 +1493,88 @@
             },
             "complexidades_stats": {
                 "Alta": {
-                    "growth_score": 0.0298,
-                    "engagement_score": 18.18,
-                    "ctr_feed": 0.7654,
-                    "taxa_salvamento": 0.0009,
-                    "taxa_compartilhamento": 0.0003,
+                    "growth_score": 0.0318,
+                    "engagement_score": 19.2004,
+                    "ctr_feed": 0.7904,
+                    "taxa_salvamento": 0.0008,
+                    "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 65
+                    "count": 67
                 },
                 "Média": {
-                    "growth_score": 0.0287,
-                    "engagement_score": 11.0966,
-                    "ctr_feed": 0.5731,
+                    "growth_score": 0.0285,
+                    "engagement_score": 11.2275,
+                    "ctr_feed": 0.5694,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 92
+                    "count": 89
+                },
+                "Baixa": {
+                    "growth_score": 0.04,
+                    "engagement_score": 1.6,
+                    "ctr_feed": 1.1562,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "icc_por_tema": {}
         },
         "trimestral": {
             "periodo_dias": 90,
-            "total_posts_analisados": 430,
-            "alcance_medio": 25.23,
+            "total_posts_analisados": 428,
+            "alcance_medio": 25.83,
             "saves_medio": 0.1,
             "distribuicao_temas": {
-                "O Conceito de Liberdade Existencial": 0.045,
-                "Os Sonhos e a Ambição como Sentido da Vida": 0.042,
-                "Mais Esperto que o Diabo (Napoleon Hill)": 0.027,
-                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.048,
-                "O Poder da Ação (Paulo Vieira)": 0.029,
-                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.029,
-                "Essencialismo (Greg McKeown)": 0.051,
-                "Provérbios de Salomão": 0.037,
-                "Preconceito e os Ciclos de Ódio": 0.038,
-                "Marianne Williamson": 0.032,
-                "Princípios (Ray Dalio)": 0.052,
-                "A Vontade Herdada e a Imortalidade": 0.036,
+                "O Conceito de Liberdade Existencial": 0.043,
+                "Os Sonhos e a Ambição como Sentido da Vida": 0.041,
+                "Mais Esperto que o Diabo (Napoleon Hill)": 0.026,
+                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.046,
+                "O Poder da Ação (Paulo Vieira)": 0.03,
+                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.028,
+                "Essencialismo (Greg McKeown)": 0.047,
+                "Provérbios de Salomão": 0.035,
+                "Preconceito e os Ciclos de Ódio": 0.037,
+                "Marianne Williamson": 0.031,
+                "A Vontade Herdada e a Imortalidade": 0.034,
                 "Malcolm X / Nelson Mandela": 0.019,
-                "Blink (Malcolm Gladwell)": 0.048,
-                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.044,
-                "Trabalho Focado (Cal Newport)": 0.044,
-                "Meditações (Marco Aurélio)": 0.034,
-                "Resumo Filosófico (Princípio da Existência)": 0.031,
-                "O Poder do Hábito (Charles Duhigg)": 0.03,
-                "A Arte da Guerra (Sun Tzu)": 0.034,
-                "Hábitos Atômicos (James Clear)": 0.029,
-                "Pertencimento e Laços Afetivos": 0.042,
-                "finanças": 0.18
+                "Princípios (Ray Dalio)": 0.047,
+                "Blink (Malcolm Gladwell)": 0.046,
+                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.043,
+                "Trabalho Focado (Cal Newport)": 0.043,
+                "Meditações (Marco Aurélio)": 0.033,
+                "Resumo Filosófico (Princípio da Existência)": 0.03,
+                "O Poder do Hábito (Charles Duhigg)": 0.029,
+                "A Arte da Guerra (Sun Tzu)": 0.033,
+                "Hábitos Atômicos (James Clear)": 0.027,
+                "Pertencimento e Laços Afetivos": 0.04,
+                "finanças": 0.162,
+                "Disciplina Silenciosa": 0.051
             },
             "distribuicao_formatos": {
-                "reels_noite": 0.199,
-                "pexels_story": 0.132,
-                "reels_conquistador": 0.189,
-                "reels_leads": 0.124,
-                "reels": 0.229,
+                "reels_noite": 0.195,
+                "pexels_story": 0.134,
+                "reels_conquistador": 0.192,
+                "reels_leads": 0.116,
+                "reels": 0.237,
                 "pexels_story_noite": 0.127
             },
             "distribuicao_estilos": {
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.257,
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.227,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.262,
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.254
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.251,
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.237,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.259,
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.252
             },
             "temas_stats": {
                 "O Conceito de Liberdade Existencial": {
                     "growth_score": 0.0361,
-                    "engagement_score": 19.9419,
-                    "ctr_feed": 0.9277,
+                    "engagement_score": 19.9586,
+                    "ctr_feed": 0.935,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1619,8 +1612,8 @@
                     "count": 22
                 },
                 "O Poder da Ação (Paulo Vieira)": {
-                    "growth_score": 0.0231,
-                    "engagement_score": 16.0291,
+                    "growth_score": 0.0247,
+                    "engagement_score": 16.7505,
                     "ctr_feed": 0.8138,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0,
@@ -1629,9 +1622,9 @@
                     "count": 22
                 },
                 "Pai Rico, Pai Pobre (Robert Kiyosaki)": {
-                    "growth_score": 0.0233,
-                    "engagement_score": 13.6155,
-                    "ctr_feed": 0.728,
+                    "growth_score": 0.0234,
+                    "engagement_score": 13.7127,
+                    "ctr_feed": 0.726,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1639,9 +1632,9 @@
                     "count": 22
                 },
                 "Essencialismo (Greg McKeown)": {
-                    "growth_score": 0.0407,
-                    "engagement_score": 19.7017,
-                    "ctr_feed": 0.6943,
+                    "growth_score": 0.0394,
+                    "engagement_score": 19.2092,
+                    "ctr_feed": 0.7022,
                     "taxa_salvamento": 0.0025,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1649,9 +1642,9 @@
                     "count": 12
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0296,
-                    "engagement_score": 18.8432,
-                    "ctr_feed": 0.7883,
+                    "growth_score": 0.0292,
+                    "engagement_score": 18.6853,
+                    "ctr_feed": 0.7941,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1669,24 +1662,14 @@
                     "count": 22
                 },
                 "Marianne Williamson": {
-                    "growth_score": 0.0259,
-                    "engagement_score": 13.9852,
-                    "ctr_feed": 0.8022,
+                    "growth_score": 0.0256,
+                    "engagement_score": 13.8014,
+                    "ctr_feed": 0.805,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 21
-                },
-                "Princípios (Ray Dalio)": {
-                    "growth_score": 0.0416,
-                    "engagement_score": 27.6211,
-                    "ctr_feed": 0.8473,
-                    "taxa_salvamento": 0.001,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 19
                 },
                 "A Vontade Herdada e a Imortalidade": {
                     "growth_score": 0.0287,
@@ -1699,8 +1682,8 @@
                     "count": 17
                 },
                 "Malcolm X / Nelson Mandela": {
-                    "growth_score": 0.0154,
-                    "engagement_score": 9.4262,
+                    "growth_score": 0.0155,
+                    "engagement_score": 9.4481,
                     "ctr_feed": 0.622,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -1708,10 +1691,20 @@
                     "conversao_perfil": 0.0,
                     "count": 21
                 },
+                "Princípios (Ray Dalio)": {
+                    "growth_score": 0.0389,
+                    "engagement_score": 18.0031,
+                    "ctr_feed": 0.7308,
+                    "taxa_salvamento": 0.0015,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 13
+                },
                 "Blink (Malcolm Gladwell)": {
-                    "growth_score": 0.0385,
-                    "engagement_score": 21.7505,
-                    "ctr_feed": 0.9929,
+                    "growth_score": 0.0384,
+                    "engagement_score": 21.6977,
+                    "ctr_feed": 0.9966,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1720,18 +1713,18 @@
                 },
                 "Os Segredos da Mente Milionária (T. Harv Eker)": {
                     "growth_score": 0.0357,
-                    "engagement_score": 24.0823,
-                    "ctr_feed": 0.8327,
+                    "engagement_score": 24.8274,
+                    "ctr_feed": 0.8512,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 22
+                    "count": 23
                 },
                 "Trabalho Focado (Cal Newport)": {
-                    "growth_score": 0.0354,
-                    "engagement_score": 18.0277,
-                    "ctr_feed": 0.6393,
+                    "growth_score": 0.0355,
+                    "engagement_score": 18.0954,
+                    "ctr_feed": 0.6567,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1739,9 +1732,9 @@
                     "count": 13
                 },
                 "Meditações (Marco Aurélio)": {
-                    "growth_score": 0.0276,
-                    "engagement_score": 16.6,
-                    "ctr_feed": 0.5925,
+                    "growth_score": 0.0273,
+                    "engagement_score": 16.4975,
+                    "ctr_feed": 0.5981,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
@@ -1749,9 +1742,9 @@
                     "count": 12
                 },
                 "Resumo Filosófico (Princípio da Existência)": {
-                    "growth_score": 0.0247,
-                    "engagement_score": 16.3929,
-                    "ctr_feed": 0.8021,
+                    "growth_score": 0.0249,
+                    "engagement_score": 16.4876,
+                    "ctr_feed": 0.8115,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1769,9 +1762,9 @@
                     "count": 21
                 },
                 "A Arte da Guerra (Sun Tzu)": {
-                    "growth_score": 0.0277,
-                    "engagement_score": 65.9569,
-                    "ctr_feed": 0.7193,
+                    "growth_score": 0.0273,
+                    "engagement_score": 67.0319,
+                    "ctr_feed": 0.7146,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0018,
                     "taxa_visita_perfil": 0.0,
@@ -1779,14 +1772,14 @@
                     "count": 16
                 },
                 "Hábitos Atômicos (James Clear)": {
-                    "growth_score": 0.0235,
-                    "engagement_score": 12.3792,
-                    "ctr_feed": 0.7963,
+                    "growth_score": 0.0227,
+                    "engagement_score": 11.0575,
+                    "ctr_feed": 0.7414,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 13
+                    "count": 12
                 },
                 "Pertencimento e Laços Afetivos": {
                     "growth_score": 0.0336,
@@ -1799,9 +1792,9 @@
                     "count": 21
                 },
                 "finanças": {
-                    "growth_score": 0.1451,
-                    "engagement_score": 65.81,
-                    "ctr_feed": 1.4,
+                    "growth_score": 0.1351,
+                    "engagement_score": 61.29,
+                    "ctr_feed": 1.5,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1809,26 +1802,26 @@
                     "count": 1
                 },
                 "Disciplina Silenciosa": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
+                    "growth_score": 0.0421,
+                    "engagement_score": 15.776,
+                    "ctr_feed": 0.8313,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 5
                 }
             },
             "formatos_stats": {
                 "reels_noite": {
-                    "growth_score": 0.0566,
-                    "engagement_score": 56.9728,
-                    "ctr_feed": 1.5722,
+                    "growth_score": 0.0548,
+                    "engagement_score": 55.2171,
+                    "ctr_feed": 1.5471,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 18
+                    "count": 17
                 },
                 "story_manha": {
                     "growth_score": 0.0,
@@ -1851,9 +1844,9 @@
                     "count": 18
                 },
                 "reels_conquistador": {
-                    "growth_score": 0.0539,
-                    "engagement_score": 54.2287,
-                    "ctr_feed": 1.3091,
+                    "growth_score": 0.054,
+                    "engagement_score": 54.8161,
+                    "ctr_feed": 1.3082,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0011,
                     "taxa_visita_perfil": 0.0,
@@ -1862,7 +1855,7 @@
                 },
                 "carousel": {
                     "growth_score": 0.0,
-                    "engagement_score": 0.9793,
+                    "engagement_score": 1.0181,
                     "ctr_feed": 0.0,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -1871,14 +1864,14 @@
                     "count": 58
                 },
                 "reels_leads": {
-                    "growth_score": 0.0354,
-                    "engagement_score": 66.1785,
-                    "ctr_feed": 1.4754,
-                    "taxa_salvamento": 0.0004,
-                    "taxa_compartilhamento": 0.005,
+                    "growth_score": 0.0326,
+                    "engagement_score": 61.1537,
+                    "ctr_feed": 1.4653,
+                    "taxa_salvamento": 0.0005,
+                    "taxa_compartilhamento": 0.0053,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 20
+                    "count": 19
                 },
                 "story_tarde": {
                     "growth_score": 0.0,
@@ -1891,9 +1884,9 @@
                     "count": 58
                 },
                 "reels": {
-                    "growth_score": 0.0653,
-                    "engagement_score": 39.6527,
-                    "ctr_feed": 1.4668,
+                    "growth_score": 0.0667,
+                    "engagement_score": 40.0227,
+                    "ctr_feed": 1.4968,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
@@ -1901,9 +1894,9 @@
                     "count": 80
                 },
                 "pexels_story_noite": {
-                    "growth_score": 0.0362,
-                    "engagement_score": 1.7259,
-                    "ctr_feed": 1.218,
+                    "growth_score": 0.0356,
+                    "engagement_score": 1.7455,
+                    "ctr_feed": 1.2119,
                     "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1923,19 +1916,19 @@
             },
             "estilos_stats": {
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.031,
-                    "engagement_score": 19.75,
-                    "ctr_feed": 0.8414,
+                    "growth_score": 0.0302,
+                    "engagement_score": 18.2056,
+                    "ctr_feed": 0.8331,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 99
+                    "count": 98
                 },
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 24.5731,
-                    "ctr_feed": 0.7842,
+                    "growth_score": 0.0285,
+                    "engagement_score": 24.8351,
+                    "ctr_feed": 0.7987,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
@@ -1943,9 +1936,9 @@
                     "count": 107
                 },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.0315,
-                    "engagement_score": 20.4612,
-                    "ctr_feed": 0.8039,
+                    "growth_score": 0.0311,
+                    "engagement_score": 20.1145,
+                    "ctr_feed": 0.8001,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1953,31 +1946,31 @@
                     "count": 109
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0306,
-                    "engagement_score": 18.974,
-                    "ctr_feed": 0.8051,
+                    "growth_score": 0.0303,
+                    "engagement_score": 19.1506,
+                    "ctr_feed": 0.802,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0016,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 115
+                    "count": 114
                 }
             },
             "ganchos_stats": {
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
-                    "growth_score": 0.0263,
-                    "engagement_score": 15.5641,
-                    "ctr_feed": 0.7149,
+                    "growth_score": 0.0262,
+                    "engagement_score": 14.9819,
+                    "ctr_feed": 0.7144,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0005,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 310
+                    "count": 308
                 },
                 "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.": {
-                    "growth_score": 0.0255,
-                    "engagement_score": 14.6447,
-                    "ctr_feed": 0.7789,
+                    "growth_score": 0.0252,
+                    "engagement_score": 14.5583,
+                    "ctr_feed": 0.7785,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1985,9 +1978,9 @@
                     "count": 59
                 },
                 "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.": {
-                    "growth_score": 0.0539,
-                    "engagement_score": 54.2287,
-                    "ctr_feed": 1.3091,
+                    "growth_score": 0.054,
+                    "engagement_score": 54.8161,
+                    "ctr_feed": 1.3082,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0011,
                     "taxa_visita_perfil": 0.0,
@@ -1997,29 +1990,29 @@
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0414,
-                    "engagement_score": 34.5493,
-                    "ctr_feed": 1.0349,
+                    "growth_score": 0.0429,
+                    "engagement_score": 35.4531,
+                    "ctr_feed": 1.0669,
                     "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0012,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 98
+                    "count": 97
                 },
                 "salvamento": {
-                    "growth_score": 0.0384,
-                    "engagement_score": 26.8516,
-                    "ctr_feed": 0.9043,
+                    "growth_score": 0.0386,
+                    "engagement_score": 26.8419,
+                    "ctr_feed": 0.9098,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0004,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 97
+                    "count": 96
                 },
                 "seguir": {
-                    "growth_score": 0.0196,
-                    "engagement_score": 10.9424,
-                    "ctr_feed": 0.6522,
+                    "growth_score": 0.019,
+                    "engagement_score": 10.9432,
+                    "ctr_feed": 0.6395,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2027,9 +2020,9 @@
                     "count": 118
                 },
                 "compartilhamento": {
-                    "growth_score": 0.0243,
-                    "engagement_score": 14.6599,
-                    "ctr_feed": 0.6951,
+                    "growth_score": 0.0234,
+                    "engagement_score": 12.9068,
+                    "ctr_feed": 0.6792,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0005,
                     "taxa_visita_perfil": 0.0,
@@ -2039,9 +2032,9 @@
             },
             "imagens_stats": {
                 "Minimalista": {
-                    "growth_score": 0.0295,
-                    "engagement_score": 20.3819,
-                    "ctr_feed": 0.7559,
+                    "growth_score": 0.0296,
+                    "engagement_score": 19.797,
+                    "ctr_feed": 0.7582,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
@@ -2049,14 +2042,14 @@
                     "count": 277
                 },
                 "B-roll": {
-                    "growth_score": 0.0358,
-                    "engagement_score": 15.6979,
-                    "ctr_feed": 1.0584,
+                    "growth_score": 0.0354,
+                    "engagement_score": 15.8983,
+                    "ctr_feed": 1.0564,
                     "taxa_salvamento": 0.0009,
                     "taxa_compartilhamento": 0.0016,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 81
+                    "count": 80
                 },
                 "Dark Luxury": {
                     "growth_score": 0.0,
@@ -2079,19 +2072,19 @@
                     "count": 1
                 },
                 "Texto Dinâmico": {
-                    "growth_score": 0.0285,
-                    "engagement_score": 33.7357,
-                    "ctr_feed": 1.1966,
+                    "growth_score": 0.0269,
+                    "engagement_score": 32.5733,
+                    "ctr_feed": 1.1479,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 7
+                    "count": 6
                 },
                 "Cores Quentes": {
                     "growth_score": 0.0626,
-                    "engagement_score": 42.208,
-                    "ctr_feed": 1.2767,
+                    "engagement_score": 42.22,
+                    "ctr_feed": 1.2781,
                     "taxa_salvamento": 0.0054,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2241,14 +2234,14 @@
             },
             "musicas_stats": {
                 "Misterioso": {
-                    "growth_score": 0.0332,
-                    "engagement_score": 21.8428,
-                    "ctr_feed": 0.9157,
+                    "growth_score": 0.033,
+                    "engagement_score": 21.2106,
+                    "ctr_feed": 0.9137,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0005,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 326
+                    "count": 323
                 },
                 "Cinematográfico": {
                     "growth_score": 0.0079,
@@ -2262,8 +2255,8 @@
                 },
                 "Lofi": {
                     "growth_score": 0.025,
-                    "engagement_score": 15.8418,
-                    "ctr_feed": 0.6026,
+                    "engagement_score": 15.9286,
+                    "ctr_feed": 0.6102,
                     "taxa_salvamento": 0.0009,
                     "taxa_compartilhamento": 0.0009,
                     "taxa_visita_perfil": 0.0,
@@ -2281,8 +2274,8 @@
                     "count": 1
                 },
                 "Épico Minimalista": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -2301,14 +2294,14 @@
                     "count": 16
                 },
                 "Acústico": {
-                    "growth_score": 0.0116,
-                    "engagement_score": 5.2824,
-                    "ctr_feed": 0.2325,
+                    "growth_score": 0.014,
+                    "engagement_score": 7.7456,
+                    "ctr_feed": 0.2825,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 17
+                    "count": 18
                 },
                 "Phonk": {
                     "growth_score": 0.0,
@@ -2403,19 +2396,19 @@
             },
             "tons_stats": {
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.031,
-                    "engagement_score": 19.75,
-                    "ctr_feed": 0.8414,
+                    "growth_score": 0.0302,
+                    "engagement_score": 18.2056,
+                    "ctr_feed": 0.8331,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 99
+                    "count": 98
                 },
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 24.5731,
-                    "ctr_feed": 0.7842,
+                    "growth_score": 0.0285,
+                    "engagement_score": 24.8351,
+                    "ctr_feed": 0.7987,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
@@ -2423,9 +2416,9 @@
                     "count": 107
                 },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.0315,
-                    "engagement_score": 20.4612,
-                    "ctr_feed": 0.8039,
+                    "growth_score": 0.0311,
+                    "engagement_score": 20.1145,
+                    "ctr_feed": 0.8001,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2433,26 +2426,26 @@
                     "count": 109
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0306,
-                    "engagement_score": 18.974,
-                    "ctr_feed": 0.8051,
+                    "growth_score": 0.0303,
+                    "engagement_score": 19.1506,
+                    "ctr_feed": 0.802,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0016,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 115
+                    "count": 114
                 }
             },
             "estruturas_stats": {
                 "Ameaça-Alívio": {
-                    "growth_score": 0.0299,
-                    "engagement_score": 21.0982,
-                    "ctr_feed": 0.8473,
+                    "growth_score": 0.0305,
+                    "engagement_score": 21.5273,
+                    "ctr_feed": 0.865,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 49
+                    "count": 48
                 },
                 "Quebra de Expectativa": {
                     "growth_score": 0.0021,
@@ -2465,8 +2458,8 @@
                     "count": 7
                 },
                 "Problema-Solução": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 15.5823,
+                    "growth_score": 0.0271,
+                    "engagement_score": 14.9958,
                     "ctr_feed": 0.7619,
                     "taxa_salvamento": 0.0001,
                     "taxa_compartilhamento": 0.0006,
@@ -2475,9 +2468,9 @@
                     "count": 252
                 },
                 "Storytelling": {
-                    "growth_score": 0.0468,
-                    "engagement_score": 37.4993,
-                    "ctr_feed": 1.1547,
+                    "growth_score": 0.0469,
+                    "engagement_score": 37.7761,
+                    "ctr_feed": 1.1535,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
@@ -2495,8 +2488,8 @@
                     "count": 4
                 },
                 "Contradição Internalizada": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -2566,8 +2559,8 @@
                 },
                 "Declaração-Valor-Convicção": {
                     "growth_score": 0.0616,
-                    "engagement_score": 50.92,
-                    "ctr_feed": 1.181,
+                    "engagement_score": 50.98,
+                    "ctr_feed": 1.188,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2605,14 +2598,14 @@
                     "count": 1
                 },
                 "Confronto de Autoridade": {
-                    "growth_score": 0.0638,
-                    "engagement_score": 64.7,
-                    "ctr_feed": 1.8077,
+                    "growth_score": 0.0409,
+                    "engagement_score": 42.58,
+                    "ctr_feed": 1.6154,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 1
                 },
                 "História-Princípio": {
                     "growth_score": 0.0254,
@@ -2687,70 +2680,81 @@
             },
             "complexidades_stats": {
                 "Média": {
-                    "growth_score": 0.0286,
-                    "engagement_score": 17.7478,
-                    "ctr_feed": 0.8014,
+                    "growth_score": 0.0281,
+                    "engagement_score": 17.0313,
+                    "ctr_feed": 0.7964,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 274
+                    "count": 268
                 },
                 "Alta": {
-                    "growth_score": 0.0331,
-                    "engagement_score": 23.5206,
-                    "ctr_feed": 0.847,
-                    "taxa_salvamento": 0.0006,
+                    "growth_score": 0.0337,
+                    "engagement_score": 23.7053,
+                    "ctr_feed": 0.8501,
+                    "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 127
+                    "count": 130
+                },
+                "Baixa": {
+                    "growth_score": 0.04,
+                    "engagement_score": 1.6,
+                    "ctr_feed": 1.1562,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "icc_por_tema": {}
         },
         "semestral": {
             "periodo_dias": 180,
-            "total_posts_analisados": 1073,
-            "alcance_medio": 39.16,
+            "total_posts_analisados": 1078,
+            "alcance_medio": 39.22,
             "saves_medio": 0.07,
             "distribuicao_temas": {
-                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.032,
+                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.031,
                 "Descoberto Automaticamente": 0.0,
-                "Provérbios de Salomão": 0.03,
-                "O Conceito de Liberdade Existencial": 0.03,
-                "Os Sonhos e a Ambição como Sentido da Vida": 0.028,
-                "Mais Esperto que o Diabo (Napoleon Hill)": 0.022,
-                "Trabalho Focado (Cal Newport)": 0.027,
-                "Princípios (Ray Dalio)": 0.04,
+                "Provérbios de Salomão": 0.029,
+                "O Conceito de Liberdade Existencial": 0.029,
+                "Os Sonhos e a Ambição como Sentido da Vida": 0.027,
+                "Mais Esperto que o Diabo (Napoleon Hill)": 0.021,
+                "Trabalho Focado (Cal Newport)": 0.026,
+                "Princípios (Ray Dalio)": 0.039,
                 "Malcolm X / Nelson Mandela": 0.02,
-                "espiritualidade": 0.031,
-                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.025,
-                "O Poder do Hábito (Charles Duhigg)": 0.022,
-                "Marianne Williamson": 0.028,
+                "espiritualidade": 0.03,
+                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.024,
+                "O Poder do Hábito (Charles Duhigg)": 0.021,
+                "Marianne Williamson": 0.027,
                 "O Poder da Ação (Paulo Vieira)": 0.028,
-                "Essencialismo (Greg McKeown)": 0.033,
-                "A Arte da Guerra (Sun Tzu)": 0.025,
+                "Essencialismo (Greg McKeown)": 0.031,
+                "A Arte da Guerra (Sun Tzu)": 0.024,
                 "Hábitos Atômicos (James Clear)": 0.021,
-                "liberdade": 0.015,
-                "Preconceito e os Ciclos de Ódio": 0.034,
-                "Blink (Malcolm Gladwell)": 0.04,
-                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.031,
+                "liberdade": 0.014,
+                "Preconceito e os Ciclos de Ódio": 0.033,
+                "Blink (Malcolm Gladwell)": 0.039,
+                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.03,
                 "A Vontade Herdada e a Imortalidade": 0.025,
                 "proposito": 0.015,
                 "Meditações (Marco Aurélio)": 0.023,
-                "Pertencimento e Laços Afetivos": 0.055,
-                "Resumo Filosófico (Princípio da Existência)": 0.043,
-                "psicologia": 0.028,
-                "financas": 0.036,
+                "Pertencimento e Laços Afetivos": 0.054,
+                "Resumo Filosófico (Princípio da Existência)": 0.042,
+                "psicologia": 0.027,
+                "financas": 0.035,
                 "superacao": 0.02,
-                "conexoes": 0.017,
-                "finanças": 0.149,
+                "conexoes": 0.016,
+                "finanças": 0.134,
+                "Disciplina Silenciosa": 0.042,
                 "filosofia": 0.023
             },
             "distribuicao_formatos": {
                 "reels_conquistador": 0.225,
-                "reels": 0.085,
+                "reels": 0.087,
                 "reels_noite": 0.185,
                 "pexels_story": 0.152,
                 "reels_leads": 0.185,
@@ -2758,13 +2762,13 @@
             },
             "distribuicao_estilos": {
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.067,
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.068,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.077,
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.07,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.076,
                 "Tom de acolhimento e paz mental: reconheça a luta silenciosa do leitor sem vitimismo (ex: 'Teve dias em que sua única opção era aguentar. E você aguentou. Lembre-se disso.')": 0.061,
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.071,
                 "Tom misterioso e confidencial: fale como se estivesse revelando um segredo que ninguém mais sabe (ex: 'Feche a porta. O que vou te contar agora é apenas para...')": 0.018,
                 "Tom de lealdade e princípios: exaltar a honra, o respeito e o valor de quem permanece de verdade (ex: 'Valiosas são as pessoas que te dão coisas caras: tempo, lealdade e respeito.')": 0.017,
-                "Tom de storytelling puro: narre uma cena real e específica com personagem, ambiente e tensão. Não entregue a moral explicitamente — deixe o leitor tirar sua própria conclusão (ex: 'Às 22h ele olhou para o celular, para a janela, para o teto. Escolheu o celular.')": 0.058,
+                "Tom de storytelling puro: narre uma cena real e específica com personagem, ambiente e tensão. Não entregue a moral explicitamente — deixe o leitor tirar sua própria conclusão (ex: 'Às 22h ele olhou para o celular, para a janela, para o teto. Escolheu o celular.')": 0.057,
                 "Tom de observação humana e postura: linguagem direta e elegante sobre impor limites em silêncio (ex: 'A temporada de dar satisfação pra quem não merece já passou.')": 0.014,
                 "Tom científico e analítico: explique as coisas como um neurologista ou psicólogo, usando fatos para destruir ilusões (ex: 'A dopamina que você busca no celular é a mesma que...')": 0.038,
                 "Tom de ironia leve e verdade cotidiana: exponha contradições humanas com leveza e um toque de humor sutil (ex: 'Fofocam sobre mim, mas continuam assistindo cada passo. Engraçado como a inveja é silenciosa.')": 0.127,
@@ -2774,7 +2778,7 @@
                 "Tom cínico e realista cru: destrua expectativas de filmes da Disney e traga para a vida real dura (ex: 'O mundo não deve nada a você. Se quiser algo, levante e...')": 0.048,
                 "Tom de maturidade serena e autoral: fale com quietude e sabedoria, sem gritos ou palestras (ex: 'O dia que parei de explicar minha vida foi o dia que comecei a vivê-la.')": 0.053,
                 "Tom de entrega pura de valor: ensine algo concreto e aplicável sem fazer o leitor se sentir errado. Fale como um mentor generoso que quer apenas ajudar (ex: 'Aqui está o que realmente funciona para isso. Sem enrolação.')": 0.034,
-                "Tom de humor e autoironia: ria com leveza de um padrão humano ridículo que afeta a todos, incluindo você mesmo. Sem apontar o dedo para ninguém (ex: 'A gente faz isso, fica frustrado, jura que não vai repetir, e repete amanhã mesmo.')": 0.084,
+                "Tom de humor e autoironia: ria com leveza de um padrão humano ridículo que afeta a todos, incluindo você mesmo. Sem apontar o dedo para ninguém (ex: 'A gente faz isso, fica frustrado, jura que não vai repetir, e repete amanhã mesmo.')": 0.083,
                 "Tom de urgência e alerta de perigo: chame a atenção de forma protetiva, instilando medo de perder tempo (ex: 'Você tem exatamente três meses antes de...')": 0.049
             },
             "temas_stats": {
@@ -2799,9 +2803,9 @@
                     "count": 268
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0294,
-                    "engagement_score": 24.3691,
-                    "ctr_feed": 0.9081,
+                    "growth_score": 0.0292,
+                    "engagement_score": 24.2753,
+                    "ctr_feed": 0.9116,
                     "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
@@ -2810,8 +2814,8 @@
                 },
                 "O Conceito de Liberdade Existencial": {
                     "growth_score": 0.0294,
-                    "engagement_score": 22.2867,
-                    "ctr_feed": 0.9022,
+                    "engagement_score": 22.2983,
+                    "ctr_feed": 0.9073,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2839,9 +2843,9 @@
                     "count": 37
                 },
                 "Trabalho Focado (Cal Newport)": {
-                    "growth_score": 0.0264,
-                    "engagement_score": 19.4363,
-                    "ctr_feed": 0.759,
+                    "growth_score": 0.0265,
+                    "engagement_score": 19.4657,
+                    "ctr_feed": 0.7666,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2850,8 +2854,8 @@
                 },
                 "Princípios (Ray Dalio)": {
                     "growth_score": 0.0395,
-                    "engagement_score": 28.505,
-                    "ctr_feed": 0.904,
+                    "engagement_score": 28.5762,
+                    "ctr_feed": 0.9045,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2860,7 +2864,7 @@
                 },
                 "Malcolm X / Nelson Mandela": {
                     "growth_score": 0.0197,
-                    "engagement_score": 19.7172,
+                    "engagement_score": 19.7279,
                     "ctr_feed": 0.7662,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
@@ -2879,9 +2883,9 @@
                     "count": 10
                 },
                 "Pai Rico, Pai Pobre (Robert Kiyosaki)": {
-                    "growth_score": 0.0242,
-                    "engagement_score": 24.4685,
-                    "ctr_feed": 0.8835,
+                    "growth_score": 0.0243,
+                    "engagement_score": 24.515,
+                    "ctr_feed": 0.8825,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2899,9 +2903,9 @@
                     "count": 39
                 },
                 "Marianne Williamson": {
-                    "growth_score": 0.0278,
-                    "engagement_score": 20.8517,
-                    "ctr_feed": 0.8222,
+                    "growth_score": 0.0276,
+                    "engagement_score": 20.7576,
+                    "ctr_feed": 0.8236,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
@@ -2909,8 +2913,8 @@
                     "count": 41
                 },
                 "O Poder da Ação (Paulo Vieira)": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 25.5128,
+                    "growth_score": 0.0283,
+                    "engagement_score": 25.9536,
                     "ctr_feed": 0.894,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0,
@@ -2919,9 +2923,9 @@
                     "count": 36
                 },
                 "Essencialismo (Greg McKeown)": {
-                    "growth_score": 0.0323,
-                    "engagement_score": 21.6821,
-                    "ctr_feed": 0.8151,
+                    "growth_score": 0.0316,
+                    "engagement_score": 21.4358,
+                    "ctr_feed": 0.8191,
                     "taxa_salvamento": 0.0012,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2929,9 +2933,9 @@
                     "count": 24
                 },
                 "A Arte da Guerra (Sun Tzu)": {
-                    "growth_score": 0.0248,
-                    "engagement_score": 45.7651,
-                    "ctr_feed": 0.7964,
+                    "growth_score": 0.0246,
+                    "engagement_score": 46.2062,
+                    "ctr_feed": 0.7945,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
@@ -2939,8 +2943,8 @@
                     "count": 39
                 },
                 "Hábitos Atômicos (James Clear)": {
-                    "growth_score": 0.0207,
-                    "engagement_score": 14.9065,
+                    "growth_score": 0.0213,
+                    "engagement_score": 15.1655,
                     "ctr_feed": 0.8609,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -2970,8 +2974,8 @@
                 },
                 "Blink (Malcolm Gladwell)": {
                     "growth_score": 0.0391,
-                    "engagement_score": 34.2141,
-                    "ctr_feed": 0.9682,
+                    "engagement_score": 34.1877,
+                    "ctr_feed": 0.9701,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2979,14 +2983,14 @@
                     "count": 44
                 },
                 "Os Segredos da Mente Milionária (T. Harv Eker)": {
-                    "growth_score": 0.0305,
-                    "engagement_score": 25.6297,
-                    "ctr_feed": 0.8402,
+                    "growth_score": 0.0307,
+                    "engagement_score": 26.1169,
+                    "ctr_feed": 0.8532,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 31
+                    "count": 32
                 },
                 "A Vontade Herdada e a Imortalidade": {
                     "growth_score": 0.0248,
@@ -3009,9 +3013,9 @@
                     "count": 17
                 },
                 "Meditações (Marco Aurélio)": {
-                    "growth_score": 0.0228,
-                    "engagement_score": 20.3797,
-                    "ctr_feed": 0.7747,
+                    "growth_score": 0.0227,
+                    "engagement_score": 20.3387,
+                    "ctr_feed": 0.7769,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
@@ -3029,9 +3033,9 @@
                     "count": 27
                 },
                 "Resumo Filosófico (Princípio da Existência)": {
-                    "growth_score": 0.0419,
-                    "engagement_score": 29.5908,
-                    "ctr_feed": 0.8797,
+                    "growth_score": 0.042,
+                    "engagement_score": 29.6738,
+                    "ctr_feed": 0.8879,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -3079,14 +3083,24 @@
                     "count": 6
                 },
                 "finanças": {
-                    "growth_score": 0.1451,
-                    "engagement_score": 65.81,
-                    "ctr_feed": 1.4,
+                    "growth_score": 0.1351,
+                    "engagement_score": 61.29,
+                    "ctr_feed": 1.5,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Disciplina Silenciosa": {
+                    "growth_score": 0.0421,
+                    "engagement_score": 15.776,
+                    "ctr_feed": 0.8313,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
                 },
                 "filosofia": {
                     "growth_score": 0.0229,
@@ -3097,38 +3111,28 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 5
-                },
-                "Disciplina Silenciosa": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 }
             },
             "formatos_stats": {
                 "reels_conquistador": {
-                    "growth_score": 0.0475,
-                    "engagement_score": 52.8751,
-                    "ctr_feed": 1.2674,
+                    "growth_score": 0.0476,
+                    "engagement_score": 53.06,
+                    "ctr_feed": 1.2687,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 103
+                    "count": 104
                 },
                 "reels": {
-                    "growth_score": 0.0179,
-                    "engagement_score": 50.2714,
-                    "ctr_feed": 1.2891,
+                    "growth_score": 0.0183,
+                    "engagement_score": 50.324,
+                    "ctr_feed": 1.2951,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0004,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 421
+                    "count": 422
                 },
                 "reels_noite": {
                     "growth_score": 0.0391,
@@ -3158,7 +3162,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 84
+                    "count": 85
                 },
                 "pexels_story": {
                     "growth_score": 0.0321,
@@ -3182,23 +3186,23 @@
                 },
                 "carousel": {
                     "growth_score": 0.0,
-                    "engagement_score": 1.0778,
+                    "engagement_score": 1.1,
                     "ctr_feed": 0.0,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 81
+                    "count": 82
                 },
                 "pexels_story_noite": {
                     "growth_score": 0.0353,
-                    "engagement_score": 3.5407,
-                    "ctr_feed": 1.1799,
+                    "engagement_score": 3.5196,
+                    "ctr_feed": 1.1797,
                     "taxa_salvamento": 0.001,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 91
+                    "count": 92
                 },
                 "story": {
                     "growth_score": 0.0,
@@ -3214,33 +3218,33 @@
             "estilos_stats": {
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
                     "growth_score": 0.027,
-                    "engagement_score": 24.3686,
-                    "ctr_feed": 0.847,
+                    "engagement_score": 24.3702,
+                    "ctr_feed": 0.8464,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 191
+                    "count": 193
                 },
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0276,
-                    "engagement_score": 30.9269,
-                    "ctr_feed": 0.8831,
+                    "growth_score": 0.0284,
+                    "engagement_score": 31.148,
+                    "ctr_feed": 0.8962,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 203
+                    "count": 205
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0311,
-                    "engagement_score": 27.7264,
-                    "ctr_feed": 0.8929,
+                    "growth_score": 0.0308,
+                    "engagement_score": 27.5321,
+                    "ctr_feed": 0.8882,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 187
+                    "count": 188
                 },
                 "Tom de acolhimento e paz mental: reconheça a luta silenciosa do leitor sem vitimismo (ex: 'Teve dias em que sua única opção era aguentar. E você aguentou. Lembre-se disso.')": {
                     "growth_score": 0.0246,
@@ -3254,8 +3258,8 @@
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
                     "growth_score": 0.0285,
-                    "engagement_score": 24.3504,
-                    "ctr_feed": 0.8399,
+                    "engagement_score": 24.3589,
+                    "ctr_feed": 0.8417,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0011,
                     "taxa_visita_perfil": 0.0,
@@ -3406,23 +3410,23 @@
             "ganchos_stats": {
                 "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.": {
                     "growth_score": 0.0501,
-                    "engagement_score": 52.9011,
-                    "ctr_feed": 1.2794,
+                    "engagement_score": 53.101,
+                    "ctr_feed": 1.2807,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 95
+                    "count": 96
                 },
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
-                    "growth_score": 0.0263,
-                    "engagement_score": 23.3604,
-                    "ctr_feed": 0.7925,
+                    "growth_score": 0.0265,
+                    "engagement_score": 23.3394,
+                    "ctr_feed": 0.7959,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 540
+                    "count": 544
                 },
                 "AFIRMAÇÃO QUE CHOCA — Abra com uma verdade impopular e ousada.": {
                     "growth_score": 0.0338,
@@ -3435,9 +3439,9 @@
                     "count": 9
                 },
                 "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.": {
-                    "growth_score": 0.0229,
-                    "engagement_score": 15.92,
-                    "ctr_feed": 0.7964,
+                    "growth_score": 0.0228,
+                    "engagement_score": 15.8669,
+                    "ctr_feed": 0.7962,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -3527,44 +3531,44 @@
             },
             "ctas_stats": {
                 "salvamento": {
-                    "growth_score": 0.0315,
-                    "engagement_score": 33.2264,
-                    "ctr_feed": 0.8944,
+                    "growth_score": 0.0316,
+                    "engagement_score": 33.347,
+                    "ctr_feed": 0.8978,
                     "taxa_salvamento": 0.0007,
-                    "taxa_compartilhamento": 0.0004,
+                    "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 213
+                    "count": 214
                 },
                 "compartilhamento": {
-                    "growth_score": 0.0263,
-                    "engagement_score": 22.5419,
-                    "ctr_feed": 0.8152,
+                    "growth_score": 0.0262,
+                    "engagement_score": 22.3233,
+                    "ctr_feed": 0.8134,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 207
+                    "count": 209
                 },
                 "comentario": {
-                    "growth_score": 0.0345,
-                    "engagement_score": 34.0314,
-                    "ctr_feed": 0.9816,
+                    "growth_score": 0.0352,
+                    "engagement_score": 34.3408,
+                    "ctr_feed": 0.9957,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 180
+                    "count": 181
                 },
                 "seguir": {
-                    "growth_score": 0.0217,
-                    "engagement_score": 20.9907,
-                    "ctr_feed": 0.8042,
+                    "growth_score": 0.0216,
+                    "engagement_score": 20.8917,
+                    "ctr_feed": 0.8003,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 205
+                    "count": 206
                 }
             },
             "imagens_stats": {
@@ -3589,24 +3593,24 @@
                     "count": 1
                 },
                 "Minimalista": {
-                    "growth_score": 0.0295,
-                    "engagement_score": 23.7267,
-                    "ctr_feed": 0.7843,
+                    "growth_score": 0.0298,
+                    "engagement_score": 23.8022,
+                    "ctr_feed": 0.7913,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 373
+                    "count": 377
                 },
                 "B-roll": {
-                    "growth_score": 0.0313,
-                    "engagement_score": 15.9588,
-                    "ctr_feed": 1.0187,
+                    "growth_score": 0.0312,
+                    "engagement_score": 15.8714,
+                    "ctr_feed": 1.0144,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0009,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 172
+                    "count": 173
                 },
                 "Luxo Dinâmico": {
                     "growth_score": 0.0,
@@ -3650,8 +3654,8 @@
                 },
                 "Texto Dinâmico": {
                     "growth_score": 0.0216,
-                    "engagement_score": 52.3192,
-                    "ctr_feed": 1.0209,
+                    "engagement_score": 52.3543,
+                    "ctr_feed": 1.0201,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
@@ -3680,8 +3684,8 @@
                 },
                 "Cores Quentes": {
                     "growth_score": 0.0531,
-                    "engagement_score": 52.6135,
-                    "ctr_feed": 1.1297,
+                    "engagement_score": 52.6171,
+                    "ctr_feed": 1.1301,
                     "taxa_salvamento": 0.0021,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
@@ -4612,13 +4616,13 @@
             "musicas_stats": {
                 "Misterioso": {
                     "growth_score": 0.0317,
-                    "engagement_score": 26.8822,
-                    "ctr_feed": 0.9585,
+                    "engagement_score": 26.7917,
+                    "ctr_feed": 0.9601,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0004,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 532
+                    "count": 536
                 },
                 "Neoclássica": {
                     "growth_score": 0.0456,
@@ -4662,8 +4666,8 @@
                 },
                 "Lofi": {
                     "growth_score": 0.0228,
-                    "engagement_score": 12.6816,
-                    "ctr_feed": 0.5587,
+                    "engagement_score": 12.7332,
+                    "ctr_feed": 0.5632,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
@@ -4801,8 +4805,8 @@
                     "count": 11
                 },
                 "Épico Minimalista": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -4851,14 +4855,14 @@
                     "count": 19
                 },
                 "Acústico": {
-                    "growth_score": 0.0092,
-                    "engagement_score": 6.4364,
-                    "ctr_feed": 0.2964,
+                    "growth_score": 0.0108,
+                    "engagement_score": 7.9255,
+                    "ctr_feed": 0.3253,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 28
+                    "count": 29
                 },
                 "Misterioso e Contemplativo": {
                     "growth_score": 0.0178,
@@ -5644,33 +5648,33 @@
             "tons_stats": {
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
                     "growth_score": 0.027,
-                    "engagement_score": 24.3686,
-                    "ctr_feed": 0.847,
+                    "engagement_score": 24.3702,
+                    "ctr_feed": 0.8464,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 191
+                    "count": 193
                 },
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0276,
-                    "engagement_score": 30.9269,
-                    "ctr_feed": 0.8831,
+                    "growth_score": 0.0284,
+                    "engagement_score": 31.148,
+                    "ctr_feed": 0.8962,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 203
+                    "count": 205
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0311,
-                    "engagement_score": 27.7264,
-                    "ctr_feed": 0.8929,
+                    "growth_score": 0.0308,
+                    "engagement_score": 27.5321,
+                    "ctr_feed": 0.8882,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 187
+                    "count": 188
                 },
                 "Tom de acolhimento e paz mental: reconheça a luta silenciosa do leitor sem vitimismo (ex: 'Teve dias em que sua única opção era aguentar. E você aguentou. Lembre-se disso.')": {
                     "growth_score": 0.0246,
@@ -5684,8 +5688,8 @@
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
                     "growth_score": 0.0285,
-                    "engagement_score": 24.3504,
-                    "ctr_feed": 0.8399,
+                    "engagement_score": 24.3589,
+                    "ctr_feed": 0.8417,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0011,
                     "taxa_visita_perfil": 0.0,
@@ -5856,7 +5860,7 @@
                 },
                 "Ameaça-Alívio": {
                     "growth_score": 0.0265,
-                    "engagement_score": 28.7643,
+                    "engagement_score": 28.7656,
                     "ctr_feed": 0.9508,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0,
@@ -5875,14 +5879,14 @@
                     "count": 7
                 },
                 "Problema-Solução": {
-                    "growth_score": 0.0262,
-                    "engagement_score": 18.8603,
-                    "ctr_feed": 0.7847,
+                    "growth_score": 0.0264,
+                    "engagement_score": 18.8123,
+                    "ctr_feed": 0.7886,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0005,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 376
+                    "count": 380
                 },
                 "Problema-Solução Clássico": {
                     "growth_score": 0.0213,
@@ -5905,14 +5909,14 @@
                     "count": 4
                 },
                 "Storytelling": {
-                    "growth_score": 0.049,
-                    "engagement_score": 40.8768,
-                    "ctr_feed": 1.1553,
-                    "taxa_salvamento": 0.0012,
+                    "growth_score": 0.0491,
+                    "engagement_score": 41.0212,
+                    "ctr_feed": 1.158,
+                    "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0006,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 84
+                    "count": 85
                 },
                 "Mudança de Perspectiva": {
                     "growth_score": 0.0173,
@@ -6025,8 +6029,8 @@
                     "count": 3
                 },
                 "Contradição Internalizada": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -6356,8 +6360,8 @@
                 },
                 "Declaração-Valor-Convicção": {
                     "growth_score": 0.0616,
-                    "engagement_score": 50.92,
-                    "ctr_feed": 1.181,
+                    "engagement_score": 50.98,
+                    "ctr_feed": 1.188,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -6747,19 +6751,19 @@
             },
             "complexidades_stats": {
                 "Alta": {
-                    "growth_score": 0.0283,
-                    "engagement_score": 27.4682,
-                    "ctr_feed": 0.8536,
+                    "growth_score": 0.0287,
+                    "engagement_score": 27.5495,
+                    "ctr_feed": 0.8574,
                     "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0006,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 254
+                    "count": 258
                 },
                 "Média": {
                     "growth_score": 0.0285,
-                    "engagement_score": 26.92,
-                    "ctr_feed": 0.8929,
+                    "engagement_score": 26.9082,
+                    "ctr_feed": 0.8937,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
@@ -6777,60 +6781,61 @@
                     "count": 3
                 },
                 "Baixa": {
-                    "growth_score": 0.0173,
-                    "engagement_score": 47.53,
-                    "ctr_feed": 1.1405,
+                    "growth_score": 0.021,
+                    "engagement_score": 39.875,
+                    "ctr_feed": 1.1432,
                     "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0015,
+                    "taxa_compartilhamento": 0.0013,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
+                    "count": 6
                 }
             },
             "icc_por_tema": {}
         },
         "anual": {
             "periodo_dias": 365,
-            "total_posts_analisados": 1073,
-            "alcance_medio": 39.16,
+            "total_posts_analisados": 1078,
+            "alcance_medio": 39.22,
             "saves_medio": 0.07,
             "distribuicao_temas": {
-                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.032,
+                "A Relatividade da Justiça e a Crítica ao Autoritarismo": 0.031,
                 "Descoberto Automaticamente": 0.0,
-                "Provérbios de Salomão": 0.03,
-                "O Conceito de Liberdade Existencial": 0.03,
-                "Os Sonhos e a Ambição como Sentido da Vida": 0.028,
-                "Mais Esperto que o Diabo (Napoleon Hill)": 0.022,
-                "Trabalho Focado (Cal Newport)": 0.027,
-                "Princípios (Ray Dalio)": 0.04,
+                "Provérbios de Salomão": 0.029,
+                "O Conceito de Liberdade Existencial": 0.029,
+                "Os Sonhos e a Ambição como Sentido da Vida": 0.027,
+                "Mais Esperto que o Diabo (Napoleon Hill)": 0.021,
+                "Trabalho Focado (Cal Newport)": 0.026,
+                "Princípios (Ray Dalio)": 0.039,
                 "Malcolm X / Nelson Mandela": 0.02,
-                "espiritualidade": 0.031,
-                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.025,
-                "O Poder do Hábito (Charles Duhigg)": 0.022,
-                "Marianne Williamson": 0.028,
+                "espiritualidade": 0.03,
+                "Pai Rico, Pai Pobre (Robert Kiyosaki)": 0.024,
+                "O Poder do Hábito (Charles Duhigg)": 0.021,
+                "Marianne Williamson": 0.027,
                 "O Poder da Ação (Paulo Vieira)": 0.028,
-                "Essencialismo (Greg McKeown)": 0.033,
-                "A Arte da Guerra (Sun Tzu)": 0.025,
+                "Essencialismo (Greg McKeown)": 0.031,
+                "A Arte da Guerra (Sun Tzu)": 0.024,
                 "Hábitos Atômicos (James Clear)": 0.021,
-                "liberdade": 0.015,
-                "Preconceito e os Ciclos de Ódio": 0.034,
-                "Blink (Malcolm Gladwell)": 0.04,
-                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.031,
+                "liberdade": 0.014,
+                "Preconceito e os Ciclos de Ódio": 0.033,
+                "Blink (Malcolm Gladwell)": 0.039,
+                "Os Segredos da Mente Milionária (T. Harv Eker)": 0.03,
                 "A Vontade Herdada e a Imortalidade": 0.025,
                 "proposito": 0.015,
                 "Meditações (Marco Aurélio)": 0.023,
-                "Pertencimento e Laços Afetivos": 0.055,
-                "Resumo Filosófico (Princípio da Existência)": 0.043,
-                "psicologia": 0.028,
-                "financas": 0.036,
+                "Pertencimento e Laços Afetivos": 0.054,
+                "Resumo Filosófico (Princípio da Existência)": 0.042,
+                "psicologia": 0.027,
+                "financas": 0.035,
                 "superacao": 0.02,
-                "conexoes": 0.017,
-                "finanças": 0.149,
+                "conexoes": 0.016,
+                "finanças": 0.134,
+                "Disciplina Silenciosa": 0.042,
                 "filosofia": 0.023
             },
             "distribuicao_formatos": {
                 "reels_conquistador": 0.225,
-                "reels": 0.085,
+                "reels": 0.087,
                 "reels_noite": 0.185,
                 "pexels_story": 0.152,
                 "reels_leads": 0.185,
@@ -6838,13 +6843,13 @@
             },
             "distribuicao_estilos": {
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.067,
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.068,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.077,
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.07,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.076,
                 "Tom de acolhimento e paz mental: reconheça a luta silenciosa do leitor sem vitimismo (ex: 'Teve dias em que sua única opção era aguentar. E você aguentou. Lembre-se disso.')": 0.061,
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.071,
                 "Tom misterioso e confidencial: fale como se estivesse revelando um segredo que ninguém mais sabe (ex: 'Feche a porta. O que vou te contar agora é apenas para...')": 0.018,
                 "Tom de lealdade e princípios: exaltar a honra, o respeito e o valor de quem permanece de verdade (ex: 'Valiosas são as pessoas que te dão coisas caras: tempo, lealdade e respeito.')": 0.017,
-                "Tom de storytelling puro: narre uma cena real e específica com personagem, ambiente e tensão. Não entregue a moral explicitamente — deixe o leitor tirar sua própria conclusão (ex: 'Às 22h ele olhou para o celular, para a janela, para o teto. Escolheu o celular.')": 0.058,
+                "Tom de storytelling puro: narre uma cena real e específica com personagem, ambiente e tensão. Não entregue a moral explicitamente — deixe o leitor tirar sua própria conclusão (ex: 'Às 22h ele olhou para o celular, para a janela, para o teto. Escolheu o celular.')": 0.057,
                 "Tom de observação humana e postura: linguagem direta e elegante sobre impor limites em silêncio (ex: 'A temporada de dar satisfação pra quem não merece já passou.')": 0.014,
                 "Tom científico e analítico: explique as coisas como um neurologista ou psicólogo, usando fatos para destruir ilusões (ex: 'A dopamina que você busca no celular é a mesma que...')": 0.038,
                 "Tom de ironia leve e verdade cotidiana: exponha contradições humanas com leveza e um toque de humor sutil (ex: 'Fofocam sobre mim, mas continuam assistindo cada passo. Engraçado como a inveja é silenciosa.')": 0.127,
@@ -6854,7 +6859,7 @@
                 "Tom cínico e realista cru: destrua expectativas de filmes da Disney e traga para a vida real dura (ex: 'O mundo não deve nada a você. Se quiser algo, levante e...')": 0.048,
                 "Tom de maturidade serena e autoral: fale com quietude e sabedoria, sem gritos ou palestras (ex: 'O dia que parei de explicar minha vida foi o dia que comecei a vivê-la.')": 0.053,
                 "Tom de entrega pura de valor: ensine algo concreto e aplicável sem fazer o leitor se sentir errado. Fale como um mentor generoso que quer apenas ajudar (ex: 'Aqui está o que realmente funciona para isso. Sem enrolação.')": 0.034,
-                "Tom de humor e autoironia: ria com leveza de um padrão humano ridículo que afeta a todos, incluindo você mesmo. Sem apontar o dedo para ninguém (ex: 'A gente faz isso, fica frustrado, jura que não vai repetir, e repete amanhã mesmo.')": 0.084,
+                "Tom de humor e autoironia: ria com leveza de um padrão humano ridículo que afeta a todos, incluindo você mesmo. Sem apontar o dedo para ninguém (ex: 'A gente faz isso, fica frustrado, jura que não vai repetir, e repete amanhã mesmo.')": 0.083,
                 "Tom de urgência e alerta de perigo: chame a atenção de forma protetiva, instilando medo de perder tempo (ex: 'Você tem exatamente três meses antes de...')": 0.049
             },
             "temas_stats": {
@@ -6879,9 +6884,9 @@
                     "count": 268
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0294,
-                    "engagement_score": 24.3691,
-                    "ctr_feed": 0.9081,
+                    "growth_score": 0.0292,
+                    "engagement_score": 24.2753,
+                    "ctr_feed": 0.9116,
                     "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
@@ -6890,8 +6895,8 @@
                 },
                 "O Conceito de Liberdade Existencial": {
                     "growth_score": 0.0294,
-                    "engagement_score": 22.2867,
-                    "ctr_feed": 0.9022,
+                    "engagement_score": 22.2983,
+                    "ctr_feed": 0.9073,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -6919,9 +6924,9 @@
                     "count": 37
                 },
                 "Trabalho Focado (Cal Newport)": {
-                    "growth_score": 0.0264,
-                    "engagement_score": 19.4363,
-                    "ctr_feed": 0.759,
+                    "growth_score": 0.0265,
+                    "engagement_score": 19.4657,
+                    "ctr_feed": 0.7666,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -6930,8 +6935,8 @@
                 },
                 "Princípios (Ray Dalio)": {
                     "growth_score": 0.0395,
-                    "engagement_score": 28.505,
-                    "ctr_feed": 0.904,
+                    "engagement_score": 28.5762,
+                    "ctr_feed": 0.9045,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -6940,7 +6945,7 @@
                 },
                 "Malcolm X / Nelson Mandela": {
                     "growth_score": 0.0197,
-                    "engagement_score": 19.7172,
+                    "engagement_score": 19.7279,
                     "ctr_feed": 0.7662,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
@@ -6959,9 +6964,9 @@
                     "count": 10
                 },
                 "Pai Rico, Pai Pobre (Robert Kiyosaki)": {
-                    "growth_score": 0.0242,
-                    "engagement_score": 24.4685,
-                    "ctr_feed": 0.8835,
+                    "growth_score": 0.0243,
+                    "engagement_score": 24.515,
+                    "ctr_feed": 0.8825,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -6979,9 +6984,9 @@
                     "count": 39
                 },
                 "Marianne Williamson": {
-                    "growth_score": 0.0278,
-                    "engagement_score": 20.8517,
-                    "ctr_feed": 0.8222,
+                    "growth_score": 0.0276,
+                    "engagement_score": 20.7576,
+                    "ctr_feed": 0.8236,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
@@ -6989,8 +6994,8 @@
                     "count": 41
                 },
                 "O Poder da Ação (Paulo Vieira)": {
-                    "growth_score": 0.0273,
-                    "engagement_score": 25.5128,
+                    "growth_score": 0.0283,
+                    "engagement_score": 25.9536,
                     "ctr_feed": 0.894,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0,
@@ -6999,9 +7004,9 @@
                     "count": 36
                 },
                 "Essencialismo (Greg McKeown)": {
-                    "growth_score": 0.0323,
-                    "engagement_score": 21.6821,
-                    "ctr_feed": 0.8151,
+                    "growth_score": 0.0316,
+                    "engagement_score": 21.4358,
+                    "ctr_feed": 0.8191,
                     "taxa_salvamento": 0.0012,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -7009,9 +7014,9 @@
                     "count": 24
                 },
                 "A Arte da Guerra (Sun Tzu)": {
-                    "growth_score": 0.0248,
-                    "engagement_score": 45.7651,
-                    "ctr_feed": 0.7964,
+                    "growth_score": 0.0246,
+                    "engagement_score": 46.2062,
+                    "ctr_feed": 0.7945,
                     "taxa_salvamento": 0.0007,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
@@ -7019,8 +7024,8 @@
                     "count": 39
                 },
                 "Hábitos Atômicos (James Clear)": {
-                    "growth_score": 0.0207,
-                    "engagement_score": 14.9065,
+                    "growth_score": 0.0213,
+                    "engagement_score": 15.1655,
                     "ctr_feed": 0.8609,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -7050,8 +7055,8 @@
                 },
                 "Blink (Malcolm Gladwell)": {
                     "growth_score": 0.0391,
-                    "engagement_score": 34.2141,
-                    "ctr_feed": 0.9682,
+                    "engagement_score": 34.1877,
+                    "ctr_feed": 0.9701,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -7059,14 +7064,14 @@
                     "count": 44
                 },
                 "Os Segredos da Mente Milionária (T. Harv Eker)": {
-                    "growth_score": 0.0305,
-                    "engagement_score": 25.6297,
-                    "ctr_feed": 0.8402,
+                    "growth_score": 0.0307,
+                    "engagement_score": 26.1169,
+                    "ctr_feed": 0.8532,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 31
+                    "count": 32
                 },
                 "A Vontade Herdada e a Imortalidade": {
                     "growth_score": 0.0248,
@@ -7089,9 +7094,9 @@
                     "count": 17
                 },
                 "Meditações (Marco Aurélio)": {
-                    "growth_score": 0.0228,
-                    "engagement_score": 20.3797,
-                    "ctr_feed": 0.7747,
+                    "growth_score": 0.0227,
+                    "engagement_score": 20.3387,
+                    "ctr_feed": 0.7769,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
@@ -7109,9 +7114,9 @@
                     "count": 27
                 },
                 "Resumo Filosófico (Princípio da Existência)": {
-                    "growth_score": 0.0419,
-                    "engagement_score": 29.5908,
-                    "ctr_feed": 0.8797,
+                    "growth_score": 0.042,
+                    "engagement_score": 29.6738,
+                    "ctr_feed": 0.8879,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -7159,14 +7164,24 @@
                     "count": 6
                 },
                 "finanças": {
-                    "growth_score": 0.1451,
-                    "engagement_score": 65.81,
-                    "ctr_feed": 1.4,
+                    "growth_score": 0.1351,
+                    "engagement_score": 61.29,
+                    "ctr_feed": 1.5,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Disciplina Silenciosa": {
+                    "growth_score": 0.0421,
+                    "engagement_score": 15.776,
+                    "ctr_feed": 0.8313,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
                 },
                 "filosofia": {
                     "growth_score": 0.0229,
@@ -7177,38 +7192,28 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 5
-                },
-                "Disciplina Silenciosa": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 }
             },
             "formatos_stats": {
                 "reels_conquistador": {
-                    "growth_score": 0.0475,
-                    "engagement_score": 52.8751,
-                    "ctr_feed": 1.2674,
+                    "growth_score": 0.0476,
+                    "engagement_score": 53.06,
+                    "ctr_feed": 1.2687,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 103
+                    "count": 104
                 },
                 "reels": {
-                    "growth_score": 0.0179,
-                    "engagement_score": 50.2714,
-                    "ctr_feed": 1.2891,
+                    "growth_score": 0.0183,
+                    "engagement_score": 50.324,
+                    "ctr_feed": 1.2951,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0004,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 421
+                    "count": 422
                 },
                 "reels_noite": {
                     "growth_score": 0.0391,
@@ -7238,7 +7243,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 84
+                    "count": 85
                 },
                 "pexels_story": {
                     "growth_score": 0.0321,
@@ -7262,23 +7267,23 @@
                 },
                 "carousel": {
                     "growth_score": 0.0,
-                    "engagement_score": 1.0778,
+                    "engagement_score": 1.1,
                     "ctr_feed": 0.0,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 81
+                    "count": 82
                 },
                 "pexels_story_noite": {
                     "growth_score": 0.0353,
-                    "engagement_score": 3.5407,
-                    "ctr_feed": 1.1799,
+                    "engagement_score": 3.5196,
+                    "ctr_feed": 1.1797,
                     "taxa_salvamento": 0.001,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 91
+                    "count": 92
                 },
                 "story": {
                     "growth_score": 0.0,
@@ -7294,33 +7299,33 @@
             "estilos_stats": {
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
                     "growth_score": 0.027,
-                    "engagement_score": 24.3686,
-                    "ctr_feed": 0.847,
+                    "engagement_score": 24.3702,
+                    "ctr_feed": 0.8464,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 191
+                    "count": 193
                 },
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0276,
-                    "engagement_score": 30.9269,
-                    "ctr_feed": 0.8831,
+                    "growth_score": 0.0284,
+                    "engagement_score": 31.148,
+                    "ctr_feed": 0.8962,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 203
+                    "count": 205
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0311,
-                    "engagement_score": 27.7264,
-                    "ctr_feed": 0.8929,
+                    "growth_score": 0.0308,
+                    "engagement_score": 27.5321,
+                    "ctr_feed": 0.8882,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 187
+                    "count": 188
                 },
                 "Tom de acolhimento e paz mental: reconheça a luta silenciosa do leitor sem vitimismo (ex: 'Teve dias em que sua única opção era aguentar. E você aguentou. Lembre-se disso.')": {
                     "growth_score": 0.0246,
@@ -7334,8 +7339,8 @@
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
                     "growth_score": 0.0285,
-                    "engagement_score": 24.3504,
-                    "ctr_feed": 0.8399,
+                    "engagement_score": 24.3589,
+                    "ctr_feed": 0.8417,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0011,
                     "taxa_visita_perfil": 0.0,
@@ -7486,23 +7491,23 @@
             "ganchos_stats": {
                 "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.": {
                     "growth_score": 0.0501,
-                    "engagement_score": 52.9011,
-                    "ctr_feed": 1.2794,
+                    "engagement_score": 53.101,
+                    "ctr_feed": 1.2807,
                     "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 95
+                    "count": 96
                 },
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
-                    "growth_score": 0.0263,
-                    "engagement_score": 23.3604,
-                    "ctr_feed": 0.7925,
+                    "growth_score": 0.0265,
+                    "engagement_score": 23.3394,
+                    "ctr_feed": 0.7959,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 540
+                    "count": 544
                 },
                 "AFIRMAÇÃO QUE CHOCA — Abra com uma verdade impopular e ousada.": {
                     "growth_score": 0.0338,
@@ -7515,9 +7520,9 @@
                     "count": 9
                 },
                 "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.": {
-                    "growth_score": 0.0229,
-                    "engagement_score": 15.92,
-                    "ctr_feed": 0.7964,
+                    "growth_score": 0.0228,
+                    "engagement_score": 15.8669,
+                    "ctr_feed": 0.7962,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -7607,44 +7612,44 @@
             },
             "ctas_stats": {
                 "salvamento": {
-                    "growth_score": 0.0315,
-                    "engagement_score": 33.2264,
-                    "ctr_feed": 0.8944,
+                    "growth_score": 0.0316,
+                    "engagement_score": 33.347,
+                    "ctr_feed": 0.8978,
                     "taxa_salvamento": 0.0007,
-                    "taxa_compartilhamento": 0.0004,
+                    "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 213
+                    "count": 214
                 },
                 "compartilhamento": {
-                    "growth_score": 0.0263,
-                    "engagement_score": 22.5419,
-                    "ctr_feed": 0.8152,
+                    "growth_score": 0.0262,
+                    "engagement_score": 22.3233,
+                    "ctr_feed": 0.8134,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 207
+                    "count": 209
                 },
                 "comentario": {
-                    "growth_score": 0.0345,
-                    "engagement_score": 34.0314,
-                    "ctr_feed": 0.9816,
+                    "growth_score": 0.0352,
+                    "engagement_score": 34.3408,
+                    "ctr_feed": 0.9957,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 180
+                    "count": 181
                 },
                 "seguir": {
-                    "growth_score": 0.0217,
-                    "engagement_score": 20.9907,
-                    "ctr_feed": 0.8042,
+                    "growth_score": 0.0216,
+                    "engagement_score": 20.8917,
+                    "ctr_feed": 0.8003,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 205
+                    "count": 206
                 }
             },
             "imagens_stats": {
@@ -7669,24 +7674,24 @@
                     "count": 1
                 },
                 "Minimalista": {
-                    "growth_score": 0.0295,
-                    "engagement_score": 23.7267,
-                    "ctr_feed": 0.7843,
+                    "growth_score": 0.0298,
+                    "engagement_score": 23.8022,
+                    "ctr_feed": 0.7913,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 373
+                    "count": 377
                 },
                 "B-roll": {
-                    "growth_score": 0.0313,
-                    "engagement_score": 15.9588,
-                    "ctr_feed": 1.0187,
+                    "growth_score": 0.0312,
+                    "engagement_score": 15.8714,
+                    "ctr_feed": 1.0144,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0009,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 172
+                    "count": 173
                 },
                 "Luxo Dinâmico": {
                     "growth_score": 0.0,
@@ -7730,8 +7735,8 @@
                 },
                 "Texto Dinâmico": {
                     "growth_score": 0.0216,
-                    "engagement_score": 52.3192,
-                    "ctr_feed": 1.0209,
+                    "engagement_score": 52.3543,
+                    "ctr_feed": 1.0201,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
@@ -7760,8 +7765,8 @@
                 },
                 "Cores Quentes": {
                     "growth_score": 0.0531,
-                    "engagement_score": 52.6135,
-                    "ctr_feed": 1.1297,
+                    "engagement_score": 52.6171,
+                    "ctr_feed": 1.1301,
                     "taxa_salvamento": 0.0021,
                     "taxa_compartilhamento": 0.0003,
                     "taxa_visita_perfil": 0.0,
@@ -8692,13 +8697,13 @@
             "musicas_stats": {
                 "Misterioso": {
                     "growth_score": 0.0317,
-                    "engagement_score": 26.8822,
-                    "ctr_feed": 0.9585,
+                    "engagement_score": 26.7917,
+                    "ctr_feed": 0.9601,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0004,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 532
+                    "count": 536
                 },
                 "Neoclássica": {
                     "growth_score": 0.0456,
@@ -8742,8 +8747,8 @@
                 },
                 "Lofi": {
                     "growth_score": 0.0228,
-                    "engagement_score": 12.6816,
-                    "ctr_feed": 0.5587,
+                    "engagement_score": 12.7332,
+                    "ctr_feed": 0.5632,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0007,
                     "taxa_visita_perfil": 0.0,
@@ -8881,8 +8886,8 @@
                     "count": 11
                 },
                 "Épico Minimalista": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -8931,14 +8936,14 @@
                     "count": 19
                 },
                 "Acústico": {
-                    "growth_score": 0.0092,
-                    "engagement_score": 6.4364,
-                    "ctr_feed": 0.2964,
+                    "growth_score": 0.0108,
+                    "engagement_score": 7.9255,
+                    "ctr_feed": 0.3253,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 28
+                    "count": 29
                 },
                 "Misterioso e Contemplativo": {
                     "growth_score": 0.0178,
@@ -9724,33 +9729,33 @@
             "tons_stats": {
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
                     "growth_score": 0.027,
-                    "engagement_score": 24.3686,
-                    "ctr_feed": 0.847,
+                    "engagement_score": 24.3702,
+                    "ctr_feed": 0.8464,
                     "taxa_salvamento": 0.0005,
                     "taxa_compartilhamento": 0.0001,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 191
+                    "count": 193
                 },
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0276,
-                    "engagement_score": 30.9269,
-                    "ctr_feed": 0.8831,
+                    "growth_score": 0.0284,
+                    "engagement_score": 31.148,
+                    "ctr_feed": 0.8962,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 203
+                    "count": 205
                 },
                 "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0311,
-                    "engagement_score": 27.7264,
-                    "ctr_feed": 0.8929,
+                    "growth_score": 0.0308,
+                    "engagement_score": 27.5321,
+                    "ctr_feed": 0.8882,
                     "taxa_salvamento": 0.0008,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 187
+                    "count": 188
                 },
                 "Tom de acolhimento e paz mental: reconheça a luta silenciosa do leitor sem vitimismo (ex: 'Teve dias em que sua única opção era aguentar. E você aguentou. Lembre-se disso.')": {
                     "growth_score": 0.0246,
@@ -9764,8 +9769,8 @@
                 },
                 "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
                     "growth_score": 0.0285,
-                    "engagement_score": 24.3504,
-                    "ctr_feed": 0.8399,
+                    "engagement_score": 24.3589,
+                    "ctr_feed": 0.8417,
                     "taxa_salvamento": 0.0002,
                     "taxa_compartilhamento": 0.0011,
                     "taxa_visita_perfil": 0.0,
@@ -9936,7 +9941,7 @@
                 },
                 "Ameaça-Alívio": {
                     "growth_score": 0.0265,
-                    "engagement_score": 28.7643,
+                    "engagement_score": 28.7656,
                     "ctr_feed": 0.9508,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0,
@@ -9955,14 +9960,14 @@
                     "count": 7
                 },
                 "Problema-Solução": {
-                    "growth_score": 0.0262,
-                    "engagement_score": 18.8603,
-                    "ctr_feed": 0.7847,
+                    "growth_score": 0.0264,
+                    "engagement_score": 18.8123,
+                    "ctr_feed": 0.7886,
                     "taxa_salvamento": 0.0003,
                     "taxa_compartilhamento": 0.0005,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 376
+                    "count": 380
                 },
                 "Problema-Solução Clássico": {
                     "growth_score": 0.0213,
@@ -9985,14 +9990,14 @@
                     "count": 4
                 },
                 "Storytelling": {
-                    "growth_score": 0.049,
-                    "engagement_score": 40.8768,
-                    "ctr_feed": 1.1553,
-                    "taxa_salvamento": 0.0012,
+                    "growth_score": 0.0491,
+                    "engagement_score": 41.0212,
+                    "ctr_feed": 1.158,
+                    "taxa_salvamento": 0.0011,
                     "taxa_compartilhamento": 0.0006,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 84
+                    "count": 85
                 },
                 "Mudança de Perspectiva": {
                     "growth_score": 0.0173,
@@ -10105,8 +10110,8 @@
                     "count": 3
                 },
                 "Contradição Internalizada": {
-                    "growth_score": 0.0488,
-                    "engagement_score": 22.37,
+                    "growth_score": 0.0841,
+                    "engagement_score": 38.24,
                     "ctr_feed": 1.125,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -10436,8 +10441,8 @@
                 },
                 "Declaração-Valor-Convicção": {
                     "growth_score": 0.0616,
-                    "engagement_score": 50.92,
-                    "ctr_feed": 1.181,
+                    "engagement_score": 50.98,
+                    "ctr_feed": 1.188,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -10827,19 +10832,19 @@
             },
             "complexidades_stats": {
                 "Alta": {
-                    "growth_score": 0.0283,
-                    "engagement_score": 27.4682,
-                    "ctr_feed": 0.8536,
+                    "growth_score": 0.0287,
+                    "engagement_score": 27.5495,
+                    "ctr_feed": 0.8574,
                     "taxa_salvamento": 0.0006,
                     "taxa_compartilhamento": 0.0006,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 254
+                    "count": 258
                 },
                 "Média": {
                     "growth_score": 0.0285,
-                    "engagement_score": 26.92,
-                    "ctr_feed": 0.8929,
+                    "engagement_score": 26.9082,
+                    "ctr_feed": 0.8937,
                     "taxa_salvamento": 0.0004,
                     "taxa_compartilhamento": 0.0002,
                     "taxa_visita_perfil": 0.0,
@@ -10857,14 +10862,14 @@
                     "count": 3
                 },
                 "Baixa": {
-                    "growth_score": 0.0173,
-                    "engagement_score": 47.53,
-                    "ctr_feed": 1.1405,
+                    "growth_score": 0.021,
+                    "engagement_score": 39.875,
+                    "ctr_feed": 1.1432,
                     "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0015,
+                    "taxa_compartilhamento": 0.0013,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
+                    "count": 6
                 }
             },
             "icc_por_tema": {}
