@@ -524,8 +524,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         ═══════════════════════════════════════════════════
         DIFERENÇA DE AUDIÊNCIA (Stories vs Reels):
-        Esta NÃO é uma audiência fria. Fale de igual para igual, como um mentor próximo que compartilha uma percepção de fim de expediente.
-        Evite ganchos de anúncio como "3 passos simples...", "Saiba como..." ou exclamações.
+        Esta NÃO é uma audiência fria. Fale de igual para igual, como um mentor próximo compartilhando um insight direto e aplicável agora.
+        Evite ganchos de anúncio como "3 passos simples...", "Saiba como...", exclamações ou clichês de horário ("fim do dia", "a noite chegou", "trabalhou o dia todo").
         ═══════════════════════════════════════════════════
 
         MATERIAL DA SEMANA:
@@ -533,17 +533,17 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         - Contexto do PDF: {resumo_pdf_tarde[:350]}
 
         ═══════════════════════════════════════════════════
-        CATEGORIAS DE CONTEÚDO PARA ROTACIONAR (Escolha UMA e construa o roteiro ao redor dela):
-        1. O BALANÇO DO EXPEDIENTE: Conectar com a exaustão física/mental de fim de dia (trabalhou muito mas não avançou no que importava).
-        2. A PERGUNTA DE AUTOAVALIAÇÃO: Uma provocação sobre onde o usuário estará daqui a 5 anos se continuar no mesmo roteiro de hoje.
-        3. A ANÁLISE DE CASO / CONTRASTE: Dois caminhos diante de um mesmo problema corporativo ou de hábitos.
-        4. O ERRO DE EXECUÇÃO: Desmistificar uma verdade de produtividade rasa (ex: excesso de planejamento sem ação).
+        CATEGORIAS DE CONTEÚDO PARA ROTACIONAR (Escolha UMA diferente a cada post e construa o roteiro ao redor dela):
+        1. ERRO SILENCIOSO: Apontar um hábito ou decisão comum que sabota o resultado sem a pessoa perceber.
+        2. MITO VS. REALIDADE: Quebrar uma crença popular sobre foco, disciplina ou prosperidade com um princípio prático.
+        3. CONTRASTE DE ESCOLHA: Dois caminhos concretos diante de uma mesma situação de pressão ou distração.
+        4. CUSTO DE ADIAR: Provocar sobre o preço acumulado de continuar no automático em vez de agir hoje.
         ═══════════════════════════════════════════════════
 
         ESTRUTURA MODULAR DO STORY (ENTRE 4 E 5 SLIDES RÁPIDOS):
         
         - Slide 1 — PONTO DE CONTATO / GANCHO (MÁXIMO 8 a 10 palavras):
-          Conecte com o estado mental do fim do dia ou de transição do trabalho de forma natural. 
+          Abra com uma provocação direta ou verdade cortante ligada ao conteúdo de "{titulo_pdf_tarde}". PROIBIDO abrir com "fim de expediente", "mais um dia", "a noite chegou" ou "você trabalhou o dia todo".
         
         - Slide 2 — O PROBLEMA / RECONHECIMENTO (MÁXIMO 10 a 12 palavras):
           Descreva um comportamento ou conflito real específico do leitor. Ele deve pensar: "Isso acontece comigo".
@@ -857,17 +857,17 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         """
     elif tipo == "pexels_story_noite":
         prompt = f"""
-        Você é a voz do @codigodasabedoria.8 no fim do dia. Sua missão é entregar em 3 slides uma sabedoria inédita que o leitor vai carregar para a noite e querer compartilhar antes de dormir.
+        Você é a voz do @codigodasabedoria.8. Sua missão é entregar em 3 slides uma sabedoria direta e aplicável que o leitor vai querer salvar e compartilhar.
         Estilo obrigatório: {estilo_escolhido}
         {evitar_repeticao_msg}
 
         {instrucoes_copy}{instrucoes_livros}
 
-        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES NOTURNOS — tom sereno, direto, humano e sem "filosofês":
+        CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES — tom firme, direto, humano e sem "filosofês" (PROIBIDO clichês como "a noite chegou", "mais um dia se passou", "fim do dia" ou "antes de dormir"):
 
         - Slide 1 (GANCHO LITERAL OBRIGATÓRIO): Use EXATAMENTE esta frase sem alterar nenhuma palavra: "{gancho}"
-        - Slide 2 (VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras, fácil de ler em 1 segundo.
-        - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras para a pessoa salvar antes de dormir. Deixe convites (seguir ou 'SABEDORIA') apenas na legenda.
+        - Slide 2 (VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras, fácil de ler em 1 segundo, ligada ao tema {detalhes_tema['nome']}.
+        - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras que fecha o raciocínio para a pessoa salvar. Deixe convites (seguir ou 'SABEDORIA') apenas na legenda.
 
         PEXELS QUERY — CENÁRIO NOTURNO LIMPO E ATMOSFÉRICO:
         Crie UMA ÚNICA query em inglês escolhendo um cenário limpo e sem poluição visual:
