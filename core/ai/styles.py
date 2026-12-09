@@ -99,7 +99,34 @@ GANCHOS_POR_CATEGORIA = {
         "O silêncio diante da provocação é a expressão máxima de autocontrole.",
         "Preservar a paz interna é o investimento mais valioso de um homem.",
     ],
+    # 09. Aberturas para a IA completar (Prefixo fixo + complemento curto da IA)
+    "completar_ia": [
+        "Eu tava aqui pensando: e se você fizer isso...",
+        "Você já parou pra pensar por que isso acontece e você nem percebe que...",
+        "Trabalhar duro não é o problema. O problema é...",
+        "Será que realmente faz sentido continuar fazendo isso quando...",
+        "Eu já fiz isso na prática, e o resultado foi...",
+        "Só ler livros não muda sua vida. O que muda mesmo são atitudes como...",
+        "Se você quer mudança, ela exige preparo, porque...",
+        "Já parou pra pensar por que isso faz tanto sentido quando...",
+        "Na vida você tem duas escolhas: abaixar a cabeça ou ir pra cima até...",
+        "Se estão te provocando, a melhor forma de agir é...",
+        "Todo mundo te manda ter calma, mas ninguém te avisa que...",
+        "Não é falta de tempo. O que está te travando hoje é...",
+        "A maioria só percebe tarde demais que...",
+        "Quer saber o que separa quem avança de quem só planeja? É...",
+        "Parece detalhe pequeno, mas quando você faz isso todo dia...",
+        "Eu demorei pra entender que disciplina não é força, é...",
+        "Se você continuar aceitando isso calado, daqui a 6 meses...",
+        "Tem gente que chama de sorte, mas na prática é só...",
+        "O erro que quase todo mundo comete antes de desistir é...",
+        "Antes de tomar qualquer decisão hoje, lembra que...",
+    ],
 }
+
+def eh_gancho_completar(gancho):
+    """Retorna True se o gancho for uma abertura para a IA completar."""
+    return gancho in GANCHOS_POR_CATEGORIA.get("completar_ia", [])
 
 # ─────────────────────────────────────────────────────────────────────
 # LISTA SEQUENCIAL MESTRA — todos os ganchos na ordem de cadastro.

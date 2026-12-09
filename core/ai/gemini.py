@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 from core.config.settings import GEMINI_KEYS, GROQ_KEYS, OPENROUTER_KEY
 from core.ai.prompts import FONTES_SABEDORIA, montar_instrucoes_copy
-from core.ai.styles import sortear_estilo
+from core.ai.styles import sortear_estilo, eh_gancho_completar
 from core.ai.olhos_da_rede import gerar_contexto_mundo_real
 from core.config.state import carregar_estado, salvar_estado
 from core.analytics.leitor_pdf import ler_resumo_ultimo_pdf
@@ -97,7 +97,22 @@ def buscar_historico_reels_leads(limite=6):
         return ""
 
 
-def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_categoria="", tipo_cta="", duracao_video=0, subtema="", tom_emocional="", gancho_literal=""):
+def _garantir_prefixo_gancho(texto_ia, prefixo):
+    """Garante que o gancho aberto comece exatamente com o prefixo sorteado, preservando o complemento da IA."""
+    texto_limpo = (texto_ia or "").strip().strip('"').strip("'")
+    prefixo_limpo = prefixo.strip()
+    if not texto_limpo:
+        return f"{prefixo_limpo}..."
+    if texto_limpo.lower().startswith(prefixo_limpo.lower()):
+        # Preserva a capitalização original do prefixo + o complemento da IA
+        resto = texto_limpo[len(prefixo_limpo):].lstrip()
+        return f"{prefixo_limpo} {resto}".strip() if resto else prefixo_limpo
+    # Se a IA não começou com o prefixo, prefixa mantendo a continuação em minúscula
+    primeira_letra = texto_limpo[0].lower() + texto_limpo[1:] if len(texto_limpo) > 1 else texto_limpo.lower()
+    return f"{prefixo_limpo} {primeira_letra}"
+
+
+def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_categoria="", tipo_cta="", duracao_video=0, subtema="", tom_emocional="", gancho_literal="", gancho_prefixo=""):
     """
     Funcao auxiliar para centralizar o pos-processamento dos dados gerados (IA ou Contingencia).
     Injeta as hashtags correspondentes na legenda e os metadados de analytics no dicionario.
@@ -109,11 +124,11 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
     dados["_duracao_video"]    = duracao_video
     dados["_subtema"]          = subtema
     dados["_tom_emocional"]    = tom_emocional
-    # ── Trava literal de gancho e injeção de estrutura ──
+    # ── Trava literal de gancho (ou prefixo obrigatório para ganchos abertos) e injeção de estrutura ──
     if tipo in ["reels", "reels_noite"]:
         # Estrutura de Cena Única: 3 blocos hierárquicos (topo, centro, base)
         dados["is_cena_unica"] = True
-        g = gancho_literal if gancho_literal else dados.get("gancho", "")
+        g = dados.get("gancho", "")
         p = dados.get("problema", "")
         s = dados.get("solucao", "")
         if not g and "slides" in dados and len(dados["slides"]) > 0:
@@ -122,20 +137,24 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
             p = dados["slides"][1]
         if not s and "slides" in dados and len(dados["slides"]) > 2:
             s = dados["slides"][2]
+        if gancho_literal:
+            g = gancho_literal
+        elif gancho_prefixo:
+            g = _garantir_prefixo_gancho(g, gancho_prefixo)
         dados["gancho"] = g
         dados["problema"] = p
         dados["solucao"] = s
         dados["slides"] = [g, p, s]
     else:
-        if gancho_literal:
+        if gancho_literal or gancho_prefixo:
             if tipo == "carousel":
-                dados["titulo"] = gancho_literal
+                dados["titulo"] = gancho_literal if gancho_literal else _garantir_prefixo_gancho(dados.get("titulo", ""), gancho_prefixo)
             elif tipo in ["reels_conquistador", "pexels_story", "pexels_story_noite"]:
                 slides_tmp = list(dados.get("slides") or [])
                 if slides_tmp:
-                    slides_tmp[0] = gancho_literal
+                    slides_tmp[0] = gancho_literal if gancho_literal else _garantir_prefixo_gancho(slides_tmp[0], gancho_prefixo)
                 else:
-                    slides_tmp = [gancho_literal]
+                    slides_tmp = [gancho_literal if gancho_literal else f"{gancho_prefixo}..."]
                 dados["slides"] = slides_tmp
 
         if "slides" in dados and isinstance(dados["slides"], list):
@@ -421,7 +440,13 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
     # Define se esta postagem consome e avança o índice de Gancho, CTA e Arquitetura
     tipos_com_cta = ["carousel", "reels", "reels_conquistador", "pexels_story", "reels_noite", "pexels_story_noite"]
-    gancho_literal_ativo = gancho if tipo in tipos_com_cta else ""
+    is_gancho_completar = (tipo in tipos_com_cta) and eh_gancho_completar(gancho)
+    gancho_prefixo_ativo = gancho.rstrip(".").strip() if is_gancho_completar else ""
+    gancho_literal_ativo = gancho if (tipo in tipos_com_cta and not is_gancho_completar) else ""
+    if is_gancho_completar:
+        regra_gancho_prompt = f'COMECE EXATAMENTE com "{gancho_prefixo_ativo}" e COMPLETE a frase de forma curta e direta (mais 3 a 6 palavras) ligada ao tema de hoje.'
+    else:
+        regra_gancho_prompt = f'Use EXATAMENTE a frase "{gancho}" sem alterar nenhuma palavra.'
 
     if tipo in tipos_com_cta:
         if is_conquistador:
@@ -596,9 +621,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         {instrucoes_copy}{instrucoes_livros}
 
-        1. TÍTULO DA CAPA (GANCHO LITERAL OBRIGATÓRIO):
-        - O título da capa JÁ ESTÁ DEFINIDO e será usado EXATAMENTE como: "{gancho}"
-        - Mantenha "titulo" exatamente igual a "{gancho}" (não altere nenhuma palavra).
+        1. TÍTULO DA CAPA (GANCHO OBRIGATÓRIO):
+        - Regra do título da capa: {regra_gancho_prompt}
         - Todo o carrossel DEVE ser construído como continuação direta e coerente desse gancho ({descricao_categoria}).
 
         2. SLIDES DE CONTEÚDO (entre 5 e 7 slides — enxuto, direto e de leitura rápida):
@@ -680,9 +704,9 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         ══════════════════════════════════════════════════════════════════════
         O Reels terá UMA ÚNICA CENA visual contínua com 3 blocos de texto:
 
-        1. GANCHO (TOPO — LITERAL OBRIGATÓRIO):
-           - Use EXATAMENTE a frase: "{gancho}"
-           - NÃO altere, NÃO resuma e NÃO reescreva este gancho.
+        1. GANCHO (TOPO — OBRIGATÓRIO):
+           - {regra_gancho_prompt}
+           - NÃO fuja dessa abertura.
            - Os blocos PROBLEMA, SOLUÇÃO e a LEGENDA devem ser criados como continuação direta e natural desse gancho, conectados ao tema de hoje ({detalhes_tema['nome']}).
 
         2. PROBLEMA (CENTRO - 3 A 6 PALAVRAS DE PESO):
@@ -797,7 +821,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES CONECTADOS, DIRETOS E HUMANOS:
 
-        - Slide 1 (GANCHO LITERAL OBRIGATÓRIO): Use EXATAMENTE esta frase sem alterar nenhuma palavra: "{gancho}"
+        - Slide 1 (GANCHO OBRIGATÓRIO): {regra_gancho_prompt}
         - Slide 2 (QUEBRA DE DESCULPA / VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras (ex: "Não espere as condições perfeitas.").
         - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras que fecha a ideia e dá vontade de salvar (ex: "Faça no escuro o que vai te destacar no claro."). NÃO coloque "siga o perfil" no slide.
 
@@ -865,7 +889,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES — tom firme, direto, humano e sem "filosofês" (PROIBIDO clichês como "a noite chegou", "mais um dia se passou", "fim do dia" ou "antes de dormir"):
 
-        - Slide 1 (GANCHO LITERAL OBRIGATÓRIO): Use EXATAMENTE esta frase sem alterar nenhuma palavra: "{gancho}"
+        - Slide 1 (GANCHO OBRIGATÓRIO): {regra_gancho_prompt}
         - Slide 2 (VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras, fácil de ler em 1 segundo, ligada ao tema {detalhes_tema['nome']}.
         - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras que fecha o raciocínio para a pessoa salvar. Deixe convites (seguir ou 'SABEDORIA') apenas na legenda.
 
@@ -1155,7 +1179,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                     dados, tipo, tema_escolhido, detalhes_tema,
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
                     subtema=sub_angulo, tom_emocional=estilo_escolhido,
-                    gancho_literal=gancho_literal_ativo
+                    gancho_literal=gancho_literal_ativo,
+                    gancho_prefixo=gancho_prefixo_ativo
                 )
                     
                 return dados, tema_escolhido, estilo_escolhido
@@ -1194,7 +1219,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                     dados, tipo, tema_escolhido, detalhes_tema,
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
                     subtema=sub_angulo, tom_emocional=estilo_escolhido,
-                    gancho_literal=gancho_literal_ativo
+                    gancho_literal=gancho_literal_ativo,
+                    gancho_prefixo=gancho_prefixo_ativo
                 )
                 logger.success(f"✅ [GROQ] Conteúdo gerado com sucesso pela chave {groq_index + 1}!")
                 return dados, tema_escolhido, estilo_escolhido
@@ -1224,7 +1250,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                     dados, tipo, tema_escolhido, detalhes_tema,
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
                     subtema=sub_angulo, tom_emocional=estilo_escolhido,
-                    gancho_literal=gancho_literal_ativo
+                    gancho_literal=gancho_literal_ativo,
+                    gancho_prefixo=gancho_prefixo_ativo
                 )
                 logger.success("✅ [OPENROUTER] Conteúdo gerado com sucesso!")
                 return dados, tema_escolhido, estilo_escolhido

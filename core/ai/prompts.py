@@ -150,6 +150,7 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
         "escassez":       "ESCASSEZ — Gere urgência para o sucesso. O leitor deve sentir que a vida é curta demais para não ser incrível.",
         "narrativa":      "NARRATIVA — Abra uma cena magnética. A história começa e instiga curiosidade e poder.",
         "culpa":          "DESAFIO — Espelhe a estagnação do leitor sem ser clínico. Provoque-o a se levantar e agir com força.",
+        "completar_ia":   "ABERTURA PARA COMPLETAR — Comece a frase com o prefixo exato sorteado e complete-a de forma curta, direta e cortante (mais 3 a 6 palavras) conectada ao tema do dia.",
         # Fallbacks
         "conflito":       "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.",
         "afirmacao_que_choca": "AFIRMAÇÃO — Abra com uma visão grandiosa que quebre a crença limitante do leitor.",
