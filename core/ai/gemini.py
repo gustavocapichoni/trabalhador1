@@ -97,7 +97,7 @@ def buscar_historico_reels_leads(limite=6):
         return ""
 
 
-def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_categoria="", tipo_cta="", duracao_video=0, subtema="", tom_emocional=""):
+def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_categoria="", tipo_cta="", duracao_video=0, subtema="", tom_emocional="", gancho_literal=""):
     """
     Funcao auxiliar para centralizar o pos-processamento dos dados gerados (IA ou Contingencia).
     Injeta as hashtags correspondentes na legenda e os metadados de analytics no dicionario.
@@ -109,11 +109,11 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
     dados["_duracao_video"]    = duracao_video
     dados["_subtema"]          = subtema
     dados["_tom_emocional"]    = tom_emocional
-    # ── Injeção de CTAs Padronizados e Robustos ──
+    # ── Trava literal de gancho e injeção de estrutura ──
     if tipo in ["reels", "reels_noite"]:
         # Estrutura de Cena Única: 3 blocos hierárquicos (topo, centro, base)
         dados["is_cena_unica"] = True
-        g = dados.get("gancho", "")
+        g = gancho_literal if gancho_literal else dados.get("gancho", "")
         p = dados.get("problema", "")
         s = dados.get("solucao", "")
         if not g and "slides" in dados and len(dados["slides"]) > 0:
@@ -126,14 +126,26 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
         dados["problema"] = p
         dados["solucao"] = s
         dados["slides"] = [g, p, s]
-    elif "slides" in dados and isinstance(dados["slides"], list):
-        slides_val = list(dados["slides"])
-        if tipo in ["pexels_story", "pexels_story_noite"]:
-            while len(slides_val) < 3:
-                slides_val.append("Faça no escuro o que vai te destacar no claro.")
-            if len(slides_val) > 3:
-                slides_val = slides_val[:3]
-            dados["slides"] = slides_val
+    else:
+        if gancho_literal:
+            if tipo == "carousel":
+                dados["titulo"] = gancho_literal
+            elif tipo in ["reels_conquistador", "pexels_story", "pexels_story_noite"]:
+                slides_tmp = list(dados.get("slides") or [])
+                if slides_tmp:
+                    slides_tmp[0] = gancho_literal
+                else:
+                    slides_tmp = [gancho_literal]
+                dados["slides"] = slides_tmp
+
+        if "slides" in dados and isinstance(dados["slides"], list):
+            slides_val = list(dados["slides"])
+            if tipo in ["pexels_story", "pexels_story_noite"]:
+                while len(slides_val) < 3:
+                    slides_val.append("Faça no escuro o que vai te destacar no claro.")
+                if len(slides_val) > 3:
+                    slides_val = slides_val[:3]
+                dados["slides"] = slides_val
 
     # ── Truncador de segurança para imagens estáticas ──
     # A IA às vezes gera frases muito longas ignorando o limite pedido no prompt.
@@ -407,15 +419,15 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
     estado["historico_angulos"] = hist_angulos[-25:]
     estado["historico_estilos"] = hist_estilos[-25:]
 
-    # Avança o índice do gancho no estado (separado por modo)
-    if is_conquistador:
-        estado["indice_gancho_conquistador"] = novo_indice
-    else:
-        estado["indice_gancho"] = novo_indice
-
-    # Define se esta postagem consome e avança o índice de CTA e Arquitetura
+    # Define se esta postagem consome e avança o índice de Gancho, CTA e Arquitetura
     tipos_com_cta = ["carousel", "reels", "reels_conquistador", "pexels_story", "reels_noite", "pexels_story_noite"]
+    gancho_literal_ativo = gancho if tipo in tipos_com_cta else ""
+
     if tipo in tipos_com_cta:
+        if is_conquistador:
+            estado["indice_gancho_conquistador"] = novo_indice
+        else:
+            estado["indice_gancho"] = novo_indice
         estado["indice_cta"] = novo_indice_cta
         estado["indice_arquitetura"] = novo_indice_arquitetura
         logger.info(f"📣 CTA sequencial #{indice_cta}: [{categoria_cta.upper()}] -> '{referencia_cta}'")
@@ -584,24 +596,20 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         {instrucoes_copy}{instrucoes_livros}
 
-        1. TÍTULO DA CAPA (máximo 6 palavras):
-        - O título da capa deve ser construído DIRETAMENTE a partir do gancho sorteado nas instruções acima.
-        - Adapte o gancho de referência ({descricao_categoria}) para um título curto e provocativo que force o clique.
-        - Formatos aceitos:
-          * Afirmação chocante curta: "O preço que você não vê."
-          * Pergunta que agride: "Por que você faz isso de novo?"
-          * Paradoxo: "Quanto mais você corre, mais parado fica."
-          * Declaração de identidade: "Dois tipos de pessoa. Qual é você?"
-        - PROIBIDO: títulos com "dicas", "aprenda a", "como fazer", "passos para", "top X".
+        1. TÍTULO DA CAPA (GANCHO LITERAL OBRIGATÓRIO):
+        - O título da capa JÁ ESTÁ DEFINIDO e será usado EXATAMENTE como: "{gancho}"
+        - Mantenha "titulo" exatamente igual a "{gancho}" (não altere nenhuma palavra).
+        - Todo o carrossel DEVE ser construído como continuação direta e coerente desse gancho ({descricao_categoria}).
 
         2. SLIDES DE CONTEÚDO (entre 5 e 7 slides — enxuto, direto e de leitura rápida):
         - Cada slide: frase curtíssima e cirúrgica de 5 a 10 palavras. Sem textão e sem rodeios.
         - PROIBIDO usar "..." em todo slide — use no máximo 1 vez por carrossel, somente quando criar tensão real.
+        - NÃO repita o texto da capa no Slide 1 — o Slide 1 já deve continuar a provocação da capa.
         - A sequência dos slides deve seguir esta arquitetura narrativa FLUIDA:
 
-          SLIDE 1 — GANCHO (Pattern Interrupt):
-          Adapte o gancho de referência '{gancho}' ao ângulo do post. Frase curta, cortante, que para o scroll.
-          Deve usar a estrutura do formato: {descricao_categoria}
+          SLIDE 1 — CONTINUAÇÃO DO GANCHO (Aprofundamento):
+          Parta diretamente da afirmação/pergunta da capa "{gancho}" e puxe o leitor para dentro do raciocínio.
+          Deve respeitar o mecanismo psicológico: {descricao_categoria}
 
           SLIDES 2-3 — ABERTURA DE LOOP (Efeito Zeigarnik):
           Abra um ciclo de curiosidade sem fechá-lo. Aprofunde a provocação do gancho.
@@ -664,17 +672,18 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         - Sentimento: {sentimento_escolhido.upper() if sentimento_escolhido else 'FOCO E CLAREZA'}
 
         ESTILO NARRATIVO: {estilo_escolhido}
-        GANCHO VIRAL SORTEADO PARA INSPIRAÇÃO: "{gancho}" ({descricao_categoria})
+        GANCHO LITERAL OBRIGATÓRIO DO TOPO (SERÁ EXIBIDO EXATAMENTE ASSIM NA TELA): "{gancho}"
+        Mecanismo psicológico do gancho: {descricao_categoria}
 
         ══════════════════════════════════════════════════════════════════════
         ESTRUTURA DE CENA ÚNICA (3 BLOCOS HIERÁRQUICOS VISUAIS):
         ══════════════════════════════════════════════════════════════════════
         O Reels terá UMA ÚNICA CENA visual contínua com 3 blocos de texto:
 
-        1. GANCHO (TOPO - MÁXIMO 6 A 9 PALAVRAS):
-           - Pergunta provocativa ou declaração cortante que aponta para o leitor.
-           - Deve se inspirar nos ganchos virais e no tema de hoje ({detalhes_tema['nome']}).
-           - Exemplo de referência: "JÁ PAROU PRA PENSAR POR QUE VOCÊ FAZ ISSO?" ou "O MAIOR ERRO QUE VOCÊ COMETE EM SILÊNCIO:"
+        1. GANCHO (TOPO — LITERAL OBRIGATÓRIO):
+           - Use EXATAMENTE a frase: "{gancho}"
+           - NÃO altere, NÃO resuma e NÃO reescreva este gancho.
+           - Os blocos PROBLEMA, SOLUÇÃO e a LEGENDA devem ser criados como continuação direta e natural desse gancho, conectados ao tema de hoje ({detalhes_tema['nome']}).
 
         2. PROBLEMA (CENTRO - 3 A 6 PALAVRAS DE PESO):
            - O diagnóstico cru e direto. A dor ou o mecanismo psicológico que o sabota.
@@ -737,15 +746,20 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         Nao siga o modelo de curiosidade. Nao crie ganchos de suspense. Nao tente vender nada.
         Declare. Afirme. Construa com palavras.
 
+        GANCHO LITERAL OBRIGATÓRIO DO SLIDE 1 (SERÁ USADO EXATAMENTE ASSIM NA TELA):
+        "{gancho}"
+
         REGRAS DE ESTILO OBRIGATÓRIAS:
+        - Slide 1 DEVE ser EXATAMENTE: "{gancho}" (não altere nenhuma palavra).
+        - Slides 2 e 3 + legenda devem ser construídos em cima desse Slide 1, desenvolvendo e fechando o pensamento com coerência.
         - Tom: denso, intimo, real e simples — como uma conversa direta entre pessoas que se respeitam
-        - Cada slide deve ter MÁXIMO de 5 a 8 palavras. Frases curtas, diretas e fáceis de entender em 1 segundo.
+        - Slides 2 e 3 devem ter MÁXIMO de 5 a 8 palavras. Frases curtas, diretas e fáceis de entender em 1 segundo.
         - PROIBIDO frases de autoajuda vazias (ex: "acredite em voce", "seja sua melhor versao")
         - PROIBIDO "filosofês" ou palavras rebuscadas de robô (ex: "arquitetura interna", "ruído público", "terreno invisível", "estagnação espiritual")
         - PROIBIDO qualquer CTA, convite para seguir, convite invisivel ou pergunta reflexiva
         - PROIBIDO ponto de exclamação
         - PROIBIDO "..." automatico — use no maximo 1 vez por sequencia, somente quando criar tensao real
-        - O arco narrativo deve ter coerencia: Slide 1 = Declaracao direta, Slide 2 = Valor vivido na prática, Slide 3 = Fechamento firme que dá vontade de salvar
+        - O arco narrativo deve ter coerencia: Slide 1 = Gancho literal acima, Slide 2 = Valor vivido na prática conectado ao Slide 1, Slide 3 = Fechamento firme que dá vontade de salvar
 
         EXEMPLOS DE TOM (nao copie — inspire-se):
         - "A consistência bate o talento todos os dias."
@@ -783,7 +797,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES CONECTADOS, DIRETOS E HUMANOS:
 
-        - Slide 1 (GANCHO DE PARADA): Frase curta e direta de 5 a 8 palavras que qualquer pessoa entenda em 1 segundo (ex: "A consistência bate o talento todos os dias."). PROIBIDO "filosofês" ou perguntas fracas.
+        - Slide 1 (GANCHO LITERAL OBRIGATÓRIO): Use EXATAMENTE esta frase sem alterar nenhuma palavra: "{gancho}"
         - Slide 2 (QUEBRA DE DESCULPA / VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras (ex: "Não espere as condições perfeitas.").
         - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras que fecha a ideia e dá vontade de salvar (ex: "Faça no escuro o que vai te destacar no claro."). NÃO coloque "siga o perfil" no slide.
 
@@ -851,8 +865,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
         CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES NOTURNOS — tom sereno, direto, humano e sem "filosofês":
 
-        - Slide 1 (GANCHO NOTURNO): Frase simples e cortante de 5 a 8 palavras sobre o fim do dia, escolhas ou descanso com consciência limpa.
-        - Slide 2 (VERDADE PRÁTICA): Continuação natural de 5 a 8 palavras, fácil de ler em 1 segundo.
+        - Slide 1 (GANCHO LITERAL OBRIGATÓRIO): Use EXATAMENTE esta frase sem alterar nenhuma palavra: "{gancho}"
+        - Slide 2 (VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras, fácil de ler em 1 segundo.
         - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras para a pessoa salvar antes de dormir. Deixe convites (seguir ou 'SABEDORIA') apenas na legenda.
 
         PEXELS QUERY — CENÁRIO NOTURNO LIMPO E ATMOSFÉRICO:
@@ -1140,7 +1154,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                 dados = _pos_processar_dados(
                     dados, tipo, tema_escolhido, detalhes_tema,
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
-                    subtema=sub_angulo, tom_emocional=estilo_escolhido
+                    subtema=sub_angulo, tom_emocional=estilo_escolhido,
+                    gancho_literal=gancho_literal_ativo
                 )
                     
                 return dados, tema_escolhido, estilo_escolhido
@@ -1178,7 +1193,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                 dados = _pos_processar_dados(
                     dados, tipo, tema_escolhido, detalhes_tema,
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
-                    subtema=sub_angulo, tom_emocional=estilo_escolhido
+                    subtema=sub_angulo, tom_emocional=estilo_escolhido,
+                    gancho_literal=gancho_literal_ativo
                 )
                 logger.success(f"✅ [GROQ] Conteúdo gerado com sucesso pela chave {groq_index + 1}!")
                 return dados, tema_escolhido, estilo_escolhido
@@ -1207,7 +1223,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                 dados = _pos_processar_dados(
                     dados, tipo, tema_escolhido, detalhes_tema,
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
-                    subtema=sub_angulo, tom_emocional=estilo_escolhido
+                    subtema=sub_angulo, tom_emocional=estilo_escolhido,
+                    gancho_literal=gancho_literal_ativo
                 )
                 logger.success("✅ [OPENROUTER] Conteúdo gerado com sucesso!")
                 return dados, tema_escolhido, estilo_escolhido

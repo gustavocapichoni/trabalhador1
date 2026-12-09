@@ -48,6 +48,7 @@ def garantir_audio_reels(pastas=None):
         
         if mp3_map:
             chave_estado = f"fila_musicas_{pasta_principal}"
+            chave_conhecidas = f"musicas_conhecidas_{pasta_principal}"
             
             # Pega a fila gravada no estado (pode conter caminhos antigos ou apenas nomes de arquivos)
             fila_bruta = estado.get(chave_estado, [])
@@ -59,8 +60,15 @@ def garantir_audio_reels(pastas=None):
             # Mantém na fila apenas os nomes de arquivos que realmente existem na pasta física
             fila_nomes = [nome for nome in fila_nomes if nome in mp3_map]
 
-            # Detecta músicas novas que estão na pasta mas não constam na fila salva
-            nomes_novos = [nome for nome in mp3_map.keys() if nome not in fila_nomes]
+            # Lista de músicas já conhecidas na pasta (evita confundir música já tocada com música nova)
+            if chave_conhecidas in estado and isinstance(estado[chave_conhecidas], list):
+                conhecidas = {os.path.basename(f) for f in estado[chave_conhecidas] if isinstance(f, str)} & set(mp3_map.keys())
+            else:
+                # Primeira execução com controle de conhecidas: considera o acervo atual já catalogado
+                conhecidas = set(mp3_map.keys())
+
+            # Detecta APENAS músicas realmente novas adicionadas à pasta desde a última execução
+            nomes_novos = [nome for nome in mp3_map.keys() if nome not in conhecidas]
             if nomes_novos:
                 logger.info(f"🎶 [{pasta_principal}] Encontrada(s) {len(nomes_novos)} nova(s) música(s) na pasta! Adicionando à fila...")
                 random.shuffle(nomes_novos)
@@ -84,8 +92,9 @@ def garantir_audio_reels(pastas=None):
             except Exception as context_err:
                 logger.debug(f"Erro ao registrar contexto de música: {context_err}")
 
-            # Salva a fila contendo apenas nomes de arquivos no estado
+            # Salva a fila restante e o catálogo conhecido no estado
             estado[chave_estado] = fila_nomes
+            estado[chave_conhecidas] = list(mp3_map.keys())
             salvar_estado(estado)
 
             return caminho_escolhido
