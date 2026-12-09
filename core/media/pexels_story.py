@@ -761,26 +761,26 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
     # Para reels_conquistador: 3 vídeos rápidos sincronizados de ~4s cada = ~12s a 14s no máximo
     if is_story_tarde:
         num_slides_estimado = len(slides) if slides else 5
-        duracao_necessaria_reels = num_slides_estimado * 5
+        duracao_necessaria_reels = num_slides_estimado * 4.0
         duracao_minima_download = 30
         num_videos_necessarios = 1
-        logger.info(f"📊 [STORY_TARDE] {num_slides_estimado} slides × 5s = {duracao_necessaria_reels}s | 1 vídeo único de {duracao_minima_download}s+")
+        logger.info(f"📊 [STORY_TARDE] {num_slides_estimado} slides × 4s = {duracao_necessaria_reels:.1f}s | 1 vídeo único de {duracao_minima_download}s+")
     elif is_reels_leads:
         num_slides_estimado = len(slides) if slides else 4
-        duracao_necessaria_reels = num_slides_estimado * 5.0  # 5s por slide (ex: 4 slides = 20s)
+        duracao_necessaria_reels = num_slides_estimado * 4.5  # 4.5s por slide (ex: 4 slides = 18s)
         duracao_minima_download = int(duracao_necessaria_reels)
         num_videos_necessarios = 1
-        logger.info(f"📊 [REELS_LEADS] {num_slides_estimado} slides × 5s = {duracao_necessaria_reels:.1f}s necessários | 1 vídeo de fundo contínuo")
+        logger.info(f"📊 [REELS_LEADS] {num_slides_estimado} slides × 4.5s = {duracao_necessaria_reels:.1f}s necessários | 1 vídeo de fundo contínuo")
     elif (not is_noite) and (not is_conquistador):
-        # pexels_story da Manhã: 1 único vídeo de fundo contínuo de ~16s (3 slides × 5.5s)
+        # pexels_story da Manhã: 1 único vídeo de fundo contínuo de ~13.5s (3 slides × 4.5s)
         num_slides_estimado = len(slides) if slides else 3
-        duracao_necessaria_reels = num_slides_estimado * 5.5  # 5.5s por slide
+        duracao_necessaria_reels = num_slides_estimado * 4.5  # 4.5s por slide
         num_videos_necessarios = 1
         logger.info(f"📊 [PEXELS_STORY MANHÃ] {num_slides_estimado} slides → ~{duracao_necessaria_reels:.1f}s necessários | 1 vídeo de fundo contínuo")
     elif is_noite and (not is_conquistador):
-        # pexels_story_noite: 1 único vídeo de fundo contínuo de ~16s (3 slides × 5.5s)
+        # pexels_story_noite: 1 único vídeo de fundo contínuo de ~13.5s (3 slides × 4.5s)
         num_slides_estimado = len(slides) if slides else 3
-        duracao_necessaria_reels = num_slides_estimado * 5.5  # 5.5s por slide
+        duracao_necessaria_reels = num_slides_estimado * 4.5  # 4.5s por slide
         num_videos_necessarios = 1
         logger.info(f"📊 [PEXELS_STORY NOITE] {num_slides_estimado} slides → ~{duracao_necessaria_reels:.1f}s necessários | 1 vídeo de fundo contínuo")
     else:

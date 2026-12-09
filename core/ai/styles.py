@@ -355,19 +355,19 @@ CTAS_POR_CATEGORIA = {
         "Esses padrões mudam a forma como você lê as situações. E isso não tem volta."
     ],
     "comentario": [
-        "Agora a pergunta real: onde você já viveu exatamente isso?",
-        "Qual das duas escolhas você tomaria? Não tem resposta certa — mas a sua diz muita coisa.",
-        "Isso te gerou uma certeza ou abriu uma dúvida nova? Conta aqui embaixo.",
-        "Pensa numa situação concreta da sua vida onde esse padrão apareceu. Escreve ela aqui.",
-        "Se você pudesse resumir isso em uma palavra, qual seria?",
-        "É fácil reconhecer esse mecanismo nos outros. Difícil é ser honesto sobre quando você mesmo esteve nele.",
-        "Qual parte disso bateu mais forte em você — e por quê?",
-        "Às vezes um conteúdo resolve uma questão e abre três novas. Se foi assim, escreve aqui.",
-        "Você já tomou uma decisão diferente depois de entender um princípio parecido com esse?",
-        "O que você diria para alguém que está no início desse ciclo agora?",
-        "Se você tivesse entendido isso 5 anos atrás, o que teria mudado?",
-        "Qual é o maior obstáculo que te impede de aplicar isso hoje?",
-        "Você concorda que a maioria das pessoas nunca chega nesse nível de consciência sobre isso?"
+        "Você concorda ou discorda disso? Comenta aqui.",
+        "Sim ou não: você já passou por isso?",
+        "De 0 a 10, o quanto isso te define hoje?",
+        "Qual você escolhe: conforto agora ou resultado depois?",
+        "Se pudesse resumir isso em 1 palavra, qual seria?",
+        "Já viveu isso na pele? Responde com 'SIM' ou 'NÃO'.",
+        "Isso faz sentido pra você ou é exagero? Opina aí.",
+        "Em qual fase você está hoje: começando (1) ou recomeçando (2)?",
+        "Qual parte bateu mais forte: a 1ª ou a última?",
+        "Você já aplica isso ou ainda trava nessa parte?",
+        "Fala a verdade: você já caiu nessa armadilha? Sim ou não?",
+        "1 (faço todo dia) ou 2 (ainda tô lutando com isso)?",
+        "Qual é a 1 coisa que você precisa cortar hoje pra avançar?"
     ],
     "compartilhamento": [
         "Você já pensou numa pessoa específica enquanto lia isso. Manda pra ela.",

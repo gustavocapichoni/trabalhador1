@@ -302,7 +302,7 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     2. CAPA LIMPA DE ALTO IMPACTO (SLIDE 1): A frase do primeiro slide DEVE ser um gancho visceral de no MÁXIMO 5 a 8 PALAVRAS que quebre o scroll imediatamente.
     3. RECHEIO OBRIGATÓRIO (SLIDES 2 E 3): Nunca faça apenas perguntas. Entregue o diagnóstico e a solução/sabedoria antes de qualquer chamada.
     4. PROIBIDO CTA SECO: O CTA deve nascer como extensão natural do valor entregue.
-    5. Termine a legenda SEMPRE com uma pergunta curta e provocativa (fácil de responder em 1 linha) para gerar comentários reais.
+    5. Termine a legenda SEMPRE com uma pergunta rápida de 1 toque (que se responde em 2 segundos, ex: "Concorda ou discorda?", "Sim ou não?", "1 ou 2?", "De 0 a 10?") para gerar comentários reais — PROIBIDO perguntas longas que exigem textão.
     ==============================================================
 
     ESTRUTURA DE ESCRITA DE SUCESSO (Feedback do Analytics):

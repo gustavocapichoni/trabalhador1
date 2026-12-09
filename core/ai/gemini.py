@@ -714,9 +714,9 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
            - Sem rodeios, como um amigo jogando a real.
            - Exemplo de referência: "ISSO ESTÁ TE DESTRUINDO POR DENTRO." ou "SUA MENTE DECIDIU ANTES DE VOCÊ."
 
-        3. SOLUÇÃO (BASE - 2 A 4 PALAVRAS CURTAS):
-           - A chave, a saída ou a virada de chave para instigar a ler a legenda ou agir.
-           - Exemplo de referência: "EXISTE UMA SOLUÇÃO." ou "A SAÍDA É MAIS SIMPLES." ou "DOMINE SEU PRIMEIRO IMPULSO."
+        3. SOLUÇÃO (BASE - 3 A 5 PALAVRAS CURTAS — LOOP PARA LEGENDA/COMENTÁRIO):
+           - NÃO entregue a resposta completa aqui; use esta base para prender até o fim e empurrar o leitor para a legenda ou comentários.
+           - Exemplo de referência: "A CHAVE ESTÁ NA LEGENDA." ou "VOCÊ CONCORDA OU DISCORDA?" ou "COMENTA 'SABEDORIA' PRA RECEBER."
 
         ══════════════════════════════════════════════════════════════════════
         REGRAS INQUEBRÁVEIS DE ESCRITA:
@@ -727,7 +727,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         - Fale de igual para igual, como um irmão ou amigo leal que não passa a mão na cabeça.
         - FOCAR ESTRITAMENTE NO TEMA DO DIA: Extraia a sabedoria de {detalhes_tema['nome']} sem citar nome de livro ou autor.
         - NÃO use pontos de exclamação no texto da tela.
-        - LEGENDA (2 a 4 linhas diretas): Aprofunde o raciocínio prático em linguagem direta e termine com uma pergunta curta de resposta rápida OU adaptando ao tema: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para [benefício conectado à mensagem]." NÃO use hashtags.
+        - LEGENDA (2 a 4 linhas diretas): Entregue aqui o princípio prático de {detalhes_tema['nome']} e termine SEMPRE com uma pergunta rápida de 1 toque ("Concorda ou discorda?", "Sim ou não?", "1 ou 2?") OU com: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para [benefício conectado à mensagem]." NÃO use hashtags.
 
         Responda APENAS em formato JSON válido assim:
         {{
@@ -780,7 +780,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         - Slides 2 e 3 devem ter MÁXIMO de 5 a 8 palavras. Frases curtas, diretas e fáceis de entender em 1 segundo.
         - PROIBIDO frases de autoajuda vazias (ex: "acredite em voce", "seja sua melhor versao")
         - PROIBIDO "filosofês" ou palavras rebuscadas de robô (ex: "arquitetura interna", "ruído público", "terreno invisível", "estagnação espiritual")
-        - PROIBIDO qualquer CTA, convite para seguir, convite invisivel ou pergunta reflexiva
+        - PROIBIDO colocar CTA, pedido de seguir ou pergunta DENTRO DOS SLIDES (os slides são 100% manifesto limpo).
+        - Na LEGENDA, termine SEMPRE com UMA pergunta rápida de 1 toque (ex: "Concorda ou discorda?", "Sim ou não?", "De 0 a 10?") para puxar comentários reais.
         - PROIBIDO ponto de exclamação
         - PROIBIDO "..." automatico — use no maximo 1 vez por sequencia, somente quando criar tensao real
         - O arco narrativo deve ter coerencia: Slide 1 = Gancho literal acima, Slide 2 = Valor vivido na prática conectado ao Slide 1, Slide 3 = Fechamento firme que dá vontade de salvar
@@ -808,7 +809,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
             "Texto do Slide 2 (Valor vivido - 5 a 8 palavras)",
             "Texto do Slide 3 (Sentenca firme de sabedoria - 5 a 8 palavras)"
           ],
-          "legenda": "Maximo 2 linhas. Extensao natural do manifesto. Sem hashtags. Sem CTA."
+          "legenda": "Maximo 2 linhas. Extensao natural do manifesto terminando com uma pergunta rapida de 1 toque (ex: Concorda ou discorda?). Sem hashtags."
         }}
         """
 

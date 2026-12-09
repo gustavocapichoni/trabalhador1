@@ -174,17 +174,17 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
     try:
         audio_clip = AudioFileClip(caminho_audio)
         if tipo in ["reels", "reels_noite"]:
-            duracao_por_slide = 7.5
-            DURACAO_ULTIMO_SLIDE = 7.5
-            DURACAO_GANCHO_COMUM = 7.5  # Cena Única de alto impacto dura 7.5s + vídeo final
+            duracao_por_slide = 5.5
+            DURACAO_ULTIMO_SLIDE = 5.5
+            DURACAO_GANCHO_COMUM = 5.5  # Cena Única enxuta (5.5s + vídeo final) para estimular replay
         elif tipo == "story_manha":
-            duracao_por_slide = 6.5    # Slides internos
-            DURACAO_ULTIMO_SLIDE = 6.5  # CTA final
-            DURACAO_GANCHO_COMUM = 5.0  # Primeiro slide (gancho)
+            duracao_por_slide = 4.5    # Slides internos rápidos
+            DURACAO_ULTIMO_SLIDE = 4.5  # Fechamento
+            DURACAO_GANCHO_COMUM = 4.0  # Primeiro slide (gancho)
         else:
-            duracao_por_slide = 9.0
-            DURACAO_ULTIMO_SLIDE = 11.0  # Último slide (CTA) tem mais tempo para leitura
-            DURACAO_GANCHO_COMUM = 7.0  # Gancho do reels dura 7 segundos para leitura confortável
+            duracao_por_slide = 4.5
+            DURACAO_ULTIMO_SLIDE = 5.5  # Último slide
+            DURACAO_GANCHO_COMUM = 4.5  # Gancho ágil para manter retenção
         n_slides = len(caminhos_imagens)
 
         # Dimensões da imagem (necessário antes de carregar o outro)
