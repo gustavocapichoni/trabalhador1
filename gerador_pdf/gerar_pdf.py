@@ -708,7 +708,7 @@ def draw_cover_image_page(canvas, doc):
 def get_total_pages(doc):
     c = getattr(doc, "conteudo", None)
     caps = c.get("capitulos", []) if c else []
-    return len(caps) + 5 if len(caps) > 0 else 10
+    return len(caps) + 4 if len(caps) > 0 else 9
 
 def draw_bg_capa(canvas, doc):
     draw_cover_image_page(canvas, doc)
@@ -1286,13 +1286,13 @@ def gerar_pdf(filename="O_Fio_de_Ouro_Restauracao.pdf", conteudo=None):
                 )
                 # Largura da coluna direita (do SPLIT_X ate a margem direita)
                 col_dir_w = doc.width - SPLIT_LEFT_INDENT
-                # Altura disponivel apos o Spacer(95) e o cabecalho do canvas (~100pt)
-                alt_disponivel = doc.height - 95 - 100
+                # Altura disponivel apos o Spacer(95), com folga acima da numeracao de pagina
+                alt_disponivel = doc.height - 95 - 12
                 items_split = []
                 for p_idx, paragrafo in enumerate(paragrafos):
                     items_split.append(Paragraph(paragrafo, split_italic if p_idx == 1 else split_body))
-                # KeepInFrame: conteudo nunca vaza para a proxima pagina
-                kif_split = KeepInFrame(col_dir_w, alt_disponivel, items_split, mode='truncate')
+                # KeepInFrame: ajusta escala se necessario sem cortar o texto nem vazar para a proxima pagina
+                kif_split = KeepInFrame(col_dir_w, alt_disponivel, items_split, mode='shrink')
                 # Empurra o bloco para a coluna direita usando uma tabela de 2 colunas
                 tabela_split = Table(
                     [[Spacer(SPLIT_LEFT_INDENT, 1), kif_split]],
@@ -1321,13 +1321,13 @@ def gerar_pdf(filename="O_Fio_de_Ouro_Restauracao.pdf", conteudo=None):
                     leftIndent=12,
                     rightIndent=12,
                 )
-                # Altura disponivel apos Spacer(120) e cabecalho do canvas (~100pt)
-                alt_full = doc.height - 120 - 100
+                # Altura disponivel apos Spacer(120), com folga acima da numeracao de pagina
+                alt_full = doc.height - 120 - 12
                 items_full = []
                 for p_idx, paragrafo in enumerate(paragrafos):
                     items_full.append(Paragraph(paragrafo, s_italic if p_idx == 1 else s_base))
-                # KeepInFrame: conteudo nunca vaza para a proxima pagina
-                story.append(KeepInFrame(doc.width, alt_full, items_full, mode='truncate'))
+                # KeepInFrame: ajusta escala se necessario sem cortar o texto nem vazar para a proxima pagina
+                story.append(KeepInFrame(doc.width, alt_full, items_full, mode='shrink'))
 
 
             # Define o template para a PRÃ“XIMA pÃ¡gina antes de quebrar
@@ -1774,11 +1774,6 @@ def gerar_pdf(filename="O_Fio_de_Ouro_Restauracao.pdf", conteudo=None):
         )
         story.append(Paragraph("PRODUZIDO COM ZELO, FE E PROPOSITO.", footer_style))
         
-    # ==================== PAGINA FINAL: OFERTA / CTA (sempre presente) ====================
-    story.append(NextPageTemplate('Oferta'))
-    story.append(PageBreak())
-    story.append(Spacer(1, 1))
-
     # --- Compilacao final usando BaseDocTemplate (PageTemplates) ---
     doc.build(story)
 

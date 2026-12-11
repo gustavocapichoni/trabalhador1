@@ -75,8 +75,10 @@ def processar_solicitacoes_pendentes():
                 cmd.extend(["--custom-tema", tema])
             if mensagem and mensagem.strip():
                 cmd.extend(["--custom-mensagem", mensagem.strip()])
+            if modo_texto:
+                cmd.extend(["--modo-texto", modo_texto])
 
-            print(f"🎬 Executando comando: {PYTHON_EXE} main.py --type {tipo_main} (tema: {tema})")
+            print(f"🎬 Executando comando: {PYTHON_EXE} main.py --type {tipo_main} (tema: {tema}, modo: {modo_texto})")
             res = subprocess.run(cmd, cwd=BOT_PATH, capture_output=False)
 
             if res.returncode == 0:

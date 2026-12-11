@@ -123,6 +123,7 @@ def main():
     parser.add_argument("--reseed-db", action="store_true", help="Repovoa e reconstitui todas as coleções zeradas do Firebase Firestore")
     parser.add_argument("--custom-tema", type=str, required=False, default=None, help="Tema personalizado do usuário")
     parser.add_argument("--custom-mensagem", type=str, required=False, default=None, help="Mensagem/texto personalizado do usuário")
+    parser.add_argument("--modo-texto", type=str, required=False, default="ia", choices=["ia", "exato"], help="Modo de tratamento do texto: ia ou exato")
     
     args = parser.parse_args()
     
@@ -151,7 +152,8 @@ def main():
         conteudo, tema_escolhido, estilo_escolhido = gerar_conteudo_gemini(
             args.type,
             custom_tema=args.custom_tema,
-            custom_mensagem=args.custom_mensagem
+            custom_mensagem=args.custom_mensagem,
+            modo_texto=args.modo_texto
         )
         if args.type == "carousel":
             print(f"✨ Título do Carrossel: \"{conteudo.get('titulo')}\"")

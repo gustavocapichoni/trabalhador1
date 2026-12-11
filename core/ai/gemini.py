@@ -112,7 +112,85 @@ def _garantir_prefixo_gancho(texto_ia, prefixo):
     return f"{prefixo_limpo} {primeira_letra}"
 
 
-def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_categoria="", tipo_cta="", duracao_video=0, subtema="", tom_emocional="", gancho_literal="", gancho_prefixo=""):
+def _distribuir_texto_exato(texto, num_partes):
+    """Distribui o texto exato do usuário em num_partes sem alterar nenhuma palavra."""
+    linhas = [l.strip() for l in texto.splitlines() if l.strip()]
+    if len(linhas) >= num_partes:
+        grupos = [[] for _ in range(num_partes)]
+        for i, linha in enumerate(linhas):
+            idx = min(num_partes - 1, (i * num_partes) // len(linhas))
+            grupos[idx].append(linha)
+        return [" ".join(g) for g in grupos]
+
+    palavras = texto.split()
+    if not palavras:
+        return [""] * num_partes
+    if len(palavras) <= num_partes:
+        return [palavras[i] if i < len(palavras) else "" for i in range(num_partes)]
+
+    base, resto = divmod(len(palavras), num_partes)
+    partes = []
+    pos = 0
+    for i in range(num_partes):
+        tam = base + (1 if i < resto else 0)
+        partes.append(" ".join(palavras[pos:pos + tam]))
+        pos += tam
+    return partes
+
+
+def _aplicar_texto_exato(dados, tipo, texto_exato):
+    """Garante deterministicamente que nenhuma palavra do texto exato do usuário foi alterada."""
+    if not texto_exato:
+        return dados
+
+    palavras_esperadas = texto_exato.split()
+    linhas = [l.strip() for l in texto_exato.splitlines() if l.strip()]
+
+    if tipo == "story":
+        dados["frase"] = texto_exato
+    elif tipo == "story_manha":
+        frase_atual = dados.get("frase")
+        if isinstance(frase_atual, list):
+            if " ".join(str(x) for x in frase_atual).split() != palavras_esperadas:
+                dados["frase"] = linhas if len(linhas) >= 2 else _distribuir_texto_exato(texto_exato, max(1, len(frase_atual)))
+        else:
+            dados["frase"] = texto_exato
+    elif tipo in ["reels", "reels_noite"]:
+        dados["is_cena_unica"] = True
+        g = str(dados.get("gancho", "")).strip()
+        p = str(dados.get("problema", "")).strip()
+        s = str(dados.get("solucao", "")).strip()
+        if " ".join([g, p, s]).split() != palavras_esperadas:
+            g, p, s = _distribuir_texto_exato(texto_exato, 3)
+        dados["gancho"] = g
+        dados["problema"] = p
+        dados["solucao"] = s
+        dados["slides"] = [g, p, s]
+    elif tipo in ["pexels_story", "pexels_story_noite"]:
+        slides_atual = [str(x).strip() for x in (dados.get("slides") or [])]
+        if len(slides_atual) != 3 or " ".join(slides_atual).split() != palavras_esperadas:
+            dados["slides"] = _distribuir_texto_exato(texto_exato, 3)
+    elif tipo == "carousel":
+        titulo_atual = str(dados.get("titulo", "")).strip()
+        slides_atual = [str(x).strip() for x in (dados.get("slides") or [])]
+        combinado = ([titulo_atual] if titulo_atual else []) + slides_atual
+        if " ".join(combinado).split() != palavras_esperadas and " ".join(slides_atual).split() != palavras_esperadas:
+            if len(linhas) >= 2:
+                dados["titulo"] = linhas[0]
+                dados["slides"] = linhas[1:]
+            else:
+                dados["titulo"] = texto_exato
+                dados["slides"] = [texto_exato]
+    else:
+        slides_atual = [str(x).strip() for x in (dados.get("slides") or [])]
+        if " ".join(slides_atual).split() != palavras_esperadas:
+            dados["slides"] = linhas if len(linhas) >= 2 else _distribuir_texto_exato(texto_exato, 3)
+
+    logger.info("✍️ [MODO TEXTO EXATO] Texto do usuário preservado integralmente no conteúdo.")
+    return dados
+
+
+def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_categoria="", tipo_cta="", duracao_video=0, subtema="", tom_emocional="", gancho_literal="", gancho_prefixo="", texto_exato=""):
     """
     Funcao auxiliar para centralizar o pos-processamento dos dados gerados (IA ou Contingencia).
     Injeta as hashtags correspondentes na legenda e os metadados de analytics no dicionario.
@@ -125,6 +203,9 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
     dados["_subtema"]          = subtema
     dados["_tom_emocional"]    = tom_emocional
     # ── Trava literal de gancho (ou prefixo obrigatório para ganchos abertos) e injeção de estrutura ──
+    if texto_exato:
+        return _aplicar_texto_exato(dados, tipo, texto_exato)
+
     if tipo in ["reels", "reels_noite"]:
         # Estrutura de Cena Única: 3 blocos hierárquicos (topo, centro, base)
         dados["is_cena_unica"] = True
@@ -249,7 +330,9 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
 
     return dados
 
-def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
+def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_texto="ia"):
+    is_texto_exato = (modo_texto == "exato") and bool(custom_mensagem and custom_mensagem.strip())
+    texto_exato_ativo = custom_mensagem.strip() if is_texto_exato else ""
     # Calcula número de slides para stories de forma alternada a cada dia (2 em um dia, 3 no outro)
     dia_ano = datetime.now(timezone.utc).timetuple().tm_yday
     num_slides_story = 2 if dia_ano % 2 == 0 else 3
@@ -412,8 +495,19 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
         instrucoes_copy += evitar_repeticao_msg
 
     if custom_mensagem:
-        instrucoes_copy += f"\n\n====================\nMENSAGEM E CONCEITO OBRIGATÓRIO SOLICITADO PELO USUÁRIO NO DASHBOARD:\n\"{custom_mensagem}\"\nVocê DEVE obrigatoriamente construir a postagem com base nesta mensagem/ideia do usuário.\n====================\n"
-        logger.info(f"💬 [Studio de Criação] Mensagem do usuário injetada no prompt: {custom_mensagem[:60]}...")
+        if is_texto_exato:
+            instrucoes_copy += (
+                f"\n\n====================\n"
+                f"MODO TEXTO EXATO ATIVADO (REGRA ABSOLUTA):\n"
+                f"\"{texto_exato_ativo}\"\n"
+                f"Você está PROIBIDO de reescrever, resumir, corrigir, substituir palavras ou adicionar ganchos/CTAs ao texto visual. "
+                f"Preserve TODAS as palavras do usuário exatamente como escritas.\n"
+                f"====================\n"
+            )
+            logger.info(f"✍️ [Studio de Criação] MODO TEXTO EXATO ativado: {texto_exato_ativo[:60]}...")
+        else:
+            instrucoes_copy += f"\n\n====================\nMENSAGEM E CONCEITO OBRIGATÓRIO SOLICITADO PELO USUÁRIO NO DASHBOARD:\n\"{custom_mensagem}\"\nVocê DEVE obrigatoriamente construir a postagem com base nesta mensagem/ideia do usuário.\n====================\n"
+            logger.info(f"💬 [Studio de Criação] Mensagem do usuário injetada no prompt: {custom_mensagem[:60]}...")
 
     # Estilo de abordagem sorteado (com anti-repetição)
     estilo_escolhido = sortear_estilo(hist_estilos)
@@ -440,15 +534,21 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
 
     # Define se esta postagem consome e avança o índice de Gancho, CTA e Arquitetura
     tipos_com_cta = ["carousel", "reels", "reels_conquistador", "pexels_story", "reels_noite", "pexels_story_noite"]
-    is_gancho_completar = (tipo in tipos_com_cta) and eh_gancho_completar(gancho)
-    gancho_prefixo_ativo = gancho.rstrip(".").strip() if is_gancho_completar else ""
-    gancho_literal_ativo = gancho if (tipo in tipos_com_cta and not is_gancho_completar) else ""
-    if is_gancho_completar:
-        regra_gancho_prompt = f'COMECE EXATAMENTE com "{gancho_prefixo_ativo}" e COMPLETE a frase de forma curta e direta (mais 3 a 6 palavras) ligada ao tema de hoje.'
+    if is_texto_exato:
+        is_gancho_completar = False
+        gancho_prefixo_ativo = ""
+        gancho_literal_ativo = ""
+        regra_gancho_prompt = "NÃO use gancho do sistema; preserve integralmente o texto exato fornecido pelo usuário."
     else:
-        regra_gancho_prompt = f'Use EXATAMENTE a frase "{gancho}" sem alterar nenhuma palavra.'
+        is_gancho_completar = (tipo in tipos_com_cta) and eh_gancho_completar(gancho)
+        gancho_prefixo_ativo = gancho.rstrip(".").strip() if is_gancho_completar else ""
+        gancho_literal_ativo = gancho if (tipo in tipos_com_cta and not is_gancho_completar) else ""
+        if is_gancho_completar:
+            regra_gancho_prompt = f'COMECE EXATAMENTE com "{gancho_prefixo_ativo}" e COMPLETE a frase de forma curta e direta (mais 3 a 6 palavras) ligada ao tema de hoje.'
+        else:
+            regra_gancho_prompt = f'Use EXATAMENTE a frase "{gancho}" sem alterar nenhuma palavra.'
 
-    if tipo in tipos_com_cta:
+    if tipo in tipos_com_cta and not is_texto_exato:
         if is_conquistador:
             estado["indice_gancho_conquistador"] = novo_indice
         else:
@@ -1131,6 +1231,14 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
     else:
         raise ValueError(f"Tipo inválido: {tipo}")
 
+    if is_texto_exato:
+        prompt += f"""
+    ATENÇÃO MÁXIMA — MODO TEXTO EXATO DO USUÁRIO (SOBRESCREVE QUALQUER REGRA ANTERIOR DE COPY):
+    O texto visual da postagem ('frase', 'slides', 'gancho'/'problema'/'solucao' ou 'titulo') DEVE conter INTEGRALMENTE e EXCLUSIVAMENTE as palavras abaixo, sem alterar, resumir, reescrever ou adicionar nenhuma palavra, gancho ou CTA:
+    "{texto_exato_ativo}"
+    Se o formato exigir múltiplos slides, apenas distribua essas exatas palavras entre os campos sem modificar o texto.
+    """
+
     # [NOVO] Adiciona a exigência dos 5 novos metadados na raiz do JSON, independente do tipo de post
     prompt += """
     MUITO IMPORTANTE: Além da estrutura exigida acima, você DEVE retornar as seguintes 5 chaves NA RAIZ do seu JSON:
@@ -1181,7 +1289,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
                     subtema=sub_angulo, tom_emocional=estilo_escolhido,
                     gancho_literal=gancho_literal_ativo,
-                    gancho_prefixo=gancho_prefixo_ativo
+                    gancho_prefixo=gancho_prefixo_ativo,
+                    texto_exato=texto_exato_ativo
                 )
                     
                 return dados, tema_escolhido, estilo_escolhido
@@ -1221,7 +1330,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
                     subtema=sub_angulo, tom_emocional=estilo_escolhido,
                     gancho_literal=gancho_literal_ativo,
-                    gancho_prefixo=gancho_prefixo_ativo
+                    gancho_prefixo=gancho_prefixo_ativo,
+                    texto_exato=texto_exato_ativo
                 )
                 logger.success(f"✅ [GROQ] Conteúdo gerado com sucesso pela chave {groq_index + 1}!")
                 return dados, tema_escolhido, estilo_escolhido
@@ -1252,7 +1362,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
                     subtema=sub_angulo, tom_emocional=estilo_escolhido,
                     gancho_literal=gancho_literal_ativo,
-                    gancho_prefixo=gancho_prefixo_ativo
+                    gancho_prefixo=gancho_prefixo_ativo,
+                    texto_exato=texto_exato_ativo
                 )
                 logger.success("✅ [OPENROUTER] Conteúdo gerado com sucesso!")
                 return dados, tema_escolhido, estilo_escolhido
@@ -1292,7 +1403,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None):
                 dados = _pos_processar_dados(
                     dados, tipo, tema_escolhido, detalhes_tema,
                     gancho_categoria=descricao_categoria, tipo_cta=categoria_cta,
-                    subtema=sub_angulo, tom_emocional=estilo_escolhido
+                    subtema=sub_angulo, tom_emocional=estilo_escolhido,
+                    texto_exato=texto_exato_ativo
                 )
                 
                 logger.success(f"🛡️ [SAÍDA DE EMERGÊNCIA] Mensagem de contingência recuperada para Tema: {tema_key.upper()} | Formato: {tipo_key.upper()}")
