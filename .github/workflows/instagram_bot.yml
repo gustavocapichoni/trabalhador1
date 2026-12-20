@@ -20,6 +20,7 @@ on:
           - reels_leads
           - comentarios
           - gerador_pdf
+          - email_semanal
           - analytics
           - weekly_report
           - mensal

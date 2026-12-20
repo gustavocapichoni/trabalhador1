@@ -148,13 +148,53 @@ def main():
             from core.utils.health import verificar_health
             verificar_health()
             
-        # Passo 1: Solicita conteúdo ao Gemini
-        conteudo, tema_escolhido, estilo_escolhido = gerar_conteudo_gemini(
-            args.type,
-            custom_tema=args.custom_tema,
-            custom_mensagem=args.custom_mensagem,
-            modo_texto=args.modo_texto
+        # Passo 1: Story da manhã de Domingo e Terça usa aviso direto do e-book (sem IA)
+        _agora_brt = datetime.datetime.utcnow() - datetime.timedelta(hours=3)
+        _eh_dia_ebook_story = (
+            args.type == "story_manha"
+            and not args.custom_mensagem
+            and _agora_brt.weekday() in (1, 6)  # 1 = Terça, 6 = Domingo
         )
+
+        if _eh_dia_ebook_story:
+            _titulo_ebook = "da semana"
+            try:
+                from firebase_admin import firestore as _fs
+                from core.analytics.db import get_db as _get_db
+                _db = _get_db()
+                if _db is not None:
+                    _docs = (
+                        _db.collection("campanhas")
+                        .order_by("criada_em", direction=_fs.Query.DESCENDING)
+                        .limit(1)
+                        .stream()
+                    )
+                    for _doc in _docs:
+                        _t = (_doc.to_dict() or {}).get("titulo", "").strip()
+                        if _t:
+                            _titulo_ebook = _t
+            except Exception as _e_camp:
+                print(f"⚠️ [Story E-book] Não foi possível buscar título da campanha: {_e_camp}")
+
+            conteudo = {
+                "frase": [
+                    f"Gente, o e-book \"{_titulo_ebook}\" da semana já foi liberado no seu e-mail.",
+                    "Não recebeu ou ainda não é inscrito? Responde \"SABEDORIA\" que eu te mando o link direto no Direct — ou acessa pelo link da bio.",
+                    "Toda semana um e-book pro seu crescimento — de finanças a comportamento, pra dar um up na sua jornada."
+                ],
+                "usar_musica": True,
+            }
+            tema_escolhido = "disciplina"
+            estilo_escolhido = "aviso_ebook_semanal"
+            print(f"📣 [Story E-book] Copy direta ativada (dia={_agora_brt.strftime('%A')}) | e-book: '{_titulo_ebook}'")
+        else:
+            # Passo 1: Solicita conteúdo ao Gemini
+            conteudo, tema_escolhido, estilo_escolhido = gerar_conteudo_gemini(
+                args.type,
+                custom_tema=args.custom_tema,
+                custom_mensagem=args.custom_mensagem,
+                modo_texto=args.modo_texto
+            )
         if args.type == "carousel":
             print(f"✨ Título do Carrossel: \"{conteudo.get('titulo')}\"")
         elif args.type in ["reels", "pexels_story", "reels_noite", "pexels_story_noite", "reels_conquistador", "reels_leads"]:

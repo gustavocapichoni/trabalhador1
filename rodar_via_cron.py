@@ -48,6 +48,8 @@ def rodar_agora():
         if dia_semana == 6 and hora in (5, 6, 7):
             print("🚀 [DOMINGO] Executando: Geração do PDF da Semana")
             subprocess.run(["python", "gerador_pdf/gerador.py"])
+            print("📬 [DOMINGO] Executando: Disparo Semanal de E-mail para Inscritos")
+            subprocess.run(["python", "gerador_pdf/disparar_email_semanal.py"])
 
     # ── JANELA 2: Relatórios de segunda-feira (08h BRT, tolerância até 10h59) ──
     elif 8 <= hora <= 10 and dia_semana == 0:  # Segunda-feira
@@ -102,6 +104,9 @@ if __name__ == "__main__":
         elif tipo == "gerador_pdf":
             print("🚀 Executando manualmente: Gerador de PDF Semanal")
             subprocess.run(["python", "gerador_pdf/gerador.py"])
+        elif tipo == "email_semanal":
+            print("📬 Executando manualmente: Disparo Semanal de E-mail para Inscritos")
+            subprocess.run(["python", "gerador_pdf/disparar_email_semanal.py"])
         elif tipo == "user_requests":
             print("🚀 Executando manualmente: Processador do Studio de Criação")
             subprocess.run(["python", "core/publisher/executor_usuario.py"])
