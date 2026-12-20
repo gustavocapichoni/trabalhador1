@@ -1665,16 +1665,19 @@ async function carregarCaminhoVisitantes() {
             return db - da;
         });
 
-        // Atualiza as métricas do topo
+        // Atualiza as métricas do topo (novo funil interativo)
         const total = caminhosData.length;
-        const iniciou = caminhosData.filter(c => c.funil?.iniciou_quiz).length;
-        const concluiu = caminhosData.filter(c => c.funil?.concluiu_quiz).length;
-        const checkout = caminhosData.filter(c => c.funil?.clicou_checkout).length;
+        const interagiram = caminhosData.filter(c => {
+            const evs = c.eventos || [];
+            return c.funil?.interagiu_chatbot || c.funil?.iniciou_quiz || evs.some(e => e.tipo === 'chatbot_option' || e.tipo === 'cta_click');
+        }).length;
+        const conversouIa = caminhosData.filter(c => (c.eventos || []).some(e => e.tipo === 'chatbot_option' && e.escolha === 'mensagem_livre')).length;
+        const inscritos = caminhosData.filter(c => c.funil?.fez_login_google || c.funil?.entrou_area_download || !!c.usuario?.email).length;
 
         document.getElementById('caminho-metric-total').innerText = total;
-        document.getElementById('caminho-metric-iniciou').innerText = iniciou;
-        document.getElementById('caminho-metric-concluiu').innerText = concluiu;
-        document.getElementById('caminho-metric-checkout').innerText = checkout;
+        document.getElementById('caminho-metric-iniciou').innerText = interagiram;
+        document.getElementById('caminho-metric-concluiu').innerText = conversouIa;
+        document.getElementById('caminho-metric-checkout').innerText = inscritos;
 
         renderizarCaminhoVisitantes();
     } catch (err) {
@@ -1690,20 +1693,35 @@ async function carregarCaminhoVisitantes() {
 }
 
 const NOMES_EVENTOS_PT = {
-    "page_view": "👁️ Entrou na página da Coletânea",
-    "cta_click": "⚡ Clicou no botão 'Começar Desafio'",
-    "quiz_start": "🚀 Iniciou o Quiz",
-    "quiz_answer": "📝 Respondeu a Pergunta",
-    "quiz_complete_click": "🎯 Clicou em Ver Resultado",
-    "quiz_complete": "✅ Concluiu o Quiz",
-    "offer_view": "⚡ Visualizou a Oferta Especial",
-    "google_login": "🔑 Fez Login com Conta Google",
-    "download_area": "📥 Acessou a Área de Download",
-    "collection_click": "📚 Clicou em Acessar Material da Coletânea",
-    "checkout_click": "🛒 Clicou para ir ao Checkout",
-    "chatbot_open": "🤖 Abriu o Chatbot de Ajuda",
-    "chatbot_option": "💬 Interagiu com o Chatbot"
+    "page_view": "👁️ Entrou na página",
+    "cta_click": "📥 Abriu modal do e-book",
+    "quiz_start": "🚀 Iniciou o Quiz (legado)",
+    "quiz_answer": "📝 Respondeu a Pergunta (legado)",
+    "quiz_complete_click": "🎯 Clicou em Ver Resultado (legado)",
+    "quiz_complete": "✅ Concluiu o Quiz (legado)",
+    "offer_view": "⚡ Visualizou a Oferta (legado)",
+    "google_login": "🔑 Entrou com Google",
+    "download_area": "📬 Inscrito / E-book enviado",
+    "collection_click": "📚 Clicou na Coletânea (legado)",
+    "checkout_click": "🛒 Clicou no Checkout (legado)",
+    "chatbot_open": "🤖 Abriu o Chatbot",
+    "chatbot_option": "💬 Interagiu no Chat",
+    "ai_reply": "🤖 Resposta da IA",
+    "purchase": "💰 Comprou"
 };
+
+const NOMES_ESCOLHAS_PT = {
+    "veio_pelo_ebook": "Opção 1 — Veio pelo e-book",
+    "conhecendo": "Opção 2 — Conhecendo o projeto",
+    "compartilhar_amigo": "Compartilhou com amigo",
+    "mensagem_livre": "Mensagem livre para a IA"
+};
+
+function _escaparHtmlCaminho(str) {
+    return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
 
 function renderizarCaminhoVisitantes() {
     const container = document.getElementById('caminhos-list-container');
@@ -1712,14 +1730,25 @@ function renderizarCaminhoVisitantes() {
     const termoBusca = (document.getElementById('caminho-search-input')?.value || '').toLowerCase().trim();
 
     const filtrados = caminhosData.filter(c => {
+        const evs = c.eventos || [];
         const matchEmail = (c.usuario?.email || '').toLowerCase().includes(termoBusca);
         const matchNome = (c.usuario?.nome || '').toLowerCase().includes(termoBusca);
-        const matchId = c.sessao_id.toLowerCase().includes(termoBusca);
-        const bateBusca = matchEmail || matchNome || matchId;
+        const matchId = (c.sessao_id || '').toLowerCase().includes(termoBusca);
+        const matchMsg = evs.some(e => String(e.texto || '').toLowerCase().includes(termoBusca) || String(e.resposta_ia || '').toLowerCase().includes(termoBusca));
+        const bateBusca = !termoBusca || matchEmail || matchNome || matchId || matchMsg;
 
-        if (filtroCaminhoCategoriaAtivo === 'oferta') return bateBusca && c.funil?.chegou_oferta;
-        if (filtroCaminhoCategoriaAtivo === 'checkout') return bateBusca && c.funil?.clicou_checkout;
-        if (filtroCaminhoCategoriaAtivo === 'comprou') return bateBusca && c.funil?.comprou;
+        if (filtroCaminhoCategoriaAtivo === 'ia') {
+            return bateBusca && evs.some(e => e.tipo === 'chatbot_option' && e.escolha === 'mensagem_livre');
+        }
+        if (filtroCaminhoCategoriaAtivo === 'conhecendo') {
+            return bateBusca && evs.some(e => e.tipo === 'chatbot_option' && e.escolha === 'conhecendo');
+        }
+        if (filtroCaminhoCategoriaAtivo === 'modal') {
+            return bateBusca && evs.some(e => e.tipo === 'cta_click');
+        }
+        if (filtroCaminhoCategoriaAtivo === 'inscrito') {
+            return bateBusca && (c.funil?.fez_login_google || c.funil?.entrou_area_download || !!c.usuario?.email);
+        }
         return bateBusca;
     });
 
@@ -1736,32 +1765,72 @@ function renderizarCaminhoVisitantes() {
 
     let html = '';
     filtrados.forEach((c, index) => {
-        const numVisitante = filtrados.length - index; // Numeração inversa para manter #1 no mais antigo ou sequencial
+        const numVisitante = filtrados.length - index;
         const dataStr = c.data_chegada ? new Date(c.data_chegada).toLocaleString('pt-BR') : 'Desconhecido';
-        
-        const tituloVisitante = c.usuario?.email 
-            ? `<strong style="color:var(--cyan); font-size:1.05rem;">${c.usuario.email}</strong> <span style="font-size:0.85rem; color:var(--text-muted);">(Visitante #${numVisitante})</span>`
+        const evs = c.eventos || [];
+
+        const tituloVisitante = c.usuario?.email
+            ? `<strong style="color:var(--cyan); font-size:1.05rem;">${_escaparHtmlCaminho(c.usuario.email)}</strong> <span style="font-size:0.85rem; color:var(--text-muted);">(Visitante #${numVisitante})</span>`
             : `<strong style="color:var(--text-main); font-size:1.05rem;">👤 Visitante #${numVisitante}</strong> <span style="color:var(--text-muted); font-size:0.85rem;">(Anônimo)</span>`;
 
         const dispIcon = c.dispositivo?.tipo === 'mobile' ? '📱 Mobile' : '💻 Desktop';
         const inAppBadge = c.dispositivo?.embutido_instagram ? ' • <span style="color:var(--neon-pink);">Instagram Browser</span>' : '';
 
-        // Status do funil em Badges
-        let statusBadge = '<span class="req-status status-pendente">Entrou na Página</span>';
-        if (c.funil?.comprou) {
-            statusBadge = '<span class="req-status status-publicado" style="background:rgba(0,255,136,0.15); color:#00ff88; border:1px solid rgba(0,255,136,0.3);">✅ Comprou</span>';
+        const msgsLivres = evs.filter(e => e.tipo === 'chatbot_option' && e.escolha === 'mensagem_livre');
+        const escolhasBot = evs.filter(e => e.tipo === 'chatbot_option' && e.escolha && e.escolha !== 'mensagem_livre');
+        const abriuModal = evs.some(e => e.tipo === 'cta_click');
+        const ehInscrito = c.funil?.fez_login_google || c.funil?.entrou_area_download || !!c.usuario?.email;
+        const foiConhecendo = evs.some(e => e.tipo === 'chatbot_option' && e.escolha === 'conhecendo');
+        const compartilhou = evs.some(e => e.tipo === 'chatbot_option' && e.escolha === 'compartilhar_amigo');
+
+        // Badge principal do visitante (novo funil + fallback legado)
+        let statusBadge = '<span class="req-status status-pendente">Só entrou na página</span>';
+        if (ehInscrito) {
+            statusBadge = '<span class="req-status status-publicado" style="background:rgba(0,255,136,0.15); color:#00ff88; border:1px solid rgba(0,255,136,0.3);">✅ Inscrito (E-book)</span>';
+        } else if (abriuModal) {
+            statusBadge = '<span class="req-status" style="background:rgba(255,214,0,0.15); color:#ffd600; border:1px solid rgba(255,214,0,0.3);">📥 Abriu Modal E-book</span>';
+        } else if (msgsLivres.length > 0) {
+            statusBadge = `<span class="req-status" style="background:rgba(0,229,255,0.15); color:#00e5ff; border:1px solid rgba(0,229,255,0.3);">🤖 Conversou com IA (${msgsLivres.length})</span>`;
+        } else if (foiConhecendo) {
+            statusBadge = '<span class="req-status" style="background:rgba(168,85,247,0.15); color:#c084fc; border:1px solid rgba(168,85,247,0.3);">🧭 Clicou em Conhecer</span>';
+        } else if (c.funil?.comprou) {
+            statusBadge = '<span class="req-status status-publicado" style="background:rgba(0,255,136,0.15); color:#00ff88; border:1px solid rgba(0,255,136,0.3);">💰 Comprou (legado)</span>';
         } else if (c.funil?.clicou_checkout) {
-            statusBadge = '<span class="req-status" style="background:rgba(255,214,0,0.15); color:#ffd600; border:1px solid rgba(255,214,0,0.3);">🛒 Clicou no Checkout</span>';
-        } else if (c.funil?.chegou_oferta) {
-            statusBadge = '<span class="req-status" style="background:rgba(0,229,255,0.15); color:#00e5ff; border:1px solid rgba(0,229,255,0.3);">⚡ Chegou na Oferta</span>';
-        } else if (c.funil?.concluiu_quiz) {
-            statusBadge = '<span class="req-status" style="background:rgba(157,0,255,0.15); color:#a855f7; border:1px solid rgba(157,0,255,0.3);">🎯 Concluiu o Quiz</span>';
+            statusBadge = '<span class="req-status" style="background:rgba(255,214,0,0.15); color:#ffd600; border:1px solid rgba(255,214,0,0.3);">🛒 Checkout (legado)</span>';
         } else if (c.funil?.iniciou_quiz) {
-            statusBadge = `<span class="req-status status-pendente">Quiz (Etapa ${c.progresso?.etapa_maxima || 1})</span>`;
+            statusBadge = `<span class="req-status status-pendente">Quiz legado (${c.progresso?.etapa_maxima || 1})</span>`;
         }
 
         const respostasObj = c.progresso?.respostas || {};
         const qtdRespostas = Object.keys(respostasObj).length;
+        const resumoInteracao = (escolhasBot.length > 0 || msgsLivres.length > 0 || abriuModal || ehInscrito)
+            ? `Botões: <strong>${escolhasBot.length}</strong> • Msgs IA: <strong>${msgsLivres.length}</strong>${compartilhou ? ' • <strong>🤝 Compartilhou</strong>' : ''}`
+            : (qtdRespostas > 0 ? `Quiz legado: <strong>${qtdRespostas} / 5</strong>` : `Interações: <strong>0</strong>`);
+
+        // Monta bloco de conversa com a IA e escolhas
+        const blocoConversa = (escolhasBot.length > 0 || msgsLivres.length > 0)
+            ? evs
+                .filter(e => e.tipo === 'chatbot_option' || e.tipo === 'ai_reply')
+                .map(ev => {
+                    const hora = ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString('pt-BR') : '--:--';
+                    if (ev.tipo === 'ai_reply') {
+                        return `<div style="font-size:0.88rem; padding:0.45rem 0.7rem; border-radius:8px; background:rgba(168,85,247,0.12); border-left:3px solid #a855f7;"><span style="color:var(--text-muted); font-family:monospace; font-size:0.78rem;">[${hora}]</span> <strong style="color:#c084fc;">🤖 IA respondeu:</strong> ${_escaparHtmlCaminho(ev.resposta_ia || ev.texto || '')}</div>`;
+                    }
+                    const rotulo = NOMES_ESCOLHAS_PT[ev.escolha] || ev.escolha || 'Interação';
+                    const txt = ev.texto ? ` — "${_escaparHtmlCaminho(ev.texto)}"` : '';
+                    return `<div style="font-size:0.88rem; padding:0.45rem 0.7rem; border-radius:8px; background:rgba(0,229,255,0.08); border-left:3px solid var(--cyan);"><span style="color:var(--text-muted); font-family:monospace; font-size:0.78rem;">[${hora}]</span> <strong style="color:var(--cyan);">${rotulo}</strong>${txt}</div>`;
+                }).join('')
+            : '<div style="color:var(--text-muted); font-size:0.88rem;">Nenhuma interação nos botões ou chat com IA ainda.</div>';
+
+        const blocoLegadoQuiz = qtdRespostas > 0 ? `
+                    <h4 style="color:var(--neon-pink); margin-bottom:0.6rem; font-size:0.9rem;">📝 RESPOSTAS DO QUIZ (LEGADO)</h4>
+                    <div style="display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1.2rem; background:rgba(0,0,0,0.2); padding:0.9rem; border-radius:10px; font-size:0.88rem;">
+                        ${respostasObj.p1 ? `<div><strong>P1 (Objetivo):</strong> ${_escaparHtmlCaminho(respostasObj.p1)}</div>` : ''}
+                        ${respostasObj.p2 ? `<div><strong>P2 (Diferencial):</strong> ${_escaparHtmlCaminho(respostasObj.p2)}</div>` : ''}
+                        ${respostasObj.p3 ? `<div><strong>P3 (Uso de IA):</strong> ${_escaparHtmlCaminho(respostasObj.p3)}</div>` : ''}
+                        ${respostasObj.p4 ? `<div><strong>P4 (Prioridade):</strong> ${_escaparHtmlCaminho(respostasObj.p4)}</div>` : ''}
+                        ${respostasObj.p6 ? `<div><strong>P6 (Prontidão):</strong> ${_escaparHtmlCaminho(respostasObj.p6)}</div>` : ''}
+                    </div>` : '';
 
         html += `
             <div class="caminho-card" style="background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:1.2rem; display:flex; flex-direction:column; gap:1rem; transition:all 0.2s;">
@@ -1783,7 +1852,7 @@ function renderizarCaminhoVisitantes() {
                         <span style="color:var(--text-sec);">Entrou em:</span> <strong>${dataStr}</strong>
                     </div>
                     <div>
-                        <span style="color:var(--text-sec);">Respostas no Quiz:</span> <strong>${qtdRespostas} / 5</strong>
+                        ${resumoInteracao}
                     </div>
                     <button class="btn-refresh" onclick="alternarDetalhesCaminho('${c.sessao_id}')" style="padding:0.4rem 0.8rem; font-size:0.82rem;">
                         👁️ Ver Jornada Completa
@@ -1792,29 +1861,26 @@ function renderizarCaminhoVisitantes() {
 
                 <!-- DETALHES EXPANSÍVEIS DO VISITANTE -->
                 <div id="detalhes-${c.sessao_id}" style="display:none; border-top:1px solid var(--border); padding-top:1rem; margin-top:0.5rem;">
-                    
                     <h4 style="color:var(--cyan); margin-bottom:0.8rem; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
-                        🧠 RESPOSTAS SELECIONADAS NO QUIZ
+                        💬 ESCOLHAS & CONVERSA COM A IA
                     </h4>
-                    <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem; background:rgba(0,0,0,0.2); padding:1rem; border-radius:10px;">
-                        ${respostasObj.p1 ? `<div><strong style="color:var(--neon-pink);">P1 (Objetivo):</strong> ${respostasObj.p1}</div>` : ''}
-                        ${respostasObj.p2 ? `<div><strong style="color:var(--neon-pink);">P2 (Diferencial):</strong> ${respostasObj.p2}</div>` : ''}
-                        ${respostasObj.p3 ? `<div><strong style="color:var(--neon-pink);">P3 (Uso de IA):</strong> ${respostasObj.p3}</div>` : ''}
-                        ${respostasObj.p4 ? `<div><strong style="color:var(--neon-pink);">P4 (Prioridade):</strong> ${respostasObj.p4}</div>` : ''}
-                        ${respostasObj.p6 ? `<div><strong style="color:var(--neon-pink);">P6 (Prontidão):</strong> ${respostasObj.p6}</div>` : ''}
-                        ${qtdRespostas === 0 ? '<div style="color:var(--text-muted);">Nenhuma pergunta respondida.</div>' : ''}
+                    <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.2rem; background:rgba(0,0,0,0.2); padding:1rem; border-radius:10px;">
+                        ${blocoConversa}
                     </div>
+
+                    ${blocoLegadoQuiz}
 
                     <h4 style="color:var(--neon-gold); margin-bottom:0.8rem; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
                         🕒 LINHA DO TEMPO DOS EVENTOS
                     </h4>
                     <div style="display:flex; flex-direction:column; gap:0.5rem; background:rgba(0,0,0,0.2); padding:1rem; border-radius:10px;">
-                        ${(c.eventos || []).map(ev => {
+                        ${evs.map(ev => {
                             const hora = ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString('pt-BR') : '--:--';
                             const nomeEventoPt = NOMES_EVENTOS_PT[ev.tipo] || ev.tipo;
-                            const detalheQuest = ev.numPergunta ? `(Pergunta ${ev.numPergunta})` : '';
-                            const detalheOpcao = ev.opcao ? `- "${ev.opcao}"` : '';
-                            return `<div style="font-size:0.88rem; display:flex; gap:8px; align-items:center;"><span style="color:var(--text-muted); font-family:monospace; font-size:0.8rem;">[${hora}]</span> <strong>${nomeEventoPt}</strong> <span style="color:var(--text-sec); font-size:0.82rem;">${detalheQuest} ${detalheOpcao}</span></div>`;
+                            const detalhe = ev.resposta_ia
+                                ? `— "${_escaparHtmlCaminho(ev.resposta_ia)}"`
+                                : (ev.texto ? `— "${_escaparHtmlCaminho(ev.texto)}"` : (ev.origem ? `(${_escaparHtmlCaminho(ev.origem)})` : (ev.opcao ? `- "${_escaparHtmlCaminho(ev.opcao)}"` : '')));
+                            return `<div style="font-size:0.88rem; display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--text-muted); font-family:monospace; font-size:0.8rem; white-space:nowrap;">[${hora}]</span> <span><strong>${nomeEventoPt}</strong> <span style="color:var(--text-sec); font-size:0.82rem;">${detalhe}</span></span></div>`;
                         }).join('')}
                     </div>
                 </div>
