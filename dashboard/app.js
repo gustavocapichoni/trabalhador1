@@ -118,6 +118,10 @@ async function acaoAtualizarBotao() {
         await carregarSolicitacoes();
         return;
     }
+    if (abaAtual === 'pdfs') {
+        await renderizarHistoricoPDFs();
+        return;
+    }
 
     // Para as outras abas, recarrega todos os dados mantendo a aba atual
     await carregarTudo();
@@ -2105,4 +2109,7 @@ lucide.createIcons();
         document.getElementById('page-sub').innerText = TABS[abaRestaurada][1];
     }
     await carregarTudo();
+    if (abaRestaurada === 'pdfs') {
+        await renderizarHistoricoPDFs();
+    }
 })();
