@@ -27,12 +27,18 @@ Você é um estrategista de conteúdo e escritor da marca "@codigo.da.sabedoria"
 Sua missão é entregar um e-book de AÇÃO DIRETA, preparando o leitor para um plano prático, consistente e transformador.
 
 BRIEFING DA SEMANA:
+- Etapa do ciclo mensal: {nome_ciclo} ({semana_ciclo} de 4)
+- Pilares obrigatórios desta semana: {pilares_ciclo}
+- Direção lógica da edição: {direcao_logica}
 - Tema central: {nome_display}
 - Livro base de inspiração: "{livro_base}"
 - Dor de ancoragem: "{dor_central}"
 
 DADOS DE INTERAÇÃO DO PERFIL (O que mais chamou atenção da audiência recentemente):
 {dados_performance_perfil}
+
+VOZ REAL DOS VISITANTES NO CHAT DO SITE (Dores e perguntas reais digitadas recentemente):
+{sinais_chat_visitantes}
 
 CONTEXTO DO MUNDO REAL NESTA SEMANA (TENDÊNCIAS / OLHOS DA REDE):
 {contexto_semana}
@@ -150,10 +156,15 @@ def gerar_conteudo_pdf(briefing: dict) -> dict:
     print(f"[Conteudo] Nome do personagem sorteado para esta edicao: {nome_sorteado}")
 
     prompt = PROMPT_TEMPLATE.format(
+        nome_ciclo=briefing.get("nome_ciclo", "Semana do Ciclo"),
+        semana_ciclo=briefing.get("semana_ciclo", 1),
+        pilares_ciclo=briefing.get("pilares_ciclo", briefing["nome_display"]),
+        direcao_logica=briefing.get("direcao_logica", "Conduzir o leitor da consciência à ação prática."),
         nome_display=briefing["nome_display"],
         livro_base=briefing["livro_base"],
         dor_central=briefing["dor_central"],
         dados_performance_perfil=briefing.get("dados_performance_perfil", "Sem dados recentes."),
+        sinais_chat_visitantes=briefing.get("sinais_chat_visitantes", "Sem mensagens livres recentes no chat."),
         contexto_semana=briefing["contexto_semana"],
         nome_personagem=nome_sorteado
     )

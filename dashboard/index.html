@@ -574,6 +574,40 @@
                 </div>
             </div>
 
+            <!-- PAINEL COMPARATIVO DE ENGAJAMENTO (7D VS 7D ANTERIORES) -->
+            <div id="caminho-comparativo-box" style="margin-bottom: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.3rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem;">
+                    <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 0.45rem;">
+                        <i data-lucide="activity" style="width: 16px; height: 16px; color: var(--cyan);"></i>
+                        Comparativo de Comportamento (Últimos 7 dias vs. 7 dias anteriores)
+                    </span>
+                    <span id="caminho-comp-origens" style="font-size: 0.8rem; color: var(--text-muted);">Origens: --</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem;">
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.85rem 1rem;">
+                        <div style="font-size: 0.78rem; color: var(--text-sec); margin-bottom: 0.25rem;">Taxa de Inscrição (E-book)</div>
+                        <div style="display: flex; align-items: baseline; gap: 0.5rem;">
+                            <strong id="caminho-comp-ebook-taxa" style="font-size: 1.25rem; color: var(--neon-gold);">--</strong>
+                            <span id="caminho-comp-ebook-delta" style="font-size: 0.78rem; color: var(--text-muted);">--</span>
+                        </div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.85rem 1rem;">
+                        <div style="font-size: 0.78rem; color: var(--text-sec); margin-bottom: 0.25rem;">Taxa de Conversa com IA</div>
+                        <div style="display: flex; align-items: baseline; gap: 0.5rem;">
+                            <strong id="caminho-comp-ia-taxa" style="font-size: 1.25rem; color: #00e5ff;">--</strong>
+                            <span id="caminho-comp-ia-delta" style="font-size: 0.78rem; color: var(--text-muted);">--</span>
+                        </div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.85rem 1rem;">
+                        <div style="font-size: 0.78rem; color: var(--text-sec); margin-bottom: 0.25rem;">Média de Msgs IA / Conversa</div>
+                        <div style="display: flex; align-items: baseline; gap: 0.5rem;">
+                            <strong id="caminho-comp-msgs-media" style="font-size: 1.25rem; color: #00ff88;">--</strong>
+                            <span id="caminho-comp-msgs-delta" style="font-size: 0.78rem; color: var(--text-muted);">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- BARRA DE PESQUISA E FILTROS DO FUNIL -->
             <div class="leads-toolbar" style="margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.2rem;">
                 <div style="display: flex; gap: 0.8rem; align-items: center; flex: 1; min-width: 280px;">
@@ -635,6 +669,6 @@
 
 <!-- Scripts Locais Separados -->
 <script src="firebase-config.js"></script>
-<script src="app.js?v=20261220b"></script>
+<script src="app.js?v=20261220c"></script>
 </body>
 </html>

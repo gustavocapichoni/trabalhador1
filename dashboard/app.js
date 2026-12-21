@@ -1689,6 +1689,7 @@ async function carregarCaminhoVisitantes() {
         document.getElementById('caminho-metric-concluiu').innerText = conversouIa;
         document.getElementById('caminho-metric-checkout').innerText = inscritos;
 
+        renderizarComparativoCaminho(caminhosData);
         renderizarCaminhoVisitantes();
     } catch (err) {
         console.error("Erro ao carregar caminho dos visitantes:", err);
@@ -1731,6 +1732,88 @@ function _escaparHtmlCaminho(str) {
     return String(str || '').replace(/[&<>"']/g, ch => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
+}
+
+function renderizarComparativoCaminho(lista) {
+    const elEbookTaxa = document.getElementById('caminho-comp-ebook-taxa');
+    const elEbookDelta = document.getElementById('caminho-comp-ebook-delta');
+    const elIaTaxa = document.getElementById('caminho-comp-ia-taxa');
+    const elIaDelta = document.getElementById('caminho-comp-ia-delta');
+    const elMsgsMedia = document.getElementById('caminho-comp-msgs-media');
+    const elMsgsDelta = document.getElementById('caminho-comp-msgs-delta');
+    const elOrigens = document.getElementById('caminho-comp-origens');
+    if (!elEbookTaxa) return;
+
+    const agora = Date.now();
+    const ms7d = 7 * 24 * 60 * 60 * 1000;
+    const inicioAtual = agora - ms7d;
+    const inicioAnterior = agora - 2 * ms7d;
+
+    const resumirPeriodo = (itens) => {
+        const tot = itens.length;
+        let ebooks = 0;
+        let comIa = 0;
+        let totalMsgsIa = 0;
+        itens.forEach(c => {
+            const evs = c.eventos || [];
+            if (c.funil?.fez_login_google || c.funil?.entrou_area_download || !!c.usuario?.email) ebooks += 1;
+            const msgs = evs.filter(e => e.tipo === 'chatbot_option' && e.escolha === 'mensagem_livre').length;
+            if (msgs > 0) {
+                comIa += 1;
+                totalMsgsIa += msgs;
+            }
+        });
+        return {
+            tot,
+            taxaEbook: tot ? (ebooks / tot) * 100 : 0,
+            taxaIa: tot ? (comIa / tot) * 100 : 0,
+            mediaMsgs: comIa ? totalMsgsIa / comIa : 0
+        };
+    };
+
+    const atuais = [];
+    const anteriores = [];
+    const origensMap = {};
+
+    (lista || []).forEach(c => {
+        const ts = new Date(c.ultima_atualizacao || c.data_chegada || 0).getTime();
+        if (ts >= inicioAtual) {
+            atuais.push(c);
+            const ori = c.origem?.utm_source || c.origem?.ref || (c.dispositivo?.embutido_instagram ? 'instagram' : 'direto');
+            origensMap[ori] = (origensMap[ori] || 0) + 1;
+        } else if (ts >= inicioAnterior && ts < inicioAtual) {
+            anteriores.push(c);
+        }
+    });
+
+    const pAtu = resumirPeriodo(atuais);
+    const pAnt = resumirPeriodo(anteriores);
+
+    const fmtDelta = (atual, anterior, sufixo = 'pp') => {
+        if (!pAnt.tot) return `<span style="color:var(--text-muted);">${pAtu.tot} visitas (7d)</span>`;
+        const diff = atual - anterior;
+        const cor = diff > 0.2 ? '#00ff88' : (diff < -0.2 ? '#ff5252' : 'var(--text-muted)');
+        const seta = diff > 0.2 ? '▲' : (diff < -0.2 ? '▼' : '─');
+        return `<span style="color:${cor};">${seta} ${diff >= 0 ? '+' : ''}${diff.toFixed(1)}${sufixo} vs 7d ant.</span>`;
+    };
+
+    elEbookTaxa.innerText = `${pAtu.taxaEbook.toFixed(1)}%`;
+    elEbookDelta.innerHTML = fmtDelta(pAtu.taxaEbook, pAnt.taxaEbook, 'pp');
+
+    elIaTaxa.innerText = `${pAtu.taxaIa.toFixed(1)}%`;
+    elIaDelta.innerHTML = fmtDelta(pAtu.taxaIa, pAnt.taxaIa, 'pp');
+
+    elMsgsMedia.innerText = pAtu.mediaMsgs.toFixed(1);
+    elMsgsDelta.innerHTML = fmtDelta(pAtu.mediaMsgs, pAnt.mediaMsgs, '');
+
+    if (elOrigens) {
+        const topOrigens = Object.entries(origensMap)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 4)
+            .map(([k, v]) => `${k} (${v})`)
+            .join(' • ');
+        elOrigens.innerText = topOrigens ? `Origens 7d: ${topOrigens}` : 'Origens 7d: --';
+    }
 }
 
 function renderizarCaminhoVisitantes() {
