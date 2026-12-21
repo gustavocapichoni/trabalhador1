@@ -109,22 +109,28 @@ function alterarZoomYT(delta) {
 async function acaoAtualizarBotao() {
     // Atualiza os dados da aba ATUAL sem forçar volta para 'Visão Geral'
     const abaAtual = localStorage.getItem('dashboard_aba_ativa') || 'overview';
+    const btn = document.querySelector('.btn-refresh');
+    if (btn) btn.disabled = true;
 
-    if (abaAtual === 'caminho') {
-        await carregarCaminhoVisitantes();
-        return;
-    }
-    if (abaAtual === 'criador') {
-        await carregarSolicitacoes();
-        return;
-    }
-    if (abaAtual === 'pdfs') {
-        await renderizarHistoricoPDFs();
-        return;
-    }
+    try {
+        if (abaAtual === 'caminho') {
+            await carregarCaminhoVisitantes();
+            return;
+        }
+        if (abaAtual === 'criador') {
+            await carregarSolicitacoes();
+            return;
+        }
+        if (abaAtual === 'pdfs') {
+            await renderizarHistoricoPDFs();
+            return;
+        }
 
-    // Para as outras abas, recarrega todos os dados mantendo a aba atual
-    await carregarTudo();
+        // Para as outras abas, recarrega todos os dados mantendo a aba atual
+        await carregarTudo();
+    } finally {
+        if (btn) btn.disabled = false;
+    }
 }
 
 // ── CARREGAMENTO PRINCIPAL ───────────────────────────────
@@ -1927,20 +1933,38 @@ function filtrarCaminhosVisitantes() {
 }
 
 // ── HISTÓRICO DE PDFS E CAMPANHAS ───────────────────────
+let pdfsRenderSeq = 0;
+
+function _comTimeout(promise, ms, msgErro) {
+    let timer;
+    return Promise.race([
+        promise.finally(() => clearTimeout(timer)),
+        new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error(msgErro)), ms);
+        })
+    ]);
+}
+
 async function renderizarHistoricoPDFs() {
     const loadingEl = document.getElementById('pdfs-loading');
     const gridEl = document.getElementById('pdfs-grid');
     if (!gridEl) return;
 
+    const seqAtual = ++pdfsRenderSeq;
     loadingEl.style.display = 'block';
     gridEl.style.display = 'none';
 
     try {
-        // Busca coleções campanhas e historico_pdfs em paralelo
-        const [campanhasSnap, histSnap] = await Promise.all([
-            db.collection('campanhas').get(),
-            db.collection('historico_pdfs').get()
-        ]);
+        // Busca coleções campanhas e historico_pdfs em paralelo (com timeout para nunca travar no spinner)
+        const [campanhasSnap, histSnap] = await _comTimeout(
+            Promise.all([
+                db.collection('campanhas').get(),
+                db.collection('historico_pdfs').get()
+            ]),
+            15000,
+            'Tempo esgotado ao conectar no Firestore (campanhas/historico_pdfs). Clique em Atualizar.'
+        );
+        if (seqAtual !== pdfsRenderSeq) return;
 
         const historicoMap = {};
         histSnap.forEach(doc => {
@@ -2055,6 +2079,7 @@ async function renderizarHistoricoPDFs() {
 
         if (window.lucide) lucide.createIcons();
     } catch (err) {
+        if (seqAtual !== pdfsRenderSeq) return;
         console.error('Erro ao buscar histórico de PDFs:', err);
         loadingEl.style.display = 'none';
         gridEl.style.display = 'block';
@@ -2108,8 +2133,9 @@ lucide.createIcons();
         document.getElementById('page-title').innerText = TABS[abaRestaurada][0];
         document.getElementById('page-sub').innerText = TABS[abaRestaurada][1];
     }
-    await carregarTudo();
+    // Se a aba restaurada for 'pdfs', carrega imediatamente sem esperar carregarTudo()
     if (abaRestaurada === 'pdfs') {
-        await renderizarHistoricoPDFs();
+        renderizarHistoricoPDFs();
     }
+    await carregarTudo();
 })();
