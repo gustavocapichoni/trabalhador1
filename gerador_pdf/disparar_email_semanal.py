@@ -159,6 +159,20 @@ def disparar_para_inscritos(dry_run: bool = False, limite: int | None = None) ->
 
         time.sleep(DELAY_ENTRE_ENVIOS_SEG)
 
+    if not dry_run and stats["enviados"] > 0:
+        try:
+            agora_iso = datetime.now(timezone.utc).isoformat()
+            db.collection("campanhas").document(campanha_id).set(
+                {
+                    "ultimo_disparo_em": agora_iso,
+                    "total_enviados_disparo": firestore.Increment(stats["enviados"]),
+                },
+                merge=True,
+            )
+            print(f"📝 [Email Semanal] Registro de disparo salvo na campanha '{campanha_id}'.")
+        except Exception as exc:
+            print(f"⚠️ [Email Semanal] Não foi possível salvar data do disparo na campanha: {exc}")
+
     print(
         f"\n📊 [Email Semanal] Resumo: lidos={stats['total_lidos']} | "
         f"elegiveis={stats['elegiveis']} | enviados={stats['enviados']} | "

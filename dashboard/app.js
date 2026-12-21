@@ -1965,9 +1965,24 @@ async function renderizarHistoricoPDFs() {
         let html = '';
         listaCampanhas.forEach((c, idx) => {
             const histInfo = historicoMap[c.semana] || {};
-            const dataFmt = c.criada_em && c.criada_em.seconds 
-                ? new Date(c.criada_em.seconds * 1000).toLocaleString('pt-BR')
-                : (c.criada_em || '--');
+            const formatarDataHora = (valor) => {
+                if (!valor) return null;
+                let dt = null;
+                if (valor && valor.seconds) dt = new Date(valor.seconds * 1000);
+                else if (typeof valor === 'string' || typeof valor === 'number') dt = new Date(valor);
+                if (!dt || isNaN(dt.getTime())) return String(valor);
+                return dt.toLocaleString('pt-BR', {
+                    weekday: 'short',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            };
+            const dataFmt = formatarDataHora(c.criada_em) || '--';
+            const disparoFmt = formatarDataHora(c.ultimo_disparo_em);
+            const totalDisparo = c.total_enviados_disparo || 0;
 
             const beneficios = (c.landing_page && c.landing_page.beneficios) ? c.landing_page.beneficios : [];
             // Apenas a campanha mais recente (primeiro elemento da lista ordenada por data) recebe a tag de Ativa
@@ -2016,7 +2031,10 @@ async function renderizarHistoricoPDFs() {
                             ` : ''}
 
                             <div class="pdf-card-footer">
-                                <span style="font-size: 0.78rem; color: var(--text-muted);">${dataFmt}</span>
+                                <div style="display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; color: var(--text-muted);">
+                                    <span><strong>Criado:</strong> ${dataFmt}</span>
+                                    <span><strong>Disparo:</strong> ${disparoFmt ? `${disparoFmt}${totalDisparo ? ` (${totalDisparo} enviados)` : ''}` : 'Ainda não disparado'}</span>
+                                </div>
                                 ${c.pdf_url ? `
                                     <a href="${c.pdf_url}" target="_blank" class="pdf-btn-link">
                                         <i data-lucide="external-link"></i> Abrir PDF
