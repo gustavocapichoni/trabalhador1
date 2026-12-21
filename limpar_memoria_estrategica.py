@@ -41,9 +41,9 @@ def limpar_memoria_firebase():
             db.collection("memoria_estrategica").document("recomendacoes").set(recomendacoes_zeradas)
             logger.success("✅ Firebase: 'memoria_estrategica/recomendacoes' zerado com sucesso.")
 
-        # --- Limpeza dos arquivos locais em analytics/dados/ ---
+        # --- Limpeza dos arquivos locais em core/analytics/dados/ ---
         bot_path = os.path.dirname(os.path.abspath(__file__))
-        dados_dir = os.path.join(bot_path, "analytics", "dados")
+        dados_dir = os.path.join(bot_path, "core", "analytics", "dados")
 
         rec_file = os.path.join(dados_dir, "recomendacoes.json")
         rec_json = {

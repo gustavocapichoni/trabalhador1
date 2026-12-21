@@ -251,7 +251,7 @@ def montar_briefing_completo():
     - Dados de performance/interação do perfil (o que mais chamou atenção recentemente)
     """
     historico = buscar_historico_pdfs_recentes(limite=6)
-    temas_recentes = [h.get("tema_chave") for h in historico if h.get("tema_chave")]
+    temas_recentes = [h.get("tema") or h.get("tema_chave") for h in historico if h.get("tema") or h.get("tema_chave")]
     livros_recentes = [h.get("livro_base") for h in historico if h.get("livro_base")]
 
     semana_ciclo = obter_semana_do_mes()

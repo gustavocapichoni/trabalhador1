@@ -103,7 +103,7 @@ def registrar_campanha_no_firestore(titulo: str, url_pdf: str, briefing: dict, l
             "tema": briefing.get("tema_chave", ""),
             "livro_base": briefing.get("livro_base", ""),
             "semana": semana_str,
-            "dor_principal": briefing.get("dor_alvo", ""),
+            "dor_principal": briefing.get("dor_central") or briefing.get("dor_alvo", ""),
             "gerado_em": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
         }
         db.collection("historico_pdfs").document(semana_str).set(historico_pdf)

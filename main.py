@@ -1,4 +1,5 @@
 import argparse
+import datetime
 import sys
 import io
 import time
@@ -18,7 +19,7 @@ def registrar_postagem(tipo, tema, post_id, estilo, frase_visual="", legenda="",
     from datetime import datetime, timezone
     from core.utils.contexto import obter_contexto, limpar_contexto
     
-    if not post_id or post_id.startswith("DRY_RUN"):
+    if not post_id or post_id.startswith("DRY_RUN") or post_id == "ID_TESTE_LOCAL":
         return
         
     db = get_db()
@@ -149,7 +150,7 @@ def main():
             verificar_health()
             
         # Passo 1: Story da manhã de Domingo e Terça usa aviso direto do e-book (sem IA)
-        _agora_brt = datetime.datetime.utcnow() - datetime.timedelta(hours=3)
+        _agora_brt = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.timedelta(hours=3)
         _eh_dia_ebook_story = (
             args.type == "story_manha"
             and not args.custom_mensagem

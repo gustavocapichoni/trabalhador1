@@ -140,20 +140,16 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
 
     # Descrições de cada mecanismo psicológico — orientam a IA sobre o GATILHO do Slide 1
     descricoes_categoria = {
-        "curiosidade":    "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.",
-        "medo":           "OUSADIA — Provoque a fome de arriscar alto. O leitor precisa sentir a urgência de viver algo épico.",
-        "identidade":     "IDENTIDADE — Force o leitor a se perguntar 'Em qual grupo de alta performance estou?'. Provoque ambição.",
-        "pertencimento":  "PERTENCIMENTO — Faça o leitor sentir a energia de uma tribo vencedora. A frase soa como um aliado inabalável.",
-        "contradicao":    "CONTRADIÇÃO — Apresente uma verdade que contraria o conformismo. O leitor espera o senso comum e recebe pura visão.",
-        "autoridade":     "AUTORIDADE — Abra com uma máxima incontestável. Domínio e certeza absolutos.",
-        "esperanca":      "GRANDEZA — Fale com quem quer chegar no topo. A frase deve soar como um chamado à glória.",
-        "escassez":       "ESCASSEZ — Gere urgência para o sucesso. O leitor deve sentir que a vida é curta demais para não ser incrível.",
-        "narrativa":      "NARRATIVA — Abra uma cena magnética. A história começa e instiga curiosidade e poder.",
-        "culpa":          "DESAFIO — Espelhe a estagnação do leitor sem ser clínico. Provoque-o a se levantar e agir com força.",
-        "completar_ia":   "ABERTURA PARA COMPLETAR — Comece a frase com o prefixo exato sorteado e complete-a de forma curta, direta e cortante (mais 3 a 6 palavras) conectada ao tema do dia.",
-        # Fallbacks
-        "conflito":       "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.",
-        "afirmacao_que_choca": "AFIRMAÇÃO — Abra com uma visão grandiosa que quebre a crença limitante do leitor.",
+        "curiosidade":      "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que poucos percebem.",
+        "negacao":          "NEGAÇÃO / CONTRA-INTUIÇÃO — Quebre uma crença comum ou um conselho batido logo na primeira linha, gerando choque positivo.",
+        "medo_urgencia":    "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.",
+        "prova_social":     "PROVA SOCIAL / PADRÃO OBSERVADO — Mostre o que pessoas consistentes ou de alta performance fazem diferente na prática.",
+        "pergunta_direta":  "PERGUNTA DIRETA — Faça uma pergunta cirúrgica que obrigue o leitor a olhar para dentro e se reconhecer.",
+        "identificacao":    "IDENTIFICAÇÃO — Espelhe exatamente uma cena ou sensação real do cotidiano de quem está lutando para evoluir.",
+        "lista_passo":      "LISTA / PASSO PRÁTICO — Prometa clareza imediata e passos objetivos aplicáveis ainda hoje.",
+        "tendencia_visual": "TENDÊNCIA / CENA ATUAL — Conecte a abertura a um comportamento moderno ou rotina real do dia a dia.",
+        "sabedoria":        "SABEDORIA / PRINCÍPIO — Abra com uma máxima atemporal curta, densa e impossível de ignorar.",
+        "completar_ia":     "ABERTURA PARA COMPLETAR — Comece a frase com o prefixo exato sorteado e complete-a de forma curta, direta e cortante (mais 3 a 6 palavras) conectada ao tema do dia.",
     }
     descricao_categoria = descricoes_categoria.get(categoria_gancho, "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.")
 

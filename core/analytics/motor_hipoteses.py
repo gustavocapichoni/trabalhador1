@@ -155,7 +155,7 @@ def _atualizar_hipoteses_existentes(memoria, dados_posts):
         hipotese["atualizada_em"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
         # Avalia se pode confirmar ou rejeitar
-        diferenca = abs(media_a - media_b) / max(media_b, 0.0001) if media_b > 0 else 0
+        diferenca = abs(media_a - media_b) / media_b if media_b > 0 else (1.0 if media_a > 0 else 0)
 
         if amostra >= AMOSTRA_MINIMA and confianca >= CONFIANCA_CONFIRMACAO:
             if diferenca >= DIFERENCA_MINIMA:

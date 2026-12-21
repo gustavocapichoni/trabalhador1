@@ -779,21 +779,42 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
     # 3. BLOCO INFERIOR — SOLUÇÃO / CHAVE (NA CAMADA_SOLUCAO)
     # ─────────────────────────────────────────────────────────────────
     texto_solucao_final = solucao_txt.strip()
-    bb_sol = draw_solucao.textbbox((0, 0), texto_solucao_final, font=font_solucao)
-    w_sol = bb_sol[2] - bb_sol[0]
-    h_sol = bb_sol[3] - bb_sol[1]
-
     pad_h = 44
     pad_v = 22
-    box_w = w_sol + (pad_h * 2)
+    max_txt_w = largura_max - (pad_h * 2)
+
+    # Quebra em múltiplas linhas se ultrapassar a largura máxima do box
+    palavras_sol = texto_solucao_final.split()
+    linhas_sol = []
+    linha_atual = ""
+    for pal in palavras_sol:
+        cand = f"{linha_atual} {pal}".strip()
+        bb_cand = draw_solucao.textbbox((0, 0), cand, font=font_solucao)
+        if (bb_cand[2] - bb_cand[0]) <= max_txt_w or not linha_atual:
+            linha_atual = cand
+        else:
+            linhas_sol.append(linha_atual)
+            linha_atual = pal
+    if linha_atual:
+        linhas_sol.append(linha_atual)
+    if not linhas_sol:
+        linhas_sol = [texto_solucao_final]
+
+    alturas_sol = []
+    larguras_sol = []
+    for l_sol in linhas_sol:
+        bb_l = draw_solucao.textbbox((0, 0), l_sol, font=font_solucao)
+        larguras_sol.append(bb_l[2] - bb_l[0])
+        alturas_sol.append(bb_l[3] - bb_l[1])
+
+    espaco_sol = 10
+    w_sol = max(larguras_sol)
+    h_sol = sum(alturas_sol) + espaco_sol * (len(linhas_sol) - 1)
+    box_w = min(largura_max, w_sol + (pad_h * 2))
     box_h = h_sol + (pad_v * 2)
 
-    if box_w > largura_max:
-        box_w = largura_max
-        pad_h = 24
-
     x_box = (W - box_w) // 2
-    y_box = 1480
+    y_box = 1480 if len(linhas_sol) == 1 else 1450
 
     # Fundo do box escuro semitransparente + borda dourada
     draw_solucao.rounded_rectangle(
@@ -804,10 +825,12 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
         width=3
     )
 
-    x_txt_sol = (W - w_sol) // 2
     y_txt_sol = y_box + pad_v - 2
-    draw_solucao.text((x_txt_sol + 2, y_txt_sol + 2), texto_solucao_final, font=font_solucao, fill=(0, 0, 0, 180))
-    draw_solucao.text((x_txt_sol, y_txt_sol), texto_solucao_final, font=font_solucao, fill=(250, 185, 55, 255), stroke_width=2, stroke_fill=(0, 0, 0, 255))
+    for idx_s, l_sol in enumerate(linhas_sol):
+        x_txt_sol = (W - larguras_sol[idx_s]) // 2
+        draw_solucao.text((x_txt_sol + 2, y_txt_sol + 2), l_sol, font=font_solucao, fill=(0, 0, 0, 180))
+        draw_solucao.text((x_txt_sol, y_txt_sol), l_sol, font=font_solucao, fill=(250, 185, 55, 255), stroke_width=2, stroke_fill=(0, 0, 0, 255))
+        y_txt_sol += alturas_sol[idx_s] + espaco_sol
 
     # Imagem estática completa mesclada (para fallback ou preview)
     slide_estatico = Image.alpha_composite(fundo, camada_topo)
@@ -1045,7 +1068,7 @@ def _gerar_estatico(img, W, H, tipo, dados, tema_escolhido=None):
         if linhas:
             frame_np = _np.array(slide)
             frame_np = _adicionar_texto_degrade(
-                frame_np, frase_limpa, font_display, paleta=PALETA_PADRAO_MARCA
+                frame_np, " ".join(linhas), font_display, paleta=PALETA_PADRAO_MARCA
             )
             slide = Image.fromarray(frame_np)
             draw = ImageDraw.Draw(slide)

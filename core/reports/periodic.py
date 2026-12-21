@@ -21,7 +21,7 @@ load_dotenv()
 SMTP_EMAIL    = os.getenv("SMTP_EMAIL")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 NOTIFY_EMAIL  = os.getenv("NOTIFY_EMAIL")
-METRICAS_FILE = os.path.join(ROOT_DIR, "analytics", "dados", "metricas.json")
+METRICAS_FILE = os.path.join(ROOT_DIR, "core", "analytics", "dados", "metricas.json")
 
 # Configuração de cada período
 PERIODOS = {

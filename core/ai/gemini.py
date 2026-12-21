@@ -1387,7 +1387,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
                 
             # Mapeia os tipos de postagens para as chaves principais do JSON (story, reels, carousel)
             tipo_key = "story"
-            if tipo in ["reels", "reels_noite", "reels_conquistador", "pexels_story", "pexels_story_noite", "reels_leads"]:
+            if tipo in ["reels", "reels_noite", "reels_conquistador", "pexels_story", "pexels_story_noite", "reels_leads", "story_tarde"]:
                 tipo_key = "reels"
             elif tipo == "carousel":
                 tipo_key = "carousel"
@@ -1396,8 +1396,17 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
             lista_opcoes = emergencias.get(tema_key, {}).get(tipo_key, [])
             if lista_opcoes:
                 import copy
+                import re as _re_em
                 # Faz cópia para não alterar o dicionário original carregado em memória
                 dados = copy.deepcopy(random.choice(lista_opcoes))
+                if isinstance(dados.get("legenda"), str):
+                    dados["legenda"] = _re_em.sub(r'#\S+', '', dados["legenda"]).strip()
+                if tipo in ["pexels_story", "pexels_story_noite", "reels_conquistador", "reels_leads", "story_tarde"]:
+                    if not dados.get("pexels_queries"):
+                        pq = dados.get("pexels_query", "cinematic urban night solitude")
+                        dados["pexels_queries"] = [pq]
+                if tipo in ["reels_leads", "story_tarde"] and not dados.get("cta_keyword"):
+                    dados["cta_keyword"] = "SABEDORIA"
                 
                 # Pos-processamento centralizado
                 dados = _pos_processar_dados(

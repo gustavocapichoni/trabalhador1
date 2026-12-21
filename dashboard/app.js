@@ -536,8 +536,17 @@ async function carregarCientista() {
             renderCopyRankings(d.ganchos_growth_score || {}, d.ctas_growth_score || {});
             renderRecomendacoes(d);
 
-            // ── Novos painéis de Analytics ──
-            renderOlhosDaRede(d);
+            // ── Novos painéis de Analytics (enriquecido com olhos_da_rede_semanal) ──
+            let dOlhos = { ...d };
+            try {
+                const olhosSnap = await db.collection('olhos_da_rede_semanal').orderBy('coletado_em', 'desc').limit(1).get();
+                if (!olhosSnap.empty) {
+                    const oData = olhosSnap.docs[0].data() || {};
+                    if (!dOlhos.tendencias_semana?.length && Array.isArray(oData.trends)) dOlhos.tendencias_semana = oData.trends;
+                    if (!dOlhos.manchetes_semana?.length && Array.isArray(oData.noticias)) dOlhos.manchetes_semana = oData.noticias;
+                }
+            } catch (eOlhos) { console.warn('Olhos da Rede:', eOlhos); }
+            renderOlhosDaRede(dOlhos);
         }
     } catch (e) {
         console.warn('Cientista de Dados erro:', e);
@@ -1244,7 +1253,7 @@ function renderPostCard(p, forcedTag) {
     const permalink = m.permalink || '';
 
     return `
-        <article class="post-row">
+        <article class="post-row" style="cursor:pointer;" onclick="abrirModalPost('${p.post_id}')">
             <!-- Cabeçalho do Bloco -->
             <div class="post-row-header">
                 <div class="post-row-title-wrap">
@@ -1478,7 +1487,7 @@ const NOMES_FORMATOS = {
     pexels_story: 'Pexels Story (B-roll)',
     carousel: 'Carrossel Informativo',
     storytelling: 'Storytelling Noturno',
-    story: 'Dupla de Stories',
+    story: 'Story Único',
     reels_conquistador: 'Reels Conquistador (VSL)'
 };
 

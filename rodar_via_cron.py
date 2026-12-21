@@ -9,7 +9,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 def rodar_agora():
     # Calcula a hora no Brasil (UTC-3)
-    utc_now = datetime.datetime.utcnow()
+    utc_now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     brt_now = utc_now - datetime.timedelta(hours=3)
     hora = brt_now.hour
     minuto = brt_now.minute
@@ -44,8 +44,8 @@ def rodar_agora():
             print("🔬 [DOMINGO] Executando: Cientista de Dados + Formulador de Hipóteses")
             subprocess.run(["python", "core/analytics/rodar_analytics.py", "--ciclo", "semanal"])
 
-        # PDF semanal: só Domingo (gerado na janela das 4h-7h, substituindo a lógica das 5h)
-        if dia_semana == 6 and hora in (5, 6, 7):
+        # PDF semanal: só Domingo (gerado na janela das 4h-7h)
+        if dia_semana == 6 and hora in (4, 5, 6, 7):
             print("🚀 [DOMINGO] Executando: Geração do PDF da Semana")
             subprocess.run(["python", "gerador_pdf/gerador.py"])
             print("📬 [DOMINGO] Executando: Disparo Semanal de E-mail para Inscritos")

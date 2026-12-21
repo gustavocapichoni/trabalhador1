@@ -68,6 +68,15 @@ def processar_solicitacoes_pendentes():
             print(f"   🎥 Formato:        {tipo_main}")
             print(f"   💬 Mensagem:       {mensagem[:100]}...")
 
+            # Marca como 'processando' antes de executar para evitar corrida entre execuções simultâneas
+            try:
+                db.collection("solicitacoes_postagem").document(doc_id).update({
+                    "status": "processando",
+                    "iniciado_em": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+                })
+            except Exception:
+                pass
+
             # Executa o main.py para gerar e publicar o post com as preferências do usuário
             # IMPORTANTE: usa sys.executable para garantir o Python correto na nuvem (GitHub Actions)
             cmd = [PYTHON_EXE, "main.py", "--type", tipo_main]
@@ -83,20 +92,11 @@ def processar_solicitacoes_pendentes():
 
             if res.returncode == 0:
                 print(f"✅ [Studio de Criação] Postagem do pedido '{tema}' concluída com sucesso!")
-                # Atualiza status no Firebase para publicado
+                # Atualiza status no Firebase para publicado (o main.py já envia o e-mail de sucesso)
                 db.collection("solicitacoes_postagem").document(doc_id).update({
                     "status": "publicado",
                     "processado_em": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
                 })
-
-                # Notifica por e-mail se a notificação estiver configurada
-                try:
-                    from core.publisher.email_notifier import enviar_email_notificacao
-                    assunto = f"✨ Postagem do Studio de Criação Publicada - {tema}"
-                    corpo = f"Sua postagem personalizada encomendada pelo Studio de Criação foi gerada e publicada com sucesso no Instagram!\n\nTema: {tema}\nFormato: {tipo_main}\nModo: {modo_texto}"
-                    enviar_email_notificacao(assunto=assunto, mensagem=corpo)
-                except Exception as e_mail:
-                    print(f"⚠️ Aviso ao enviar e-mail de notificação: {e_mail}")
             else:
                 print(f"❌ [Studio de Criação] Falha ao processar a postagem para o pedido '{doc_id}' (código de saída: {res.returncode}).")
                 # Atualiza status no Firebase para erro com detalhes

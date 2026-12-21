@@ -214,6 +214,10 @@ def gerar_imagem_flux(tipo: str, tema_escolhido: str = None, nome_arquivo: str =
     logger.info(f"[FLUX] Subtema: '{subtema}' | Cidade: {cidade} | Efeito: {efeito[:30]}... | Dimensoes: {width}x{height}")
 
 
+    if not HF_TOKENS:
+        logger.warning("[FLUX] Nenhum HF_TOKEN configurado. Pulando geracao FLUX.")
+        return None
+
     # Carrega estado para saber qual token usar a seguir
     try:
         from core.config.state import carregar_estado, salvar_estado

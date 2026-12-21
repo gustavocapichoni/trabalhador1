@@ -5,7 +5,10 @@ import numpy as np
 import PIL.Image
 if not hasattr(PIL.Image, 'ANTIALIAS'):
     PIL.Image.ANTIALIAS = PIL.Image.Resampling.LANCZOS
-from moviepy.editor import ImageClip, AudioFileClip
+try:
+    from moviepy.editor import ImageClip, AudioFileClip
+except ImportError:
+    from moviepy import ImageClip, AudioFileClip  # type: ignore
 from loguru import logger
 
 def garantir_audio_reels(pastas=None):
@@ -176,7 +179,7 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
         if tipo in ["reels", "reels_noite"]:
             duracao_por_slide = 5.5
             DURACAO_ULTIMO_SLIDE = 5.5
-            DURACAO_GANCHO_COMUM = 5.5  # Cena Única enxuta (5.5s + vídeo final) para estimular replay
+            DURACAO_GANCHO_COMUM = 7.5  # Cena Única: 0s topo, 2s problema, 4.5s solução (+2s leitura plena até fade-out em 7.0s)
         elif tipo == "story_manha":
             duracao_por_slide = 4.5    # Slides internos rápidos
             DURACAO_ULTIMO_SLIDE = 4.5  # Fechamento
@@ -656,14 +659,17 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
             except Exception:
                 pass
 
-        # Limpa arquivos temporários de imagem de slides criados durante a geração
-        if caminhos_imagens:
-            for c_img in caminhos_imagens:
-                if c_img and os.path.exists(c_img) and "reels_slide_" in os.path.basename(c_img):
-                    try:
-                        os.remove(c_img)
-                    except Exception:
-                        pass
+        # Limpa arquivos temporários de imagem/camadas criados durante a geração
+        _arquivos_para_limpar = list(caminhos_imagens or []) + [
+            t for t in (textos or []) if isinstance(t, str) and t.endswith(".png")
+        ]
+        _prefixos_temp = ("reels_slide_", "reels_bg_", "reels_topo_", "reels_prob_", "reels_sol_", "reels_cena_unica_")
+        for c_img in _arquivos_para_limpar:
+            if c_img and os.path.exists(c_img) and os.path.basename(c_img).startswith(_prefixos_temp):
+                try:
+                    os.remove(c_img)
+                except Exception:
+                    pass
 
 
 def gerar_video_story_individual(caminho_imagem, caminho_audio, caminho_saida="story_pronto.mp4", tempo_inicio=0.0):

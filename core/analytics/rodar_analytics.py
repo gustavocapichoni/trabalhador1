@@ -167,7 +167,8 @@ def rodar_ciclo(ciclo):
         from core.analytics.db import get_db
         db = get_db()
         if db:
-            db.collection("memoria_estrategica").document("recomendacoes").set(recs, merge=True)
+            recs_fb = {k: v for k, v in recs.items() if k != "analises_raw"}
+            db.collection("memoria_estrategica").document("recomendacoes").set(recs_fb)
             print("Recomendacoes salvas no Firebase Firestore.")
     except Exception as e:
         print(f"Erro ao salvar recomendacoes no Firebase: {e}")
@@ -225,7 +226,8 @@ def principal():
                 from core.analytics.db import get_db
                 db = get_db()
                 if db:
-                    db.collection("memoria_estrategica").document("recomendacoes").set(recs, merge=True)
+                    recs_fb = {k: v for k, v in recs.items() if k != "analises_raw"}
+                    db.collection("memoria_estrategica").document("recomendacoes").set(recs_fb)
                     print("Recomendacoes salvas no Firebase Firestore.")
             except Exception as e:
                 print(f"Erro ao salvar recomendacoes no Firebase: {e}")
