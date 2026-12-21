@@ -125,6 +125,8 @@ def main():
     parser.add_argument("--custom-tema", type=str, required=False, default=None, help="Tema personalizado do usuário")
     parser.add_argument("--custom-mensagem", type=str, required=False, default=None, help="Mensagem/texto personalizado do usuário")
     parser.add_argument("--modo-texto", type=str, required=False, default="ia", choices=["ia", "exato"], help="Modo de tratamento do texto: ia ou exato")
+    parser.add_argument("--custom-midia", type=str, required=False, default=None, help="Caminho ou URL de imagem/vídeo de fundo personalizado")
+    parser.add_argument("--custom-midia-tipo", type=str, required=False, default=None, choices=["imagem", "video"], help="Tipo da mídia personalizada (imagem ou video)")
     
     args = parser.parse_args()
     
@@ -144,6 +146,32 @@ def main():
         
     try:
         arquivos_gerados = []
+        custom_bg_path = None
+        custom_bg_tipo = args.custom_midia_tipo
+        if args.custom_midia:
+            _cm = args.custom_midia.strip()
+            if _cm.startswith("http://") or _cm.startswith("https://"):
+                import requests as _req_bg
+                _ext = os.path.splitext(_cm.split("?")[0])[1] or (".mp4" if custom_bg_tipo == "video" else ".jpg")
+                os.makedirs("midia_temp", exist_ok=True)
+                _dl_path = os.path.join("midia_temp", f"custom_bg_{uuid.uuid4().hex}{_ext}")
+                _r_bg = _req_bg.get(_cm, timeout=60)
+                _r_bg.raise_for_status()
+                with open(_dl_path, "wb") as _f_bg:
+                    _f_bg.write(_r_bg.content)
+                custom_bg_path = _dl_path
+                arquivos_gerados.append(_dl_path)
+            elif os.path.exists(_cm):
+                custom_bg_path = _cm
+                if os.path.basename(_cm).startswith("studio_"):
+                    arquivos_gerados.append(_cm)
+            else:
+                print(f"⚠️ Mídia personalizada não encontrada: {_cm}. Usando geração automática.")
+
+            if custom_bg_path and not custom_bg_tipo:
+                custom_bg_tipo = "video" if custom_bg_path.lower().endswith((".mp4", ".mov", ".webm", ".mkv")) else "imagem"
+            if custom_bg_path:
+                print(f"🖼️ [Studio] Mídia de fundo personalizada carregada ({custom_bg_tipo}): {custom_bg_path}")
         # Passo 0: Health Check
         if not args.dry_run:
             from core.utils.health import verificar_health
@@ -225,7 +253,9 @@ def main():
                         is_conquistador=(args.type == "reels_conquistador"),
                         is_reels_leads=(args.type == "reels_leads"),
                         is_noite=(args.type == "pexels_story_noite"),
-                        is_story_tarde=(args.type == "story_tarde")
+                        is_story_tarde=(args.type == "story_tarde"),
+                        custom_bg=custom_bg_path,
+                        custom_bg_tipo=custom_bg_tipo
                     )
                 except Exception as e:
                     print(f"⚠️ [DRY-RUN] Erro ao gerar vídeo do Pexels Story: {e}")
@@ -242,10 +272,12 @@ def main():
                     is_conquistador=(args.type == "reels_conquistador"),
                     is_reels_leads=(args.type == "reels_leads"),
                     is_noite=(args.type == "pexels_story_noite"),
-                    is_story_tarde=(args.type == "story_tarde")
+                    is_story_tarde=(args.type == "story_tarde"),
+                    custom_bg=custom_bg_path,
+                    custom_bg_tipo=custom_bg_tipo
                 )
         else:
-            midia = criar_arte(args.type, conteudo, tema_escolhido)
+            midia = criar_arte(args.type, conteudo, tema_escolhido, custom_bg=custom_bg_path, custom_bg_tipo=custom_bg_tipo)
             if isinstance(midia, list): arquivos_gerados.extend(midia)
             elif isinstance(midia, str): arquivos_gerados.append(midia)
             elif isinstance(midia, tuple):

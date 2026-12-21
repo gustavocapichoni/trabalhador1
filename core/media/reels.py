@@ -191,11 +191,14 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
         n_slides = len(caminhos_imagens)
 
         # Dimensões da imagem (necessário antes de carregar o outro)
-        try:
-            with PILImage.open(caminhos_imagens[0]) as fi:
-                W, H = fi.size
-        except:
+        if caminhos_imagens and isinstance(caminhos_imagens[0], str) and caminhos_imagens[0].lower().endswith((".mp4", ".mov", ".webm", ".mkv")):
             W, H = 1080, 1920
+        else:
+            try:
+                with PILImage.open(caminhos_imagens[0]) as fi:
+                    W, H = fi.size
+            except:
+                W, H = 1080, 1920
 
         # --- Carrega o vídeo final (mudo) cedo para saber sua duração ---
         # A música dos slides deve continuar tocando por cima do vídeo final
@@ -349,12 +352,23 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
             total_frames = int(duracao * fps)
             fade_frames = int(0.5 * fps)
 
-            # 1. Prepara fundo para Slow Zoom
-            img_bg_pil = PILImage.open(caminho_fundo).convert("RGB")
+            # 1. Prepara fundo para Slow Zoom (ou carrega vídeo personalizado como fundo)
+            eh_video_bg = isinstance(caminho_fundo, str) and caminho_fundo.lower().endswith((".mp4", ".mov", ".webm", ".mkv"))
+            video_bg_clip = None
+            bg_zoomed_pil = None
+            zw = zh = 0
             scale_max = 1.06
-            w_zoom, h_zoom = int(W * scale_max), int(H * scale_max)
-            bg_zoomed_pil = img_bg_pil.resize((w_zoom, h_zoom), PILImage.Resampling.LANCZOS)
-            zw, zh = bg_zoomed_pil.width, bg_zoomed_pil.height
+            if eh_video_bg:
+                try:
+                    from moviepy.editor import VideoFileClip as _VFC_BG
+                except ImportError:
+                    from moviepy import VideoFileClip as _VFC_BG  # type: ignore
+                video_bg_clip = _VFC_BG(caminho_fundo)
+            else:
+                img_bg_pil = PILImage.open(caminho_fundo).convert("RGB")
+                w_zoom, h_zoom = int(W * scale_max), int(H * scale_max)
+                bg_zoomed_pil = img_bg_pil.resize((w_zoom, h_zoom), PILImage.Resampling.LANCZOS)
+                zw, zh = bg_zoomed_pil.width, bg_zoomed_pil.height
 
             # 2. Carrega as camadas transparentes
             def _carregar_camada(caminho):
@@ -373,18 +387,36 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
             sol_rgb, sol_a   = _carregar_camada(caminho_solucao)
 
             frames = []
-            for f in range(total_frames):
-                t = f / fps
-                progresso = t / duracao
+            try:
+                for f in range(total_frames):
+                    t = f / fps
+                    progresso = t / duracao
 
-                # Ken Burns (Slow Zoom In contínuo)
-                scale_atual = 1.0 + (scale_max - 1.0) * progresso
-                cur_w = int(W * scale_atual)
-                cur_h = int(H * scale_atual)
-                cx = (zw - cur_w) // 2
-                cy = (zh - cur_h) // 2
-                frame_pil = bg_zoomed_pil.crop((cx, cy, cx + cur_w, cy + cur_h)).resize((W, H), PILImage.Resampling.BILINEAR)
-                frame = np.array(frame_pil, dtype=np.float32)
+                    if video_bg_clip is not None:
+                        t_vid = (t % video_bg_clip.duration) if video_bg_clip.duration > 0 else 0.0
+                        raw_f = video_bg_clip.get_frame(t_vid)
+                        fp = PILImage.fromarray(raw_f).convert("RGB")
+                        rw, rh = fp.size
+                        ratio_alvo = W / H
+                        ratio_orig = rw / max(1, rh)
+                        if ratio_orig > ratio_alvo:
+                            nh, nw = H, int(H * ratio_orig)
+                        else:
+                            nw, nh = W, int(W / ratio_orig)
+                        fp = fp.resize((max(W, nw), max(H, nh)), PILImage.Resampling.BILINEAR)
+                        cx_v, cy_v = (fp.width - W) // 2, (fp.height - H) // 2
+                        frame_pil = fp.crop((cx_v, cy_v, cx_v + W, cy_v + H))
+                        # Escurecimento leve para garantir leitura do texto sobre vídeo do usuário
+                        frame = np.array(frame_pil, dtype=np.float32) * 0.72
+                    else:
+                        # Ken Burns (Slow Zoom In contínuo)
+                        scale_atual = 1.0 + (scale_max - 1.0) * progresso
+                        cur_w = int(W * scale_atual)
+                        cur_h = int(H * scale_atual)
+                        cx = (zw - cur_w) // 2
+                        cy = (zh - cur_h) // 2
+                        frame_pil = bg_zoomed_pil.crop((cx, cy, cx + cur_w, cy + cur_h)).resize((W, H), PILImage.Resampling.BILINEAR)
+                        frame = np.array(frame_pil, dtype=np.float32)
 
                 # 1. Bloco Topo + Logo: Abre logo no início (0.0s a 0.4s)
                 if topo_rgb is not None and topo_a is not None:
@@ -414,7 +446,13 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
                     alpha = alpha_linear ** 2
                     frame = frame * alpha
 
-                frames.append(frame.astype(np.uint8))
+                    frames.append(frame.astype(np.uint8))
+            finally:
+                if video_bg_clip is not None:
+                    try:
+                        video_bg_clip.close()
+                    except Exception:
+                        pass
 
             return frames
 

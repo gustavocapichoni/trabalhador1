@@ -13,7 +13,43 @@ from core.config.state import verificar_midia_recente, registrar_midia_usada
 
 from core.config.settings import PEXELS_API_KEY, PIXABAY_API_KEY, UNSPLASH_ACCESS_KEY
 
-def buscar_imagem_fundo(tipo, tema_escolhido, prompt_imagem=None):
+def _ajustar_cover_pil(img_pil, W, H):
+    """Redimensiona e centraliza (center-crop) uma imagem PIL para preencher exatamente W x H."""
+    iw, ih = img_pil.size
+    if iw == W and ih == H:
+        return img_pil.convert("RGBA")
+    ratio_alvo = W / H
+    ratio_orig = iw / max(1, ih)
+    if ratio_orig > ratio_alvo:
+        novo_h = H
+        novo_w = int(H * ratio_orig)
+    else:
+        novo_w = W
+        novo_h = int(W / ratio_orig)
+    redim = img_pil.resize((max(W, novo_w), max(H, novo_h)), Image.Resampling.LANCZOS)
+    cx = (redim.width - W) // 2
+    cy = (redim.height - H) // 2
+    return redim.crop((cx, cy, cx + W, cy + H)).convert("RGBA")
+
+
+def _carregar_fundo_customizado(custom_bg, W, H, custom_bg_tipo=None):
+    """Carrega imagem ou extrai frame central de vídeo customizado para usar como fundo."""
+    eh_video = (custom_bg_tipo == "video") or custom_bg.lower().endswith((".mp4", ".mov", ".webm", ".mkv"))
+    if eh_video:
+        try:
+            from moviepy.editor import VideoFileClip
+        except ImportError:
+            from moviepy import VideoFileClip  # type: ignore
+        with VideoFileClip(custom_bg) as clip:
+            t_frame = min(max(0.0, clip.duration * 0.5), max(0.0, clip.duration - 0.1))
+            frame = clip.get_frame(t_frame)
+            img_pil = Image.fromarray(frame).convert("RGBA")
+            return _ajustar_cover_pil(img_pil, W, H)
+    img_pil = Image.open(custom_bg).convert("RGBA")
+    return _ajustar_cover_pil(img_pil, W, H)
+
+
+def buscar_imagem_fundo(tipo, tema_escolhido, prompt_imagem=None, custom_bg=None, custom_bg_tipo=None):
     """
     Busca de imagem em Cascata:
     Nível 0: FLUX.1 via Hugging Face (IA Geradora - Prioridade Máxima)
@@ -33,6 +69,13 @@ def buscar_imagem_fundo(tipo, tema_escolhido, prompt_imagem=None):
     else:
         W, H = 1080, 1080
         orientation = "squarish"
+
+    if custom_bg and os.path.exists(custom_bg):
+        try:
+            print(f"🖼️ [Studio] Aplicando mídia de fundo personalizada: {custom_bg}")
+            return _carregar_fundo_customizado(custom_bg, W, H, custom_bg_tipo=custom_bg_tipo), W, H
+        except Exception as e_cb:
+            print(f"⚠️ Erro ao carregar mídia personalizada ({custom_bg}): {e_cb}. Seguindo cascata padrão.")
 
     query_termo = "cyberpunk,futuristic,city night,neon lights,dark gold"
     # ── Direção de Arte Fixa 'Ecos da Consciência' (80% Noturna, Luz Dourada/Âmbar, 35mm Film, Pessoas/Afetividade) ──
@@ -318,11 +361,11 @@ def buscar_imagem_fundo(tipo, tema_escolhido, prompt_imagem=None):
     print("⚠️ Sem imagens locais disponíveis. Usando fundo escuro sólido.")
     return Image.new('RGBA', (W, H), color=(20, 20, 20, 255)), W, H
 
-def criar_arte(tipo, dados, tema_escolhido):
+def criar_arte(tipo, dados, tema_escolhido, custom_bg=None, custom_bg_tipo=None):
     print(f"🎨 Desenhando arte ({tipo.upper()}) com Design Premium...")
     
     prompt_imagem = dados.get("prompt_imagem")
-    img, W, H = buscar_imagem_fundo(tipo, tema_escolhido, prompt_imagem=prompt_imagem)
+    img, W, H = buscar_imagem_fundo(tipo, tema_escolhido, prompt_imagem=prompt_imagem, custom_bg=custom_bg, custom_bg_tipo=custom_bg_tipo)
     
     # Aplica Gradient Inteligente em vez de overlay preto sólido
     img = aplicar_mesh_gradient(img)
@@ -330,7 +373,7 @@ def criar_arte(tipo, dados, tema_escolhido):
     if tipo == "carousel":
         return _gerar_carrossel(img, W, H, dados)
     elif tipo in ["reels", "reels_noite", "reels_conquistador", "story_manha"]:
-        return _gerar_reels(img, W, H, dados, tema_escolhido, tipo=tipo)
+        return _gerar_reels(img, W, H, dados, tema_escolhido, tipo=tipo, custom_bg=custom_bg, custom_bg_tipo=custom_bg_tipo)
     else:
         return _gerar_estatico(img, W, H, tipo, dados, tema_escolhido)
 
@@ -858,17 +901,21 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
         "estatico": caminho_estatico
     }
 
-def _gerar_reels(img, W, H, dados, tema_escolhido=None, tipo="reels"):
+def _gerar_reels(img, W, H, dados, tema_escolhido=None, tipo="reels", custom_bg=None, custom_bg_tipo=None):
     """Gera os fundos dos slides do Reels (sem texto baked) e retorna as frases separadas para animação."""
     import random as _random
     caminhos_fundos = []
+    eh_video_custom = bool(
+        custom_bg and os.path.exists(custom_bg) and
+        (custom_bg_tipo == "video" or custom_bg.lower().endswith((".mp4", ".mov", ".webm", ".mkv")))
+    )
 
     # NOVO: Se for Reels comum (reels matinal, almoço ou reels_noite), usa CENA ÚNICA animada
     if tipo in ["reels", "reels_noite"]:
         estilo_sorteado = obter_fonte_do_dia(tipo=tipo)
         print(f"🎬 [Reels Cena Única] Gerando arte de alto impacto com camadas animadas (fonte: {estilo_sorteado})")
         elementos = _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado)
-        caminhos_fundos.append(elementos["fundo"])
+        caminhos_fundos.append(custom_bg if eh_video_custom else elementos["fundo"])
         camadas_animacao = [
             elementos["camada_topo"],
             elementos["camada_problema"],

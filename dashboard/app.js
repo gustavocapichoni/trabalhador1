@@ -1467,6 +1467,112 @@ function rec(html) { return `<div class="rec-item">${html}</div>`; }
 let criadorModoTexto = 'ia';
 let criadorTipoPost = 'reels';
 let criadorSolicitacaoPendente = null;
+let criadorMidiaArquivo = null;
+let criadorMidiaTipo = null;
+let criadorMidiaObjectUrl = null;
+
+function selecionarMidiaStudio(input) {
+    const file = input?.files?.[0];
+    if (!file) return;
+
+    const maxBytes = 25 * 1024 * 1024; // 25 MB (limite seguro para GitHub Contents API)
+    if (file.size > maxBytes) {
+        alert("Arquivo muito grande! O limite máximo é de 25 MB.");
+        input.value = '';
+        return;
+    }
+
+    const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|webm|mkv)$/i.test(file.name);
+    const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp)$/i.test(file.name);
+    if (!isVideo && !isImage) {
+        alert("Formato não suportado. Selecione uma imagem (JPG, PNG, WEBP) ou vídeo (MP4, MOV).");
+        input.value = '';
+        return;
+    }
+
+    if (criadorMidiaObjectUrl) URL.revokeObjectURL(criadorMidiaObjectUrl);
+    criadorMidiaArquivo = file;
+    criadorMidiaTipo = isVideo ? 'video' : 'imagem';
+    criadorMidiaObjectUrl = URL.createObjectURL(file);
+
+    const playerEl = document.getElementById('studio-midia-player');
+    if (playerEl) {
+        playerEl.innerHTML = isVideo
+            ? `<video src="${criadorMidiaObjectUrl}" controls muted playsinline></video>`
+            : `<img src="${criadorMidiaObjectUrl}" alt="Prévia da mídia selecionada">`;
+    }
+    const nomeEl = document.getElementById('studio-midia-nome');
+    if (nomeEl) {
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        nomeEl.textContent = `${isVideo ? '🎬 Vídeo' : '🖼️ Imagem'}: ${file.name} (${mb} MB)`;
+    }
+    const trig = document.getElementById('studio-midia-trigger');
+    const prev = document.getElementById('studio-midia-preview');
+    if (trig) trig.style.display = 'none';
+    if (prev) prev.style.display = 'flex';
+    lucide.createIcons();
+}
+
+function removerMidiaStudio() {
+    if (criadorMidiaObjectUrl) {
+        URL.revokeObjectURL(criadorMidiaObjectUrl);
+        criadorMidiaObjectUrl = null;
+    }
+    criadorMidiaArquivo = null;
+    criadorMidiaTipo = null;
+    const input = document.getElementById('input-midia-studio');
+    if (input) input.value = '';
+    const playerEl = document.getElementById('studio-midia-player');
+    if (playerEl) playerEl.innerHTML = '';
+    const trig = document.getElementById('studio-midia-trigger');
+    const prev = document.getElementById('studio-midia-preview');
+    if (trig) trig.style.display = 'flex';
+    if (prev) prev.style.display = 'none';
+}
+
+function _arquivoParaBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const res = String(reader.result || '');
+            const idx = res.indexOf(',');
+            resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo local.'));
+        reader.readAsDataURL(file);
+    });
+}
+
+async function uploadMidiaStudio(file, tipoMidia) {
+    const configDoc = await db.collection('config').doc('sistema').get();
+    const pat = configDoc.exists ? configDoc.data().github_pat : null;
+    if (!pat) {
+        throw new Error("Token do GitHub (github_pat) não encontrado em config/sistema no Firestore.");
+    }
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const repoPath = `midia_temp/studio_${Date.now()}_${safeName}`;
+    const contentB64 = await _arquivoParaBase64(file);
+
+    const res = await fetch(`https://api.github.com/repos/gustavocapichoni/trabalhador1/contents/${repoPath}`, {
+        method: 'PUT',
+        headers: {
+            'Accept': 'application/vnd.github.v3+json',
+            'Authorization': `token ${pat}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            message: `chore(studio): upload mídia personalizada ${safeName} [skip ci]`,
+            content: contentB64,
+            branch: 'main'
+        })
+    });
+
+    if (!res.ok) {
+        const errTxt = await res.text().catch(() => '');
+        throw new Error(`Falha ao enviar mídia (${res.status}): ${errTxt.slice(0, 160)}`);
+    }
+    return { path: repoPath, tipo: tipoMidia };
+}
 
 function selecionarModoTexto(modo) {
     criadorModoTexto = modo;
@@ -1514,6 +1620,18 @@ function gerarPreviewPostagem() {
         ? '🤖 IA Formular / Aprimorar'
         : '✍️ Texto Exato do Usuário';
     document.getElementById('prev-mensagem').innerText = criadorSolicitacaoPendente.mensagem;
+
+    const prevMidiaRow = document.getElementById('prev-midia-row');
+    const prevMidiaVal = document.getElementById('prev-midia');
+    if (prevMidiaRow && prevMidiaVal) {
+        if (criadorMidiaArquivo) {
+            prevMidiaRow.style.display = 'flex';
+            prevMidiaVal.innerText = `${criadorMidiaTipo === 'video' ? '🎬 Vídeo' : '🖼️ Imagem'}: ${criadorMidiaArquivo.name}`;
+        } else {
+            prevMidiaRow.style.display = 'none';
+            prevMidiaVal.innerText = '--';
+        }
+    }
 
     // Exibe a div de preview e ajusta a rolagem da tela
     const previewBox = document.getElementById('card-preview-criador');
@@ -1572,14 +1690,31 @@ async function confirmarPublicacao() {
     lucide.createIcons();
 
     try {
-        await db.collection('solicitacoes_postagem').add({
+        let midiaUrl = null;
+        let midiaTipo = null;
+        if (criadorMidiaArquivo) {
+            btn.innerHTML = '<i data-lucide="loader" class="spinner"></i> Enviando Mídia...';
+            lucide.createIcons();
+            const up = await uploadMidiaStudio(criadorMidiaArquivo, criadorMidiaTipo);
+            midiaUrl = up.path;
+            midiaTipo = up.tipo;
+            btn.innerHTML = '<i data-lucide="loader" class="spinner"></i> Disparando Robô na Nuvem...';
+            lucide.createIcons();
+        }
+
+        const payload = {
             tema: criadorSolicitacaoPendente.tema,
             modo_texto: criadorSolicitacaoPendente.modo_texto,
             mensagem: criadorSolicitacaoPendente.mensagem,
             tipo_post: criadorSolicitacaoPendente.tipo_post,
             status: 'pendente',
             solicitado_em: firebase.firestore.FieldValue.serverTimestamp()
-        });
+        };
+        if (midiaUrl) {
+            payload.midia_url = midiaUrl;
+            payload.midia_tipo = midiaTipo;
+        }
+        await db.collection('solicitacoes_postagem').add(payload);
 
         // Dispara o acionamento no GitHub Actions e verifica se funcionou
         const disparouOk = await dispararGitHubActions();
@@ -1606,6 +1741,7 @@ function resetarFormularioCriador() {
     document.getElementById('input-tema-livre').value = '';
     document.getElementById('textarea-mensagem').value = '';
     document.getElementById('card-preview-criador').style.display = 'none';
+    removerMidiaStudio();
     selecionarModoTexto('ia');
     const defaultPt = document.getElementById('pt-reels');
     if (defaultPt) selecionarTipoPost('reels', defaultPt);

@@ -49,6 +49,8 @@ def processar_solicitacoes_pendentes():
             modo_texto = req.get("modo_texto", "ia")
             mensagem = req.get("mensagem", "")
             tipo_post = req.get("tipo_post", "reels")
+            midia_url = req.get("midia_url", "")
+            midia_tipo = req.get("midia_tipo", "")
 
             # Mapeamento do tipo de post para a flag do main.py
             mapa_tipos = {
@@ -86,6 +88,10 @@ def processar_solicitacoes_pendentes():
                 cmd.extend(["--custom-mensagem", mensagem.strip()])
             if modo_texto:
                 cmd.extend(["--modo-texto", modo_texto])
+            if midia_url:
+                cmd.extend(["--custom-midia", midia_url])
+            if midia_tipo:
+                cmd.extend(["--custom-midia-tipo", midia_tipo])
 
             print(f"🎬 Executando comando: {PYTHON_EXE} main.py --type {tipo_main} (tema: {tema}, modo: {modo_texto})")
             res = subprocess.run(cmd, cwd=BOT_PATH, capture_output=False)

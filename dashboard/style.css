@@ -547,6 +547,20 @@ tr:last-child td { border-bottom:none; }
 .badge-type { background: var(--neon-purple); color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; text-transform: uppercase; }
 .prev-text-box { width: 100%; background: #080b12; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; font-size: 0.85rem; color: var(--text); line-height: 1.5; max-height: 140px; overflow-y: auto; }
 
+/* Upload de Mídia no Studio */
+.media-upload-box { background: #080b12; border: 1px dashed rgba(0, 229, 255, 0.35); border-radius: 12px; padding: 1rem; transition: border-color 0.2s; }
+.media-upload-box:hover { border-color: var(--neon-blue); }
+.media-upload-trigger { display: flex; align-items: center; gap: 1rem; cursor: pointer; padding: 0.4rem; }
+.media-upload-trigger i, .media-upload-trigger svg { width: 30px; height: 30px; color: var(--neon-blue); flex-shrink: 0; }
+.media-upload-trigger div { display: flex; flex-direction: column; gap: 0.2rem; }
+.media-upload-trigger strong { font-size: 0.9rem; color: var(--text); }
+.media-upload-trigger span { font-size: 0.78rem; color: var(--text-sec); }
+.media-preview-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
+.media-preview-wrap img, .media-preview-wrap video { max-height: 240px; max-width: 100%; border-radius: 8px; object-fit: contain; background: #04060a; }
+.media-preview-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.82rem; color: var(--text-sec); }
+.btn-remove-media { background: rgba(255, 100, 100, 0.12); border: 1px solid rgba(255, 100, 100, 0.35); color: #ff6b6b; border-radius: 8px; padding: 0.4rem 0.75rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
+.btn-remove-media:hover { background: rgba(255, 100, 100, 0.22); }
+
 .preview-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; }
 .btn-publish-now {
     padding: 1rem; background: linear-gradient(135deg, #00e676, #00b0ff);

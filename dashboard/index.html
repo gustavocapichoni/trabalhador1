@@ -443,6 +443,32 @@
                         <textarea id="textarea-mensagem" rows="4" placeholder="Escreva aqui a mensagem principal que você quer transmitir, as ideias centrais ou o texto exato do post..."></textarea>
                     </div>
 
+                    <!-- 3b. Mídia de Fundo Personalizada (Opcional) -->
+                    <div class="form-group">
+                        <label for="input-midia-studio">
+                            <i data-lucide="image-plus"></i> Imagem ou Vídeo de Fundo (Opcional)
+                        </label>
+                        <div class="media-upload-box" id="studio-midia-box">
+                            <input type="file" id="input-midia-studio" accept="image/*,video/*" style="display:none;" onchange="selecionarMidiaStudio(this)">
+                            <div class="media-upload-trigger" id="studio-midia-trigger" onclick="document.getElementById('input-midia-studio').click()">
+                                <i data-lucide="upload-cloud"></i>
+                                <div>
+                                    <strong>Clique para selecionar uma Imagem ou Vídeo do seu dispositivo</strong>
+                                    <span>Será usada como fundo da sua mensagem (JPG, PNG, WEBP, MP4, MOV · Máx 25 MB). Se vazio, o bot gera automaticamente.</span>
+                                </div>
+                            </div>
+                            <div class="media-preview-wrap" id="studio-midia-preview" style="display:none;">
+                                <div id="studio-midia-player"></div>
+                                <div class="media-preview-meta">
+                                    <span id="studio-midia-nome">--</span>
+                                    <button type="button" class="btn-remove-media" onclick="removerMidiaStudio()">
+                                        <i data-lucide="trash-2"></i> Remover mídia
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- 4. Seleção de Formato / Tipo de Post -->
                     <div class="form-group">
                         <label><i data-lucide="film"></i> Formato da Postagem</label>
@@ -510,6 +536,10 @@
                         <div class="prev-item">
                             <span class="prev-lbl">Tratamento do Texto:</span>
                             <span class="prev-val" id="prev-modo">--</span>
+                        </div>
+                        <div class="prev-item" id="prev-midia-row" style="display:none;">
+                            <span class="prev-lbl">Fundo Personalizado:</span>
+                            <span class="prev-val highlight" id="prev-midia">--</span>
                         </div>
                         <div class="prev-item vertical">
                             <span class="prev-lbl">Mensagem / Diretriz:</span>

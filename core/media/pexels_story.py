@@ -624,7 +624,7 @@ def _aplicar_efeito_cinematico(frame_array, efeito, is_reels_leads=False):
         
     return np.array(img)
 
-def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=None, is_conquistador=False, is_reels_leads=False, is_noite=False, is_story_tarde=False):
+def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=None, is_conquistador=False, is_reels_leads=False, is_noite=False, is_story_tarde=False, custom_bg=None, custom_bg_tipo=None):
     from core.config.settings import PEXELS_API_KEY, PIXABAY_API_KEY
     import urllib.parse
     import random
@@ -673,7 +673,19 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
         "club", "nightclub", "disco", "drunk"
     ]
     queries_higienizadas = []
-    for q in queries_lista:
+    usando_custom_bg = bool(custom_bg and os.path.exists(custom_bg))
+    eh_custom_imagem = False
+    if usando_custom_bg:
+        if not custom_bg_tipo:
+            custom_bg_tipo = "video" if custom_bg.lower().endswith((".mp4", ".mov", ".webm", ".mkv")) else "imagem"
+        if custom_bg_tipo == "video":
+            logger.info(f"🎬 [Studio] Usando vídeo personalizado como fundo: {custom_bg}")
+            temp_vids = [custom_bg]
+        else:
+            logger.info(f"🖼️ [Studio] Usando imagem personalizada como fundo de vídeo: {custom_bg}")
+            eh_custom_imagem = True
+
+    for q in ([] if usando_custom_bg else queries_lista):
         q_clean = q.lower()
         for term in TERMOS_PROIBIDOS_VIDEO:
             q_clean = q_clean.replace(term, "").strip()
@@ -913,7 +925,19 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
 
     # --- Loop pelas queries: cada query busca em ambas as APIs ---
     # Garante que vídeos de universos visuais distintos sejam baixados para o mesmo post
-    for q in queries_lista:
+    usando_custom_bg = bool(custom_bg and os.path.exists(custom_bg))
+    eh_custom_imagem = False
+    if usando_custom_bg:
+        if not custom_bg_tipo:
+            custom_bg_tipo = "video" if custom_bg.lower().endswith((".mp4", ".mov", ".webm", ".mkv")) else "imagem"
+        if custom_bg_tipo == "video":
+            logger.info(f"🎬 [Studio] Usando vídeo personalizado como fundo: {custom_bg}")
+            temp_vids = [custom_bg]
+        else:
+            logger.info(f"🖼️ [Studio] Usando imagem personalizada como fundo de vídeo: {custom_bg}")
+            eh_custom_imagem = True
+
+    for q in ([] if usando_custom_bg else queries_lista):
         if len(temp_vids) >= num_videos_necessarios:
             break
         q_encoded = urllib.parse.quote(q)
@@ -930,7 +954,7 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
 
     # --- FALLBACK: Biblioteca Local de Emergência ---
     # Ativa se: não tiver NENHUM vídeo (emergência total) OU se tiver menos do que o necessário (complemento parcial)
-    if len(temp_vids) < num_videos_necessarios:
+    if not usando_custom_bg and len(temp_vids) < num_videos_necessarios:
         if temp_vids:
             logger.warning(f"⚠️ APIs retornaram apenas {len(temp_vids)}/{num_videos_necessarios} vídeos. Complementando com biblioteca local...")
         
@@ -962,17 +986,33 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
                     if len(temp_vids) >= num_videos_necessarios:
                         break
 
-    if not temp_vids:
+    if not temp_vids and not eh_custom_imagem:
         raise Exception("❌ Nenhum vídeo disponível: Pexels falhou e biblioteca local está vazia.")
 
     logger.info("🎬 Processando vídeo com MoviePy + Pillow...")
     clip_candidatos = []
     try:
-        from moviepy.editor import VideoFileClip, AudioFileClip, VideoClip, concatenate_videoclips
+        from moviepy.editor import VideoFileClip, AudioFileClip, VideoClip, ImageClip, concatenate_videoclips
         
-        # Carrega todos os clips baixados
-        for fn in temp_vids:
-            clip_candidatos.append(VideoFileClip(fn))
+        if eh_custom_imagem:
+            from PIL import Image as _PIL_CB
+            import numpy as _np_cb
+            _img_cb = _PIL_CB.open(custom_bg).convert("RGB")
+            _iw, _ih = _img_cb.size
+            _r_alvo, _r_orig = 1080 / 1920, _iw / max(1, _ih)
+            if _r_orig > _r_alvo:
+                _nh, _nw = 1920, int(1920 * _r_orig)
+            else:
+                _nw, _nh = 1080, int(1080 / _r_orig)
+            _img_cb = _img_cb.resize((max(1080, _nw), max(1920, _nh)), _PIL_CB.Resampling.LANCZOS)
+            _cx, _cy = (_img_cb.width - 1080) // 2, (_img_cb.height - 1920) // 2
+            _img_cb = _img_cb.crop((_cx, _cy, _cx + 1080, _cy + 1920))
+            _clip_img = ImageClip(_np_cb.array(_img_cb)).set_duration(duracao_necessaria_reels).set_fps(30)
+            clip_candidatos.append(_clip_img)
+        else:
+            # Carrega todos os clips baixados
+            for fn in temp_vids:
+                clip_candidatos.append(VideoFileClip(fn))
             
         if is_conquistador and slides:
             # ── SINCRONIZAÇÃO PERFEITA: cada vídeo dura exatamente o mesmo que seu slide de texto (Apenas Conquistador) ──
@@ -1355,8 +1395,10 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
                 c.close()
             except:
                 pass
-        # Apaga todos os arquivos baixados temporariamente
+        # Apaga apenas arquivos baixados temporariamente (preserva mídia customizada gerenciada pelo main.py)
         for fn in temp_vids:
+            if custom_bg and os.path.abspath(fn) == os.path.abspath(custom_bg):
+                continue
             if os.path.exists(fn):
                 try:
                     os.remove(fn)
