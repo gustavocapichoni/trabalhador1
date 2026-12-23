@@ -2361,9 +2361,13 @@ lucide.createIcons();
         document.getElementById('page-title').innerText = TABS[abaRestaurada][0];
         document.getElementById('page-sub').innerText = TABS[abaRestaurada][1];
     }
-    // Se a aba restaurada for 'pdfs', carrega imediatamente sem esperar carregarTudo()
+    // Carrega os dados específicos da aba restaurada imediatamente sem esperar carregarTudo()
     if (abaRestaurada === 'pdfs') {
         renderizarHistoricoPDFs();
+    } else if (abaRestaurada === 'criador') {
+        carregarSolicitacoes();
+    } else if (abaRestaurada === 'caminho') {
+        carregarCaminhoVisitantes();
     }
     await carregarTudo();
 })();
