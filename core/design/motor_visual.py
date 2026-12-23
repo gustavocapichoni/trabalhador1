@@ -715,10 +715,34 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
     camada_solucao = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw_solucao = ImageDraw.Draw(camada_solucao)
 
-    # Carrega fontes nos tamanhos adequados
-    font_gancho, _, _ = carregar_fontes(tamanho_display=84, tamanho_body=48, tamanho_detalhe=28, estilo=estilo_sorteado)
-    font_problema, _, _ = carregar_fontes(tamanho_display=74, tamanho_body=48, tamanho_detalhe=28, estilo=estilo_sorteado)
-    font_solucao, _, _ = carregar_fontes(tamanho_display=48, tamanho_body=48, tamanho_detalhe=28, estilo=estilo_sorteado)
+    # ─────────────────────────────────────────────────────────────────
+    # LOGO OFICIAL NO RODAPÉ (NA CAMADA_TOPO) — calculada antes para limitar a área útil
+    # ─────────────────────────────────────────────────────────────────
+    logo_dir = os.path.join("biblioteca_local", "logo")
+    path_logo = os.path.join(logo_dir, "foto_perfil.png")
+    logo_aplicado = False
+    y_limite_inferior = H - 170
+
+    if os.path.exists(path_logo):
+        try:
+            logo_img = Image.open(path_logo)
+            largura_logo = 200
+            aspect_ratio = logo_img.height / logo_img.width
+            altura_logo = int(largura_logo * aspect_ratio)
+            logo_redimensionado = logo_img.resize((largura_logo, altura_logo), Image.Resampling.LANCZOS).convert("RGBA")
+
+            x_logo = int((W - largura_logo) / 2)
+            y_logo = int(H - altura_logo - 110)
+
+            camada_topo.paste(logo_redimensionado, (x_logo, y_logo), logo_redimensionado)
+            logo_aplicado = True
+            y_limite_inferior = y_logo - 45
+        except Exception as e:
+            print(f"⚠️ Erro ao aplicar marca d'água de imagem no Reels ({e}). Usando fallback.")
+
+    if not logo_aplicado:
+        font_marca, _, _ = carregar_fontes(44, 22, 22, estilo="BebasNeue")
+        desenhar_marca_dagua_ouro(draw_topo, (W // 2, H - 120), "@CODIGODASABEDORIA.8", font_marca)
 
     margem_w = int(W * 0.08)
     largura_max = W - (margem_w * 2)
@@ -727,22 +751,87 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
     problema_txt = _sanitizar_texto_slide(dados.get("problema") or "ISSO ESTÁ TE DESTRUINDO POR DENTRO.").upper()
     solucao_txt = _sanitizar_texto_slide(dados.get("solucao") or "EXISTE UMA SOLUÇÃO.").upper()
 
+    # Calcula escala e posições Y dinâmicas para evitar sobreposição entre os 3 blocos
+    pad_h = 44
+    pad_v = 22
+    max_txt_w = largura_max - (pad_h * 2)
+    espaco_linhas_gancho = 18
+    espaco_prob = 14
+    espaco_sol = 10
+    gap_min = 60
+
+    layout = None
+    for scale in (1.0, 0.90, 0.80, 0.72, 0.64, 0.56):
+        fg, _, _ = carregar_fontes(tamanho_display=max(32, int(84 * scale)), tamanho_body=48, tamanho_detalhe=28, estilo=estilo_sorteado)
+        fp, _, _ = carregar_fontes(tamanho_display=max(30, int(74 * scale)), tamanho_body=48, tamanho_detalhe=28, estilo=estilo_sorteado)
+        fs, _, _ = carregar_fontes(tamanho_display=max(26, int(48 * scale)), tamanho_body=48, tamanho_detalhe=28, estilo=estilo_sorteado)
+
+        lg = _quebrar_texto_por_pixels(draw_topo, gancho_txt, fg, largura_max) or [gancho_txt]
+        alt_g = [draw_topo.textbbox((0, 0), l, font=fg)[3] - draw_topo.textbbox((0, 0), l, font=fg)[1] for l in lg]
+        th_g = sum(alt_g) + espaco_linhas_gancho * (len(lg) - 1)
+
+        lp = _quebrar_texto_por_pixels(draw_problema, problema_txt, fp, largura_max) or [problema_txt]
+        alt_p, larg_p = [], []
+        for l in lp:
+            bb = draw_problema.textbbox((0, 0), l, font=fp)
+            alt_p.append(bb[3] - bb[1])
+            larg_p.append(bb[2] - bb[0])
+        th_p = sum(alt_p) + espaco_prob * (len(lp) - 1)
+
+        ls = _quebrar_texto_por_pixels(draw_solucao, solucao_txt.strip(), fs, max_txt_w) or [solucao_txt.strip()]
+        alt_s, larg_s = [], []
+        for l in ls:
+            bb = draw_solucao.textbbox((0, 0), l, font=fs)
+            larg_s.append(bb[2] - bb[0])
+            alt_s.append(bb[3] - bb[1])
+        w_sol = max(larg_s)
+        h_sol = sum(alt_s) + espaco_sol * (len(ls) - 1)
+        box_w = min(largura_max, w_sol + (pad_h * 2))
+        box_h = h_sol + (pad_v * 2)
+
+        cabe_classico = (430 + th_g + gap_min + th_p + gap_min + box_h) <= y_limite_inferior
+        cabe_alto = (240 + th_g + gap_min + th_p + gap_min + box_h) <= y_limite_inferior
+
+        layout = {
+            "fg": fg, "fp": fp, "fs": fs,
+            "lg": lg, "th_g": th_g,
+            "lp": lp, "alt_p": alt_p, "larg_p": larg_p, "th_p": th_p,
+            "ls": ls, "alt_s": alt_s, "larg_s": larg_s, "box_w": box_w, "box_h": box_h,
+            "cabe_classico": cabe_classico, "cabe_alto": cabe_alto,
+        }
+        if cabe_classico or cabe_alto:
+            break
+
+    font_gancho = layout["fg"]
+    font_problema = layout["fp"]
+    font_solucao = layout["fs"]
+    linhas_gancho = layout["lg"]
+    total_h_g = layout["th_g"]
+    linhas_problema = layout["lp"]
+    alturas_prob = layout["alt_p"]
+    larguras_prob = layout["larg_p"]
+    total_h_prob = layout["th_p"]
+    linhas_sol = layout["ls"]
+    alturas_sol = layout["alt_s"]
+    larguras_sol = layout["larg_s"]
+    box_w = layout["box_w"]
+    box_h = layout["box_h"]
+
+    if layout["cabe_classico"]:
+        y_gancho = 430
+        y_problema = max(880 - (total_h_prob // 2), y_gancho + total_h_g + gap_min)
+        y_box_padrao = 1480 if len(linhas_sol) == 1 else 1450
+        y_box = min(max(y_box_padrao, y_problema + total_h_prob + gap_min), y_limite_inferior - box_h)
+    else:
+        y_gancho = 240
+        espaco_disp = max(0, (y_limite_inferior - y_gancho) - (total_h_g + total_h_prob + box_h))
+        gap_din = max(35, espaco_disp // 2)
+        y_problema = y_gancho + total_h_g + gap_din
+        y_box = min(y_problema + total_h_prob + gap_din, y_limite_inferior - box_h)
+
     # ─────────────────────────────────────────────────────────────────
     # 1. BLOCO SUPERIOR — GANCHO (NA CAMADA_TOPO)
     # ─────────────────────────────────────────────────────────────────
-    linhas_gancho = _quebrar_texto_por_pixels(draw_topo, gancho_txt, font_gancho, largura_max)
-    if not linhas_gancho:
-        linhas_gancho = [gancho_txt]
-
-    y_gancho = 430
-    espaco_linhas_gancho = 18
-
-    # Faixa de contraste sutil atrás do gancho para leitura instantânea mesmo em fundos iluminados
-    alturas_g = []
-    for linha in linhas_gancho:
-        bb_g = draw_topo.textbbox((0, 0), linha, font=font_gancho)
-        alturas_g.append(bb_g[3] - bb_g[1])
-    total_h_g = sum(alturas_g) + espaco_linhas_gancho * (len(linhas_gancho) - 1)
     draw_topo.rectangle(
         [(0, y_gancho - 45), (W, y_gancho + total_h_g + 45)],
         fill=(0, 0, 0, 115)
@@ -765,50 +854,8 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
         y_gancho += lh + espaco_linhas_gancho
 
     # ─────────────────────────────────────────────────────────────────
-    # LOGO OFICIAL NO RODAPÉ (NA CAMADA_TOPO)
-    # ─────────────────────────────────────────────────────────────────
-    logo_dir = os.path.join("biblioteca_local", "logo")
-    path_logo = os.path.join(logo_dir, "foto_perfil.png")
-    logo_aplicado = False
-
-    if os.path.exists(path_logo):
-        try:
-            logo_img = Image.open(path_logo)
-            largura_logo = 200
-            aspect_ratio = logo_img.height / logo_img.width
-            altura_logo = int(largura_logo * aspect_ratio)
-            logo_redimensionado = logo_img.resize((largura_logo, altura_logo), Image.Resampling.LANCZOS).convert("RGBA")
-
-            x_logo = int((W - largura_logo) / 2)
-            y_logo = int(H - altura_logo - 110)
-
-            camada_topo.paste(logo_redimensionado, (x_logo, y_logo), logo_redimensionado)
-            logo_aplicado = True
-        except Exception as e:
-            print(f"⚠️ Erro ao aplicar marca d'água de imagem no Reels ({e}). Usando fallback.")
-
-    if not logo_aplicado:
-        font_marca, _, _ = carregar_fontes(44, 22, 22, estilo="BebasNeue")
-        desenhar_marca_dagua_ouro(draw_topo, (W // 2, H - 120), "@CODIGODASABEDORIA.8", font_marca)
-
-    # ─────────────────────────────────────────────────────────────────
     # 2. BLOCO CENTRAL — PROBLEMA / DIAGNÓSTICO (NA CAMADA_PROBLEMA)
     # ─────────────────────────────────────────────────────────────────
-    linhas_problema = _quebrar_texto_por_pixels(draw_problema, problema_txt, font_problema, largura_max)
-    if not linhas_problema:
-        linhas_problema = [problema_txt]
-
-    alturas_prob = []
-    larguras_prob = []
-    for l in linhas_problema:
-        bb = draw_problema.textbbox((0, 0), l, font=font_problema)
-        alturas_prob.append(bb[3] - bb[1])
-        larguras_prob.append(bb[2] - bb[0])
-
-    espaco_prob = 14
-    total_h_prob = sum(alturas_prob) + espaco_prob * (len(linhas_problema) - 1)
-    y_problema = 880 - (total_h_prob // 2)
-
     for linha, alt, lw in zip(linhas_problema, alturas_prob, larguras_prob):
         x = (W - lw) // 2
         # Sombra macia preta
@@ -821,43 +868,7 @@ def _desenhar_reels_cena_unica(img, W, H, dados, estilo_sorteado="MontserratBold
     # ─────────────────────────────────────────────────────────────────
     # 3. BLOCO INFERIOR — SOLUÇÃO / CHAVE (NA CAMADA_SOLUCAO)
     # ─────────────────────────────────────────────────────────────────
-    texto_solucao_final = solucao_txt.strip()
-    pad_h = 44
-    pad_v = 22
-    max_txt_w = largura_max - (pad_h * 2)
-
-    # Quebra em múltiplas linhas se ultrapassar a largura máxima do box
-    palavras_sol = texto_solucao_final.split()
-    linhas_sol = []
-    linha_atual = ""
-    for pal in palavras_sol:
-        cand = f"{linha_atual} {pal}".strip()
-        bb_cand = draw_solucao.textbbox((0, 0), cand, font=font_solucao)
-        if (bb_cand[2] - bb_cand[0]) <= max_txt_w or not linha_atual:
-            linha_atual = cand
-        else:
-            linhas_sol.append(linha_atual)
-            linha_atual = pal
-    if linha_atual:
-        linhas_sol.append(linha_atual)
-    if not linhas_sol:
-        linhas_sol = [texto_solucao_final]
-
-    alturas_sol = []
-    larguras_sol = []
-    for l_sol in linhas_sol:
-        bb_l = draw_solucao.textbbox((0, 0), l_sol, font=font_solucao)
-        larguras_sol.append(bb_l[2] - bb_l[0])
-        alturas_sol.append(bb_l[3] - bb_l[1])
-
-    espaco_sol = 10
-    w_sol = max(larguras_sol)
-    h_sol = sum(alturas_sol) + espaco_sol * (len(linhas_sol) - 1)
-    box_w = min(largura_max, w_sol + (pad_h * 2))
-    box_h = h_sol + (pad_v * 2)
-
     x_box = (W - box_w) // 2
-    y_box = 1480 if len(linhas_sol) == 1 else 1450
 
     # Fundo do box escuro semitransparente + borda dourada
     draw_solucao.rounded_rectangle(

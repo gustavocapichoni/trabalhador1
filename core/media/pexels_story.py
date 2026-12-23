@@ -71,8 +71,9 @@ def _sanitizar_texto_slide(texto):
     if not texto:
         return ""
     texto_str = str(texto)
-    # Remove faixas de emojis Unicode e caracteres especiais que geram missing glyph (tofu)
-    texto_limpo = re.sub(r'[\U00010000-\U0010ffff\u2600-\u27bf\ud83c-\ud83e\u2300-\u23ff\u2b50\u2b55\u200d\ufe0f\u25a0-\u25ff\u2700-\u27bf\u2190-\u21ff]', '', texto_str)
+    # Remove marcações markdown (**negrito**) e faixas de emojis/símbolos sem glifo
+    texto_limpo = re.sub(r'\*\*(.*?)\*\*', r'\1', texto_str)
+    texto_limpo = re.sub(r'[\U00010000-\U0010ffff\u2600-\u27bf\ud83c-\ud83e\u2300-\u23ff\u2b50\u2b55\u200d\ufe0f\u25a0-\u25ff\u2700-\u27bf\u2190-\u21ff]', '', texto_limpo)
     # Limpa múltiplos espaços
     texto_limpo = re.sub(r'[ \t]+', ' ', texto_limpo).strip()
     return texto_limpo
