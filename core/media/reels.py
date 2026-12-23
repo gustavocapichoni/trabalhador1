@@ -418,33 +418,33 @@ def gerar_video_reels(caminhos_imagens, caminho_audio, caminho_saida="reels_pron
                         frame_pil = bg_zoomed_pil.crop((cx, cy, cx + cur_w, cy + cur_h)).resize((W, H), PILImage.Resampling.BILINEAR)
                         frame = np.array(frame_pil, dtype=np.float32)
 
-                # 1. Bloco Topo + Logo: Abre logo no início (0.0s a 0.4s)
-                if topo_rgb is not None and topo_a is not None:
-                    a_topo = min(1.0, t / 0.4)
-                    if a_topo > 0:
-                        eff_a = topo_a * a_topo
-                        frame = frame * (1.0 - eff_a) + topo_rgb * eff_a
+                    # 1. Bloco Topo + Logo: Abre logo no início (0.0s a 0.4s)
+                    if topo_rgb is not None and topo_a is not None:
+                        a_topo = min(1.0, t / 0.4)
+                        if a_topo > 0:
+                            eff_a = topo_a * a_topo
+                            frame = frame * (1.0 - eff_a) + topo_rgb * eff_a
 
-                # 2. Bloco Central (Problema): Surge aos 2.0s com fade de 0.5s
-                if prob_rgb is not None and prob_a is not None and t >= 2.0:
-                    a_prob = min(1.0, (t - 2.0) / 0.5)
-                    if a_prob > 0:
-                        eff_a = prob_a * a_prob
-                        frame = frame * (1.0 - eff_a) + prob_rgb * eff_a
+                    # 2. Bloco Central (Problema): Surge aos 2.0s com fade de 0.5s
+                    if prob_rgb is not None and prob_a is not None and t >= 2.0:
+                        a_prob = min(1.0, (t - 2.0) / 0.5)
+                        if a_prob > 0:
+                            eff_a = prob_a * a_prob
+                            frame = frame * (1.0 - eff_a) + prob_rgb * eff_a
 
-                # 3. Bloco Base (Solução): Surge aos 4.5s com fade de 0.5s
-                if sol_rgb is not None and sol_a is not None and t >= 4.5:
-                    a_sol = min(1.0, (t - 4.5) / 0.5)
-                    if a_sol > 0:
-                        eff_a = sol_a * a_sol
-                        frame = frame * (1.0 - eff_a) + sol_rgb * eff_a
+                    # 3. Bloco Base (Solução): Surge aos 4.5s com fade de 0.5s
+                    if sol_rgb is not None and sol_a is not None and t >= 4.5:
+                        a_sol = min(1.0, (t - 4.5) / 0.5)
+                        if a_sol > 0:
+                            eff_a = sol_a * a_sol
+                            frame = frame * (1.0 - eff_a) + sol_rgb * eff_a
 
-                # Fade out suave no final do vídeo
-                frames_restantes = total_frames - f
-                if frames_restantes <= fade_frames and fade_frames > 0:
-                    alpha_linear = frames_restantes / fade_frames
-                    alpha = alpha_linear ** 2
-                    frame = frame * alpha
+                    # Fade out suave no final do vídeo
+                    frames_restantes = total_frames - f
+                    if frames_restantes <= fade_frames and fade_frames > 0:
+                        alpha_linear = frames_restantes / fade_frames
+                        alpha = alpha_linear ** 2
+                        frame = frame * alpha
 
                     frames.append(frame.astype(np.uint8))
             finally:
