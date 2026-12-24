@@ -1,193 +1,193 @@
 {
+    "conhecimento_consolidado": [],
     "hipoteses": [
         {
-            "concluida_em": "2026-08-05",
-            "id": "ha94ba0",
-            "metrica_alvo": "growth_score",
             "confianca": 0.857,
-            "status": "confirmada",
-            "atualizada_em": "2026-08-05",
+            "hipotese": "Ganchos do tipo 'AFIRMAÇÃO QUE CHOCA — Abra com uma verdade impopular e ousada.' geram maior crescimento de perfil do que outros ganchos.",
+            "grupo_a": "AFIRMAÇÃO QUE CHOCA — Abra com uma verdade impopular e ousada.",
+            "amostra": 42,
             "variaveis_testadas": [
                 "gancho_categoria"
             ],
-            "criada_em": "2026-08-03",
-            "grupo_b": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
-            "grupo_a": "AFIRMAÇÃO QUE CHOCA — Abra com uma verdade impopular e ousada.",
+            "media_grupo_a": 0.0335,
             "media_grupo_b": 0.0153,
-            "amostra": 42,
-            "hipotese": "Ganchos do tipo 'AFIRMAÇÃO QUE CHOCA — Abra com uma verdade impopular e ousada.' geram maior crescimento de perfil do que outros ganchos.",
-            "media_grupo_a": 0.0335
+            "grupo_b": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
+            "atualizada_em": "2026-08-05",
+            "criada_em": "2026-08-03",
+            "metrica_alvo": "growth_score",
+            "status": "confirmada",
+            "concluida_em": "2026-08-05",
+            "id": "ha94ba0"
         },
         {
-            "id": "ha9e96f",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.484,
-            "status": "em_observacao",
-            "atualizada_em": "2026-12-21",
+            "hipotese": "CTA do tipo 'compartilhamento' gera mais conversão de seguidores.",
+            "grupo_a": "compartilhamento",
+            "amostra": 426,
             "variaveis_testadas": [
                 "tipo_cta"
             ],
-            "criada_em": "2026-08-03",
-            "grupo_b": "comentario",
-            "grupo_a": "compartilhamento",
+            "media_grupo_a": 0.0331,
             "media_grupo_b": 0.035,
-            "amostra": 426,
-            "hipotese": "CTA do tipo 'compartilhamento' gera mais conversão de seguidores.",
-            "media_grupo_a": 0.0331
+            "grupo_b": "comentario",
+            "atualizada_em": "2026-12-21",
+            "criada_em": "2026-08-03",
+            "metrica_alvo": "growth_score",
+            "status": "em_observacao",
+            "confianca": 0.484,
+            "id": "ha9e96f"
         },
         {
-            "id": "h969fe3",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.5,
-            "status": "em_observacao",
-            "criada_em": "2026-08-03",
+            "hipotese": "Ganchos baseados em CURIOSIDADE convertem 25% mais seguidores do que ganchos genéricos.",
+            "grupo_a": "curiosidade",
+            "amostra": 1,
             "variaveis_testadas": [
                 "gancho_categoria"
             ],
+            "metrica_alvo": "growth_score",
             "grupo_b": "generico",
-            "grupo_a": "curiosidade",
-            "hipotese": "Ganchos baseados em CURIOSIDADE convertem 25% mais seguidores do que ganchos genéricos.",
-            "amostra": 1
+            "criada_em": "2026-08-03",
+            "status": "em_observacao",
+            "confianca": 0.5,
+            "id": "h969fe3"
         },
         {
-            "id": "hc99c70",
-            "metrica_alvo": "conversao_perfil",
-            "confianca": 0.0,
-            "status": "em_observacao",
-            "atualizada_em": "2026-12-21",
+            "hipotese": "Posts com foco no tema FINANÇAS e SUPERAÇÃO geram mais compartilhamentos.",
+            "grupo_a": "financas",
+            "amostra": 9,
             "variaveis_testadas": [
                 "tema"
             ],
-            "criada_em": "2026-08-03",
-            "grupo_b": "outros",
-            "grupo_a": "financas",
+            "media_grupo_a": 0.0,
             "media_grupo_b": 0,
-            "amostra": 9,
-            "hipotese": "Posts com foco no tema FINANÇAS e SUPERAÇÃO geram mais compartilhamentos.",
-            "media_grupo_a": 0.0
+            "grupo_b": "outros",
+            "atualizada_em": "2026-12-21",
+            "criada_em": "2026-08-03",
+            "metrica_alvo": "conversao_perfil",
+            "status": "em_observacao",
+            "confianca": 0.0,
+            "id": "hc99c70"
         },
         {
-            "concluida_em": "2026-08-05",
-            "id": "h34678d",
-            "metrica_alvo": "growth_score",
             "confianca": 0.66,
-            "status": "confirmada",
-            "atualizada_em": "2026-08-05",
-            "variaveis_testadas": [
-                "gancho_categoria"
-            ],
-            "criada_em": "2026-08-05",
-            "grupo_b": "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.",
-            "grupo_a": "CONFLITO — Tome uma posição ousada. Provoque reacão emocional imediata.",
-            "media_grupo_b": 0.0128,
-            "amostra": 14,
             "hipotese": "Ganchos do tipo 'CONFLITO — Tome uma posição ousada. Provoque reacão emocional imediata.' geram maior crescimento de perfil do que outros ganchos.",
-            "media_grupo_a": 0.0196
-        },
-        {
-            "id": "h07157e",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.46,
-            "status": "em_observacao",
-            "atualizada_em": "2026-12-21",
-            "variaveis_testadas": [
-                "tipo_cta"
-            ],
-            "criada_em": "2026-08-05",
-            "grupo_b": "comentario",
-            "grupo_a": "salvamento",
-            "media_grupo_b": 0.035,
-            "amostra": 437,
-            "hipotese": "CTA do tipo 'salvamento' gera mais conversão de seguidores.",
-            "media_grupo_a": 0.0303
-        },
-        {
-            "id": "h29d088",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.41,
-            "status": "em_observacao",
-            "atualizada_em": "2026-12-21",
-            "variaveis_testadas": [
-                "tipo_cta"
-            ],
-            "criada_em": "2026-08-09",
-            "grupo_b": "compartilhamento",
-            "grupo_a": "seguir",
-            "media_grupo_b": 0.0331,
-            "amostra": 446,
-            "hipotese": "CTA do tipo 'seguir' gera mais conversão de seguidores.",
-            "media_grupo_a": 0.0232
-        },
-        {
-            "id": "hf62eab",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.503,
-            "status": "em_observacao",
-            "atualizada_em": "2026-12-21",
+            "grupo_a": "CONFLITO — Tome uma posição ousada. Provoque reacão emocional imediata.",
+            "amostra": 14,
             "variaveis_testadas": [
                 "gancho_categoria"
             ],
-            "criada_em": "2026-08-10",
+            "media_grupo_a": 0.0196,
+            "media_grupo_b": 0.0128,
             "grupo_b": "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.",
-            "grupo_a": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
-            "media_grupo_b": 0.0273,
-            "amostra": 700,
-            "hipotese": "Ganchos do tipo 'AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.' geram maior crescimento de perfil do que outros ganchos.",
-            "media_grupo_a": 0.0276
+            "atualizada_em": "2026-08-05",
+            "criada_em": "2026-08-05",
+            "metrica_alvo": "growth_score",
+            "status": "confirmada",
+            "concluida_em": "2026-08-05",
+            "id": "h34678d"
         },
         {
-            "concluida_em": "2026-08-23",
-            "id": "hcceaa0",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.751,
-            "status": "confirmada",
-            "atualizada_em": "2026-08-23",
+            "hipotese": "CTA do tipo 'salvamento' gera mais conversão de seguidores.",
+            "grupo_a": "salvamento",
+            "amostra": 437,
             "variaveis_testadas": [
                 "tipo_cta"
             ],
-            "criada_em": "2026-08-17",
-            "grupo_b": "salvamento",
-            "grupo_a": "comentario",
-            "media_grupo_b": 0.015,
-            "amostra": 136,
-            "hipotese": "CTA do tipo 'comentario' gera mais conversão de seguidores.",
-            "media_grupo_a": 0.0275
-        },
-        {
-            "concluida_em": "2026-09-14",
-            "id": "h3dbdfc",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.683,
-            "status": "confirmada",
-            "atualizada_em": "2026-09-14",
-            "variaveis_testadas": [
-                "gancho_categoria"
-            ],
-            "criada_em": "2026-09-07",
-            "grupo_b": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
-            "grupo_a": "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.",
-            "media_grupo_b": 0.0287,
-            "amostra": 322,
-            "hipotese": "Ganchos do tipo 'CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.' geram maior crescimento de perfil do que outros ganchos.",
-            "media_grupo_a": 0.0463
-        },
-        {
-            "id": "ha11ad6",
-            "metrica_alvo": "growth_score",
-            "confianca": 0.497,
-            "criada_em": "2026-12-14",
+            "media_grupo_a": 0.0303,
+            "media_grupo_b": 0.035,
+            "grupo_b": "comentario",
             "atualizada_em": "2026-12-21",
+            "criada_em": "2026-08-05",
+            "metrica_alvo": "growth_score",
             "status": "em_observacao",
+            "confianca": 0.46,
+            "id": "h07157e"
+        },
+        {
+            "hipotese": "CTA do tipo 'seguir' gera mais conversão de seguidores.",
+            "grupo_a": "seguir",
+            "amostra": 446,
+            "variaveis_testadas": [
+                "tipo_cta"
+            ],
+            "media_grupo_a": 0.0232,
+            "media_grupo_b": 0.0331,
+            "grupo_b": "compartilhamento",
+            "atualizada_em": "2026-12-21",
+            "criada_em": "2026-08-09",
+            "metrica_alvo": "growth_score",
+            "status": "em_observacao",
+            "confianca": 0.41,
+            "id": "h29d088"
+        },
+        {
+            "hipotese": "Ganchos do tipo 'AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.' geram maior crescimento de perfil do que outros ganchos.",
+            "grupo_a": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
+            "amostra": 700,
             "variaveis_testadas": [
                 "gancho_categoria"
             ],
+            "media_grupo_a": 0.0276,
+            "media_grupo_b": 0.0273,
+            "grupo_b": "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.",
+            "atualizada_em": "2026-12-21",
+            "criada_em": "2026-08-10",
+            "metrica_alvo": "growth_score",
+            "status": "em_observacao",
+            "confianca": 0.503,
+            "id": "hf62eab"
+        },
+        {
+            "confianca": 0.751,
+            "hipotese": "CTA do tipo 'comentario' gera mais conversão de seguidores.",
+            "grupo_a": "comentario",
+            "amostra": 136,
+            "variaveis_testadas": [
+                "tipo_cta"
+            ],
+            "media_grupo_a": 0.0275,
+            "media_grupo_b": 0.015,
+            "grupo_b": "salvamento",
+            "atualizada_em": "2026-08-23",
+            "criada_em": "2026-08-17",
+            "metrica_alvo": "growth_score",
+            "status": "confirmada",
+            "concluida_em": "2026-08-23",
+            "id": "hcceaa0"
+        },
+        {
+            "confianca": 0.683,
+            "hipotese": "Ganchos do tipo 'CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.' geram maior crescimento de perfil do que outros ganchos.",
+            "grupo_a": "CONFLITO — Tome uma posição ousada e polarizadora. Provoque reacão magnética.",
+            "amostra": 322,
+            "variaveis_testadas": [
+                "gancho_categoria"
+            ],
+            "media_grupo_a": 0.0463,
+            "media_grupo_b": 0.0287,
             "grupo_b": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
-            "grupo_a": "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.",
-            "media_grupo_b": 0.0276,
-            "amostra": 700,
+            "atualizada_em": "2026-09-14",
+            "criada_em": "2026-09-07",
+            "metrica_alvo": "growth_score",
+            "status": "confirmada",
+            "concluida_em": "2026-09-14",
+            "id": "h3dbdfc"
+        },
+        {
             "hipotese": "Ganchos do tipo 'CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.' geram maior crescimento de perfil do que outros ganchos.",
-            "media_grupo_a": 0.0273
+            "grupo_a": "CURIOSIDADE — Crie uma lacuna irresistível de informação. O leitor deve sentir que está prestes a descobrir algo que a elite sabe.",
+            "amostra": 700,
+            "variaveis_testadas": [
+                "gancho_categoria"
+            ],
+            "media_grupo_a": 0.0273,
+            "media_grupo_b": 0.0276,
+            "grupo_b": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
+            "atualizada_em": "2026-12-21",
+            "criada_em": "2026-12-14",
+            "metrica_alvo": "growth_score",
+            "status": "em_observacao",
+            "confianca": 0.497,
+            "id": "ha11ad6"
         }
-    ],
-    "conhecimento_consolidado": []
+    ]
 }
