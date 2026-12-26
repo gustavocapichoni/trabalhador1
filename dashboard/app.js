@@ -1002,13 +1002,19 @@ function renderLeadsTabela(lista) {
         return;
     }
     const ordenados = [...lista].sort((a, b) => extrairTimestampLead(b) - extrairTimestampLead(a));
+    const AREA_LABELS = { casal: 'Casal', familia: 'Família', amigos: 'Amigos' };
     el.innerHTML = ordenados.map(l => {
         const nome = l.nome || l.name || '(sem nome)';
         const email = l.email || '(sem e-mail)';
+        const area = l.area_relacionamento ? (AREA_LABELS[l.area_relacionamento] || l.area_relacionamento) : '';
+        const dor = l.dor_label || l.dor_principal || '';
+        const segTag = (area || dor)
+            ? `<span class="lead-seg">${area}${area && dor ? ' · ' : ''}${dor}</span>`
+            : '';
         const ts = extrairTimestampLead(l);
         const data = ts ? fmtDataCompleta(new Date(ts).toISOString()) : '--';
         return `<div class="lead-row">
-            <span>${nome}</span>
+            <span>${nome} ${segTag}</span>
             <span class="lead-email">${email}</span>
             <span class="lead-date">${data}</span>
         </div>`;
@@ -1258,7 +1264,7 @@ function renderPostCard(p, forcedTag) {
             <div class="post-row-header">
                 <div class="post-row-title-wrap">
                     <span class="post-row-badge ${badgeClass}">${tag}</span>
-                    <strong style="font-size:0.95rem;color:var(--text)">🏷️ ${p.tema || 'espiritualidade'} ${p.subtema ? ` | ${p.subtema}` : ''}</strong>
+                    <strong style="font-size:0.95rem;color:var(--text)">🏷️ ${p.tema || 'casais'} ${p.subtema ? ` | ${p.subtema}` : ''}</strong>
                 </div>
                 <span class="post-row-date">📅 ${fmtDataCompleta(p.data)}</span>
             </div>
@@ -1423,7 +1429,7 @@ function abrirModalPost(postId) {
 
             <!-- Rodapé -->
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--text-muted);border-top:1px solid var(--border);padding-top:.8rem;flex-wrap:wrap;gap:.5rem;">
-                <span>🏷️ Tema: <strong>${post.tema || 'espiritualidade'}</strong></span>
+                <span>🏷️ Tema: <strong>${post.tema || 'casais'}</strong></span>
                 <span>📅 Data: <strong>${fmtDataCompleta(post.data)}</strong></span>
                 ${permalink ? `<a href="${permalink}" target="_blank" rel="noopener" style="color:var(--ig);font-weight:600;text-decoration:none;">🔗 Ver no Instagram</a>` : ''}
             </div>

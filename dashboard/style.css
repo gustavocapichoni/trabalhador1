@@ -1055,3 +1055,5 @@ tr:last-child td { border-bottom:none; }
     white-space: nowrap;
 }
 
+
+.lead-seg { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; font-size:.72rem; font-weight:600; background:rgba(212,175,55,.14); color:#fbbf24; border:1px solid rgba(212,175,55,.3); vertical-align:middle; }

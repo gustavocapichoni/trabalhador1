@@ -273,9 +273,9 @@ def _formular_novas_hipoteses(memoria, analises_por_periodo):
         })
         novas.append({
             "id": f"h{uuid.uuid4().hex[:6]}",
-            "hipotese": "Posts com foco no tema FINANÇAS e SUPERAÇÃO geram mais compartilhamentos.",
+            "hipotese": "Posts com foco em CASAIS e LIMITES geram mais compartilhamentos e salvamentos.",
             "variaveis_testadas": ["tema"],
-            "grupo_a": "financas",
+            "grupo_a": "casais",
             "grupo_b": "outros",
             "metrica_alvo": "conversao_perfil",
             "confianca": 0.5,

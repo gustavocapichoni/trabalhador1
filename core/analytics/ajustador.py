@@ -187,7 +187,7 @@ def _montar_prompt_estrategista(bombaram, top_10, growth_medio, contexto_matemat
     bloco_hipoteses = hipoteses_validadas if hipoteses_validadas else "Nenhuma hipótese confirmada ainda."
 
     return f"""Você é o Estrategista Chefe de Conteúdo da conta @codigodasabedoria.8 no Instagram.
-Nicho: desenvolvimento pessoal, mentalidade financeira, disciplina, espiritualidade, propósito de vida.
+Nicho: relacionamentos humanos (casais, família e amigos), comunicação, leitura de sinais, limites e respeito (sem tom religioso).
 Missão: analisar os dados reais da semana e gerar as RECOMENDAÇÕES ESTRATÉGICAS que vão guiar TODAS as postagens da próxima semana.
 
 [PESO 80%] POSTS QUE BOMBARAM (acima de 2x o growth médio: {growth_medio:.4f})

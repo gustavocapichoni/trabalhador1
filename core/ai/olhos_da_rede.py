@@ -82,11 +82,9 @@ def coletar_youtube(dias=7, tema_especifico=None):
     # Cobre todos os 8 temas do projeto + o tema específico do dia (se houver)
     # para capturar o que está bombando em qualquer um dos nossos nichos nesta semana
     query_base = (
-        "desenvolvimento pessoal OR disciplina OR autossabotagem OR "
-        "mentalidade financeira OR liberdade financeira OR relacionamentos OR "
-        "proposito de vida OR psicologia comportamental OR habitos OR "
-        "superacao pessoal OR inteligencia emocional OR "
-        "fe OR espiritualidade OR crescimento espiritual OR filosofia de vida"
+        "relacionamentos OR casamento OR comunicacao no casal OR "
+        "limites emocionais OR amizades verdadeiras OR familia e limites OR "
+        "inteligencia emocional OR leitura de pessoas OR dialogo no relacionamento"
     )
     
     if tema_especifico:
