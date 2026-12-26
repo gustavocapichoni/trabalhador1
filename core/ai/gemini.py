@@ -592,34 +592,30 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         """
     elif tipo == "story_manha":
         prompt = f"""
-        Você cria uma sequência de Stories de Instagram matinais de alta autoridade para sua audiência.
-        Sua missão é entregar uma PÍLULA DE SABEDORIA MATINAL em pequena dose: clara, elevada, inspiradora e sem nenhum tom carrancudo ou pesado.
+        Você cria uma sequência de Stories matinais práticos e diretos para a audiência do @codigodasabedoria.8.
+        Sua missão é entregar UMA REGRA DE EXECUÇÃO MATINAL: zero frase feita, zero poesia abstrata, foco total em ação imediata hoje.
         Estilo obrigatório para esta sequência: {estilo_escolhido}
 
-        CONTEXTO DO DIA (use como bússola de valor — não copie literalmente):
+        CONTEXTO DO DIA (use como bússola prática — não copie literalmente):
         - Tema do dia: {detalhes_tema['nome']}
-        - Ângulo de inspiração: "{sub_angulo}"
-        - Tom emocional do dia: {sentimento_escolhido.upper() if sentimento_escolhido else 'REFLEXÃO'}
+        - Ângulo prático: "{sub_angulo}"
+        - Tom do dia: {sentimento_escolhido.upper() if sentimento_escolhido else 'CLAREZA E AÇÃO'}
 
         CRIE UMA SEQUÊNCIA DE EXATAMENTE {num_slides_story} FRASES CONECTADAS (ENTRE 10 E 15 PALAVRAS POR FRASE):
-        - SLIDE 1 (GANCHO MATINAL VISCERAL): Frase curta e cortante que rompe o piloto automático do leitor ao acordar (10 a 15 palavras). Baseada em um princípio bíblico, estoico ou psicológico prático — nunca clichê.
-        - SLIDES INTERMEDIÁRIOS (ENSINAMENTO PRÁTICO SÓLIDO): Entregue um princípio de sabedoria ou comportamento com aplicação IMEDIATA no dia do leitor. Deve gerar o impulso de salvar o story ou enviar para alguém.
-        - SLIDE FINAL (DIREÇÃO FIRME): Feche com uma sentença de autoridade que oriente claramente o leitor para o que fazer ou como pensar neste dia.
-        - PROIBIDO: Tom pesado, vitimista, poético sem aplicação prática, ou autoajuda vazia.
+        - SLIDE 1 (ARMADILHA DA MANHÃ): Aponte um erro concreto que trava a produtividade logo ao acordar (10 a 15 palavras). Nada de clichê motivacional.
+        - SLIDES INTERMEDIÁRIOS (AÇÃO PRÁTICA DE HOJE): Entregue uma regra ou micro-hábito específico que a pessoa aplica em 5 minutos hoje para destravar o dia.
+        - SLIDE FINAL (CRITÉRIO DE EXECUÇÃO): Feche com uma instrução direta de comportamento mensurável para hoje.
+        - PROIBIDO: Frases genéricas de autoajuda ("seja sua melhor versão", "acredite no processo"), tom poético vago ou listas abstratas.
         - NÃO inclua CTA, convite para seguir ou qualquer chamada para ação.
         - Não use ponto de exclamação.
-        - Escolha se quer usar música de fundo ou não no story (true ou false) de acordo com o tom.
-        
-        PERCEPÇÃO DE VALOR DO STORY MATINAL:
-        - O seguidor deve sentir que recebeu um insight que valeu a pena acordar e ver. Não motivação vazia — sabedoria aplicável.
-        - A autoridade do story deve vir exclusivamente da profundidade do raciocínio prático.
+        - Escolha se quer usar música de fundo ou não no story (true ou false).
         
         Responda APENAS em formato JSON válido assim (o array 'frase' DEVE ter EXATAMENTE {num_slides_story} itens):
         {{
           "frase": [
-            "Slide 1 (Gancho matinal visceral - 10 a 15 palavras)",
-            "Slide 2 (Princípio prático de sabedoria - 10 a 15 palavras)",
-            "Slide {num_slides_story} (Direção firme para o dia - 10 a 15 palavras)"
+            "Slide 1 (Armadilha prática da manhã - 10 a 15 palavras)",
+            "Slide 2 (Regra prática aplicável hoje - 10 a 15 palavras)",
+            "Slide {num_slides_story} (Critério direto de execução - 10 a 15 palavras)"
           ],
           "usar_musica": true
         }}
@@ -653,35 +649,36 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         Evite ganchos de anúncio como "3 passos simples...", "Saiba como...", exclamações ou clichês de horário ("fim do dia", "a noite chegou", "trabalhou o dia todo").
         ═══════════════════════════════════════════════════
 
-        MATERIAL DA SEMANA:
+        MATERIAL DA SEMANA (GUIA VISUAL / PLANO DE BOLSO):
         - Título: "{titulo_pdf_tarde}"
-        - Contexto do PDF: {resumo_pdf_tarde[:350]}
+        - Contexto completo do Guia:
+{resumo_pdf_tarde}
 
         ═══════════════════════════════════════════════════
         CATEGORIAS DE CONTEÚDO PARA ROTACIONAR (Escolha UMA diferente a cada post e construa o roteiro ao redor dela):
-        1. ERRO SILENCIOSO: Apontar um hábito ou decisão comum que sabota o resultado sem a pessoa perceber.
-        2. MITO VS. REALIDADE: Quebrar uma crença popular sobre foco, disciplina ou prosperidade com um princípio prático.
-        3. CONTRASTE DE ESCOLHA: Dois caminhos concretos diante de uma mesma situação de pressão ou distração.
-        4. CUSTO DE ADIAR: Provocar sobre o preço acumulado de continuar no automático em vez de agir hoje.
+        1. ERRO PRÁTICO: Apontar um hábito ou decisão operacional que trava o dia sem a pessoa perceber.
+        2. REGRA CONTRAINTUITIVA: Quebrar uma crença comum sobre foco ou disciplina com uma regra aplicável hoje.
+        3. PASSO DO MÉTODO: Entregar 1 dos passos reais do guia "{titulo_pdf_tarde}" e mostrar o resultado imediato.
+        4. CUSTO DE ADIAR: Mostrar o preço concreto de continuar no automático em vez de aplicar o mapa hoje.
         ═══════════════════════════════════════════════════
 
         ESTRUTURA MODULAR DO STORY (ENTRE 4 E 5 SLIDES RÁPIDOS):
         
         - Slide 1 — PONTO DE CONTATO / GANCHO (MÁXIMO 8 a 10 palavras):
-          Abra com uma provocação direta ou verdade cortante ligada ao conteúdo de "{titulo_pdf_tarde}". PROIBIDO abrir com "fim de expediente", "mais um dia", "a noite chegou" ou "você trabalhou o dia todo".
+          Abra com uma situação real ligada ao guia "{titulo_pdf_tarde}". PROIBIDO abrir com "fim de expediente", "mais um dia", "a noite chegou" ou "você trabalhou o dia todo".
         
         - Slide 2 — O PROBLEMA / RECONHECIMENTO (MÁXIMO 10 a 12 palavras):
-          Descreva um comportamento ou conflito real específico do leitor. Ele deve pensar: "Isso acontece comigo".
+          Descreva um travamento prático real. O leitor deve pensar: "Isso acontece comigo".
         
-        - Slide 3 — QUEBRA DE PERCEPÇÃO / INSIGHT (MÁXIMO 10 a 12 palavras):
-          Apresente a perspectiva sábia ou estoica que muda a interpretação do problema.
+        - Slide 3 — MÉTODO EM AÇÃO (MÁXIMO 10 a 12 palavras):
+          Entregue UMA regra prática real extraída dos passos do guia acima (não frase vaga).
         
-        - Slide 4 — A PONTE PARA O MATERIAL (MÁXIMO 12 a 15 palavras):
-          Mostre que o material da semana "{titulo_pdf_tarde}" aprofunda e resolve exatamente essa questão de forma prática.
+        - Slide 4 — PONTE PARA O GUIA VISUAL (MÁXIMO 12 a 15 palavras):
+          Mostre que o mapa visual "{titulo_pdf_tarde}" organiza o passo a passo completo em uma página rápida de aplicar (NÃO chame de "e-book" nem "livro").
         
         - Slide 5 — CTA DIRETO CONTEXTUALIZADO (MÁXIMO 10 a 12 palavras):
           Crie uma chamada curta com micro-compromisso usando a palavra-chave oficial: '{cta_do_dia}' (em aspas simples).
-          Exemplo: "Curtiu? Comenta '{cta_do_dia}' e receba o e-book da semana."
+          Exemplo: "Quer o mapa visual? Comenta '{cta_do_dia}' que envio agora."
 
         ═══════════════════════════════════════════════════
         REGRAS ABSOLUTAS DE ESCRITA:
@@ -810,13 +807,13 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
            - Os blocos PROBLEMA, SOLUÇÃO e a LEGENDA devem ser criados como continuação direta e natural desse gancho, conectados ao tema de hoje ({detalhes_tema['nome']}).
 
         2. PROBLEMA (CENTRO - 3 A 6 PALAVRAS DE PESO):
-           - O diagnóstico cru e direto. A dor ou o mecanismo psicológico que o sabota.
-           - Sem rodeios, como um amigo jogando a real.
-           - Exemplo de referência: "ISSO ESTÁ TE DESTRUINDO POR DENTRO." ou "SUA MENTE DECIDIU ANTES DE VOCÊ."
+           - O erro prático direto que trava o resultado (nada de frase genérica).
+           - Exemplo de referência: "VOCÊ PLANEJA DEMAIS E EXECUTA ZERO." ou "SUA ATENÇÃO ESTÁ FRAGMENTADA."
 
-        3. SOLUÇÃO (BASE - 3 A 5 PALAVRAS CURTAS — LOOP PARA LEGENDA/COMENTÁRIO):
-           - NÃO entregue a resposta completa aqui; use esta base para prender até o fim e empurrar o leitor para a legenda ou comentários.
-           - Exemplo de referência: "A CHAVE ESTÁ NA LEGENDA." ou "VOCÊ CONCORDA OU DISCORDA?" ou "COMENTA 'SABEDORIA' PRA RECEBER."
+        3. SOLUÇÃO (BASE - 3 A 6 PALAVRAS PRÁTICAS — ENTREGUE A REGRA NA TELA):
+           - PROIBIDO usar clickbait vazio como "A CHAVE ESTÁ NA LEGENDA." ou "LEIA A LEGENDA.".
+           - Entregue uma REGRA PRÁTICA DIRETA na tela que faça a pessoa querer salvar o vídeo.
+           - Exemplo de referência: "DEFINA UMA ÚNICA PRIORIDADE HOJE." ou "CORTE 80% DAS TAREFAS."
 
         ══════════════════════════════════════════════════════════════════════
         REGRAS INQUEBRÁVEIS DE ESCRITA:
@@ -825,9 +822,9 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         - PORTUGUÊS IMPECÁVEL E CORRETO: Verifique a gramática e a conjugação verbal estrita de cada palavra. NUNCA use palavras inexistentes, neologismos, erros de digitação ou conjugações inventadas (como 'destrou' - use 'destruiu' ou 'adestrou').
         - SEM EMOJIS: NUNCA inclua emojis no gancho, no problema ou na solução.
         - Fale de igual para igual, como um irmão ou amigo leal que não passa a mão na cabeça.
-        - FOCAR ESTRITAMENTE NO TEMA DO DIA: Extraia a sabedoria de {detalhes_tema['nome']} sem citar nome de livro ou autor.
+        - FOCAR ESTRITAMENTE NO TEMA DO DIA: Extraia a aplicação prática de {detalhes_tema['nome']} sem citar nome de livro ou autor.
         - NÃO use pontos de exclamação no texto da tela.
-        - LEGENDA (2 a 4 linhas diretas): Entregue aqui o princípio prático de {detalhes_tema['nome']} e termine SEMPRE com uma pergunta rápida de 1 toque ("Concorda ou discorda?", "Sim ou não?", "1 ou 2?") OU com: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para [benefício conectado à mensagem]." NÃO use hashtags.
+        - LEGENDA (2 a 4 linhas diretas): Explique em 2 linhas COMO aplicar a regra da tela na prática hoje e termine com uma pergunta rápida de 1 toque ("Qual dessas duas você faz mais?", "Sim ou não?", "Consegue aplicar hoje?") OU com: "Se quiser o guia visual completo da semana, comenta 'SABEDORIA'." NÃO use hashtags.
 
         Responda APENAS em formato JSON válido assim:
         {{
@@ -884,7 +881,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         - Na LEGENDA, termine SEMPRE com UMA pergunta rápida de 1 toque (ex: "Concorda ou discorda?", "Sim ou não?", "De 0 a 10?") para puxar comentários reais.
         - PROIBIDO ponto de exclamação
         - PROIBIDO "..." automatico — use no maximo 1 vez por sequencia, somente quando criar tensao real
-        - O arco narrativo deve ter coerencia: Slide 1 = Gancho literal acima, Slide 2 = Valor vivido na prática conectado ao Slide 1, Slide 3 = Fechamento firme que dá vontade de salvar
+        - O arco narrativo deve ter coerencia: Slide 1 = Gancho literal acima, Slide 2 = Regra ou padrao concreto vivido na pratica (nao frase poetica), Slide 3 = Fechamento direto de acao ou criterio que da vontade de salvar
 
         EXEMPLOS DE TOM (nao copie — inspire-se):
         - "A consistência bate o talento todos os dias."
@@ -1042,32 +1039,32 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         # Palavra-chave oficial única do SendPulse para disparar o e-book no Direct
         cta_do_dia = "SABEDORIA"
 
-        # ── Rotação sequencial dos 5 pilares visuais de alta classe ───────────
+        # ── Rotação sequencial de pilares visuais de foco, execução e sobriedade ──
         PILARES_VISUAIS_LEADS = [
             {
-                "nome": "Gala de Luxo e Alta Sociedade",
-                "exemplo_query": "exclusive luxury gala evening event elegant man in suit chic woman cinematic",
-                "descricao": "eventos de gala noturnos, ternos elegantes, vestidos de grife, iluminação dourada requintada e alta sociedade",
+                "nome": "Mesa de Trabalho e Foco Noturno",
+                "exemplo_query": "dark minimalist desk workspace laptop notebook moody lighting cinematic 4k",
+                "descricao": "mesas de trabalho minimalistas, cadernos, café, iluminação sóbria de foco profundo",
             },
             {
                 "nome": "Caminhada Urbana Noturna",
-                "exemplo_query": "stylish couple walking city night golden lighting architecture cinematic 4k",
-                "descricao": "casais ou pessoas elegantes caminhando em avenidas e praças iluminadas à noite ou no amanhecer",
+                "exemplo_query": "person walking city night street lights moody atmospheric cinematic 4k",
+                "descricao": "pessoas caminhando em avenidas iluminadas à noite ou no amanhecer com foco",
             },
             {
-                "nome": "Visão Penthouse e Liderança",
-                "exemplo_query": "confident leader standing modern skyscraper penthouse balcony city night view",
-                "descricao": "terraços de luxo, coberturas modernas, visão panorâmica da cidade iluminada e atmosfera de triunfo",
+                "nome": "Estratégia e Xadrez",
+                "exemplo_query": "chess board dark moody lighting strategy focus cinematic 4k",
+                "descricao": "tabuleiro de xadrez, relógio mecânico, planejamento estratégico em ambiente escuro",
             },
             {
-                "nome": "Estilo de Vida VIP Sábio",
-                "exemplo_query": "luxury sports car driving illuminated modern city night successful lifestyle",
-                "descricao": "carros premium rodando pela cidade à noite, arquitetura contemporânea, cafés requintados e sobriedade",
+                "nome": "Arquitetura e Clareza",
+                "exemplo_query": "modern dark minimalist architecture concrete shadows dramatic lighting 4k",
+                "descricao": "arquitetura contemporânea limpa, linhas retas, sobriedade e clareza visual",
             },
             {
-                "nome": "Palco e Prestígio",
-                "exemplo_query": "charismatic leader speaking on illuminated stage audience applause cinematic",
-                "descricao": "líderes em palcos iluminados, atmosfera de sabedoria, palestras de prestígio e autoridade",
+                "nome": "Corrida e Disciplina ao Amanhecer",
+                "exemplo_query": "runner morning mist city bridge dark cinematic discipline 4k",
+                "descricao": "treino matinal, neblina, disciplina silenciosa antes do dia começar",
             },
         ]
         estado_leads = carregar_estado()
@@ -1134,10 +1131,11 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         Exemplo de gancho de referencia: "{mecanismo_gancho}"
         ===================================================
 
-        MATERIAL DA SEMANA:
+        MATERIAL DA SEMANA (GUIA VISUAL / MAPA PRÁTICO):
         - Titulo: "{titulo_pdf_limpo}"
         - Solucao Pratica: "{solucao_pdf_limpo}"
-        - Contexto: {resumo_pdf[:300]}
+        - Contexto Completo e Passos Reais:
+{resumo_pdf}
 
         {evitar_repeticao_leads}
 
@@ -1174,17 +1172,17 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         Apresente as consequencias reais ou o custo invisivel de manter esse comportamento.
 
         SLIDE 4 - QUEBRA DE PERCEPCAO (MAXIMO 10 a 12 palavras):
-        Mostre que a causa real do problema e diferente daquela que o leitor imagina.
+        Mostre por que tentar resolver na forca de vontade falha e introduza o mecanismo real do guia.
 
-        SLIDE 5 - INSIGHT (MAXIMO 8 a 11 palavras):
-        Entregue um principio de sabedoria pratica e concreto que responda a quebra do slide 4.
+        SLIDE 5 - PARTE REAL DO METODO (MAXIMO 10 a 12 palavras):
+        ENTREGUE AQUI um dos PASSOS REAIS listados em "PASSOS REAIS DO MÉTODO" acima, de forma pratica e aplicavel hoje (nao use frase filosofica vaga).
 
-        SLIDE 6 - PONTE PARA O MATERIAL (MAXIMO 10 a 12 palavras):
-        Introduza o material da semana "{titulo_pdf_limpo}" como a continuacao natural do raciocinio.
+        SLIDE 6 - PONTE VISUAL PARA O GUIA (MAXIMO 10 a 12 palavras):
+        Apresente o guia "{titulo_pdf_limpo}" como um mapa visual rapido de 1 pagina para aplicar o metodo completo (NAO use as palavras "e-book" ou "livro").
 
         SLIDE 7 - CTA DIRETAMENTE CONECTADO (MAXIMO 10 a 12 palavras):
         Chamada de acao para Direct usando a palavra-chave: '{cta_do_dia}' (sempre em aspas simples).
-        O CTA deve ser: "Se quer o mapa completo, comente '{cta_do_dia}'" ou equivalente.
+        O CTA deve ser: "Quer o mapa visual completo? Comente '{cta_do_dia}'" ou equivalente.
 
         ===================================================
         REGRAS ABSOLUTAS:
@@ -1197,8 +1195,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         As demais complementam o mesmo universo visual: {pilar_descricao}.
 
         LEGENDA (3 a 4 linhas):
-        - Fale de forma proxima e madura sobre o beneficio do material.
-        - Termine adaptando ao tema da mensagem: "Se você curtiu, comenta '{cta_do_dia}' — toda semana um novo e-book para [beneficio ligado ao post, ex: blindar sua mente / seu crescimento / sua disciplina]."
+        - Fale de forma proxima e pratica sobre o passo mostrado no video e o beneficio do guia visual.
+        - Termine adaptando ao tema da mensagem: "Quer o mapa visual completo da semana? Comenta '{cta_do_dia}' que eu te envio no Direct."
         - NAO inclua hashtags.
 
         Responda APENAS em formato JSON valido:

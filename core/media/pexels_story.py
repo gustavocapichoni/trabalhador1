@@ -1169,6 +1169,34 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
 
 
 
+            # Pré-carrega o preview da Página 2 (Bento Grid) do PDF para exibir no final de reels_leads / story_tarde
+            preview_pdf_card = None
+            if is_reels_leads or is_story_tarde:
+                caminho_p2_png = os.path.join("gerador_pdf", "output", "pagina2_atual.png")
+                if os.path.exists(caminho_p2_png):
+                    try:
+                        p2_raw = Image.open(caminho_p2_png).convert("RGBA")
+                        max_h_card = max(180, int(clip.h * 0.28))
+                        max_w_card = max(140, int(clip.w * 0.62))
+                        escala_card = min(max_w_card / p2_raw.width, max_h_card / p2_raw.height)
+                        nw = max(1, int(p2_raw.width * escala_card))
+                        nh = max(1, int(p2_raw.height * escala_card))
+                        p2_res = p2_raw.resize((nw, nh), Image.Resampling.LANCZOS)
+
+                        # Cantos arredondados + borda dourada discreta
+                        raio = max(12, int(min(nw, nh) * 0.04))
+                        mascara = Image.new("L", (nw, nh), 0)
+                        ImageDraw.Draw(mascara).rounded_rectangle([(0, 0), (nw - 1, nh - 1)], radius=raio, fill=255)
+                        card = Image.new("RGBA", (nw, nh), (0, 0, 0, 0))
+                        card.paste(p2_res, (0, 0), mascara)
+                        ImageDraw.Draw(card).rounded_rectangle(
+                            [(1, 1), (nw - 2, nh - 2)], radius=raio, outline=(212, 175, 55, 220), width=max(2, int(3 * fator_escala))
+                        )
+                        preview_pdf_card = card
+                        logger.info(f"🖼️ Preview da Página 2 do PDF carregado ({nw}x{nh}) para exibição no funil.")
+                    except Exception as e_card:
+                        logger.warning(f"⚠️ Erro ao preparar preview da Página 2: {e_card}")
+
             def _desenhar_elementos_marca(frame_array, fator_escala=1.0, is_cta=False, t_slide=0.0, idx_slide_atual=0):
                 """
                 Desenha a marca d'água permanente no rodapé do frame (foto_perfil.png).
@@ -1193,6 +1221,13 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
                     except Exception as e:
                         logger.warning(f"⚠️ Erro ao colar imagem '{path_img}': {e}")
                         return False
+
+                # ── Preview da Página 2 (Bento Grid) nos últimos slides de reels_leads / story_tarde ──
+                if preview_pdf_card is not None and idx_slide_atual in (idx_cta - 1, idx_cta):
+                    cw, ch = preview_pdf_card.size
+                    x_card = (w - cw) // 2
+                    y_card = int(h * 0.075)
+                    img.paste(preview_pdf_card, (x_card, y_card), preview_pdf_card)
 
                 # ── Marca d'água permanente (foto_perfil.png em todos os slides) ──
                 path_logo_rodape = os.path.join(logo_dir, "foto_perfil.png")

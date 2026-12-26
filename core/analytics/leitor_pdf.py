@@ -31,22 +31,27 @@ def ler_resumo_ultimo_pdf():
                 if "paragrafos" in cap and len(cap["paragrafos"]) > 1:
                     dor_principal += cap["paragrafos"][1] + " "
                 
-        # Puxa o resumo do método/solução (Plano de Ação)
+        # Puxa o resumo do método/solução (Plano de Ação) COM títulos e descrições práticas
         plano = dados.get("plano_acao", {})
         solucao = plano.get("subtitulo", "")
-        if "passos" in plano and len(plano["passos"]) > 0:
-            solucao += " | Passos principais: " + ", ".join([p.get("titulo", "") for p in plano["passos"][:3]])
-        
-        resumo = f"TÍTULO DO PDF: {titulo}\n"
+        passos_detalhados = []
+        for p in plano.get("passos", [])[:3]:
+            t_passo = p.get("titulo", "").strip()
+            d_passo = p.get("descricao", "").strip()[:140]
+            if t_passo:
+                passos_detalhados.append(f"{t_passo}: {d_passo}" if d_passo else t_passo)
+
+        resumo = f"TÍTULO DO GUIA: {titulo}\n"
         resumo += f"SUBTÍTULO: {subtitulo}\n"
-        
-        if dor_principal:
-            # Limita o tamanho para não estourar muito o prompt
-            dor_str = dor_principal.strip()[:600]
-            resumo += f"DOR/PROBLEMA ABORDADO NO PDF: {dor_str}...\n"
-            
+
         if solucao:
-            resumo += f"SOLUÇÃO/MÉTODO DO PDF: {solucao}\n"
+            resumo += f"MÉTODO PRÁTICO DO GUIA: {solucao}\n"
+        if passos_detalhados:
+            resumo += "PASSOS REAIS DO MÉTODO:\n- " + "\n- ".join(passos_detalhados) + "\n"
+
+        if dor_principal:
+            dor_str = dor_principal.strip()[:300]
+            resumo += f"DOR ABORDADA: {dor_str}...\n"
             
         logger.info(f"📄 Resumo do último PDF carregado com sucesso: '{titulo}'")
         return resumo

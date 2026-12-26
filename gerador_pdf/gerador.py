@@ -217,6 +217,19 @@ def main():
     caminho_pdf = os.path.join(PASTA_SAIDA, nome_arquivo)
     gerar_pdf(caminho_pdf, conteudo=conteudo)
 
+    # Exporta a Página 2 (Bento Grid visual) como PNG para uso automático nos Reels e Stories
+    caminho_png_p2 = os.path.join(PASTA_SAIDA, "pagina2_atual.png")
+    try:
+        import fitz  # PyMuPDF
+        doc_pdf = fitz.open(caminho_pdf)
+        if len(doc_pdf) >= 2:
+            pix = doc_pdf[1].get_pixmap(dpi=180)
+            pix.save(caminho_png_p2)
+            print(f"   🖼️  Preview da Página 2 salvo em: {caminho_png_p2}")
+        doc_pdf.close()
+    except Exception as e_png:
+        print(f"   ⚠️  Não foi possível exportar PNG da Página 2 (não crítico): {e_png}")
+
     if DRY_RUN:
         print("\n⚠️  DRY-RUN: Pulando upload para Firebase.")
         print(f"\n✅ PDF gerado localmente: {caminho_pdf}")
