@@ -59,6 +59,49 @@ def _publicar_com_retry(url_publish, payload_publish, descricao="mídia", max_te
     raise Exception(f"❌ Falha ao publicar {descricao} após {max_tentativas} tentativas. Última resposta: {res_json}")
 
 
+def _criar_container_video_resumivel(caminho_arquivo, extra_payload, account_id=None, access_token=None):
+    """
+    Upload resumível oficial da Meta Graph API (rupload.facebook.com).
+    Envia o MP4 direto para os servidores do Instagram sem depender de sites terceiros.
+    """
+    acc = account_id or IG_ACCOUNT_ID
+    token = access_token or extra_payload.get("access_token") or IG_ACCESS_TOKEN
+    url_container = f"https://graph.facebook.com/v19.0/{acc}/media"
+
+    payload = extra_payload.copy()
+    payload["upload_type"] = "resumable"
+    payload.pop("video_url", None)
+
+    logger.info("📡 [Upload Oficial Meta] Iniciando sessão resumível na Graph API...")
+    res_init = requests.post(url_container, data=payload, timeout=30)
+    res_json = res_init.json()
+    if "id" not in res_json:
+        raise Exception(f"Falha ao iniciar upload resumível: {res_json}")
+
+    container_id = res_json["id"]
+    upload_uri = res_json.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v19.0/{container_id}"
+    file_size = os.path.getsize(caminho_arquivo)
+
+    logger.info(f"📤 [Upload Oficial Meta] Enviando {file_size / (1024 * 1024):.1f}MB direto para {upload_uri}...")
+    headers = {
+        "Authorization": f"OAuth {token}",
+        "offset": "0",
+        "file_size": str(file_size),
+    }
+    with open(caminho_arquivo, "rb") as f:
+        res_up = requests.post(upload_uri, headers=headers, data=f, timeout=300)
+
+    if res_up.status_code not in (200, 201):
+        raise Exception(f"Falha no envio binário para rupload (HTTP {res_up.status_code}): {res_up.text[:250]}")
+
+    up_json = res_up.json()
+    if not up_json.get("success", True):
+        raise Exception(f"rupload recusou o arquivo: {up_json}")
+
+    logger.success(f"✅ [Upload Oficial Meta] Vídeo enviado direto para o Instagram! Container: {container_id}")
+    return container_id
+
+
 def _criar_container_com_retry(caminho_arquivo, extra_payload, url_key='image_url', account_id=None):
     """
     Tenta criar um container no Instagram utilizando as URLs geradas pelos serviços disponíveis.
@@ -194,9 +237,17 @@ def postar_no_instagram(tipo, midia, legenda, dry_run=False, access_token=None, 
             logger.info(f"📤 Publicando story {idx+1}/{len(midias)}...")
 
             payload = {'media_type': 'STORIES', 'access_token': IG_ACCESS_TOKEN_LOCAL}
-            url_key = 'video_url' if caminho_story.lower().endswith('.mp4') else 'image_url'
+            eh_video = caminho_story.lower().endswith('.mp4')
+            url_key = 'video_url' if eh_video else 'image_url'
 
-            creation_id = _criar_container_com_retry(caminho_story, payload, url_key=url_key, account_id=IG_ACCOUNT_ID_LOCAL)
+            if eh_video:
+                try:
+                    creation_id = _criar_container_video_resumivel(caminho_story, payload, account_id=IG_ACCOUNT_ID_LOCAL, access_token=IG_ACCESS_TOKEN_LOCAL)
+                except Exception as e_res:
+                    logger.warning(f"⚠️ Upload resumível falhou no Story ({e_res}). Tentando uploaders temporários...")
+                    creation_id = _criar_container_com_retry(caminho_story, payload, url_key=url_key, account_id=IG_ACCOUNT_ID_LOCAL)
+            else:
+                creation_id = _criar_container_com_retry(caminho_story, payload, url_key=url_key, account_id=IG_ACCOUNT_ID_LOCAL)
             logger.info(f"✅ Container story {idx+1} criado! ID: {creation_id}. Aguardando processamento...")
 
             # Aguarda o Instagram processar o vídeo antes de publicar
@@ -287,7 +338,11 @@ def postar_no_instagram(tipo, midia, legenda, dry_run=False, access_token=None, 
             'thumb_offset': '2000', 'access_token': IG_ACCESS_TOKEN_LOCAL
         }
         
-        reels_id = _criar_container_com_retry(midia, payload, url_key='video_url', account_id=IG_ACCOUNT_ID_LOCAL)
+        try:
+            reels_id = _criar_container_video_resumivel(midia, payload, account_id=IG_ACCOUNT_ID_LOCAL, access_token=IG_ACCESS_TOKEN_LOCAL)
+        except Exception as e_res:
+            logger.warning(f"⚠️ Upload resumível falhou no Reels ({e_res}). Tentando uploaders temporários...")
+            reels_id = _criar_container_com_retry(midia, payload, url_key='video_url', account_id=IG_ACCOUNT_ID_LOCAL)
         logger.info(f"✅ Container Reels criado! ID: {reels_id}")
         aguardar_processamento_container(reels_id, max_tentativas=25, access_token=IG_ACCESS_TOKEN_LOCAL)
 
