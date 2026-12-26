@@ -87,6 +87,7 @@ def _criar_container_video_resumivel(caminho_arquivo, extra_payload, account_id=
         "Authorization": f"OAuth {token}",
         "offset": "0",
         "file_size": str(file_size),
+        "Content-Type": "application/octet-stream",
     }
     with open(caminho_arquivo, "rb") as f:
         res_up = requests.post(upload_uri, headers=headers, data=f, timeout=300)

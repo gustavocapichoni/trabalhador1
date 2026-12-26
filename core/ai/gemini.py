@@ -300,8 +300,8 @@ def _pos_processar_dados(dados, tipo, tema_escolhido, detalhes_tema, gancho_cate
                     slides_normalizados.append(s_norm)
                     continue
                 palavras = s_norm.replace("\n", " ").split()
-                if len(palavras) > 10:
-                    logger.warning(f"⚠️ [IA] Slide do reels_leads com {len(palavras)} palavras. AVISO: Ultrapassou o limite de 10 palavras.")
+                if len(palavras) > 12:
+                    logger.warning(f"⚠️ [IA] Slide do reels_leads com {len(palavras)} palavras. AVISO: Ultrapassou o limite de 12 palavras.")
                 slides_normalizados.append(s_norm)
             dados["slides"] = slides_normalizados
 

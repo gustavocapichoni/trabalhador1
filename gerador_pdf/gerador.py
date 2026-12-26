@@ -220,8 +220,8 @@ def main():
     # Exporta a Página 2 (Bento Grid visual) como PNG para uso automático nos Reels e Stories
     caminho_png_p2 = os.path.join(PASTA_SAIDA, "pagina2_atual.png")
     try:
-        import fitz  # PyMuPDF
-        doc_pdf = fitz.open(caminho_pdf)
+        import pymupdf
+        doc_pdf = pymupdf.open(caminho_pdf)
         if len(doc_pdf) >= 2:
             pix = doc_pdf[1].get_pixmap(dpi=180)
             pix.save(caminho_png_p2)

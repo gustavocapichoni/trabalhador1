@@ -39,6 +39,12 @@ def fazer_upload_pdf(caminho_local: str, titulo_pdf: str) -> str:
     caminho_destino = os.path.join(REPOSITORIO_PDFS, nome_no_git)
     shutil.copy2(caminho_local, caminho_destino)
 
+    # Copia também o preview da Página 2 (se existir) para o repositório de PDFs
+    caminho_p2_local = os.path.join(os.path.dirname(caminho_local), "pagina2_atual.png")
+    tem_p2 = os.path.exists(caminho_p2_local)
+    if tem_p2:
+        shutil.copy2(caminho_p2_local, os.path.join(REPOSITORIO_PDFS, "pagina2_atual.png"))
+
     print(f"🐙 [Uploader] Subindo para o GitHub (gustavo_8k)...")
     
     try:
@@ -46,6 +52,8 @@ def fazer_upload_pdf(caminho_local: str, titulo_pdf: str) -> str:
         subprocess.run(["git", "config", "--local", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=REPOSITORIO_PDFS, check=True)
         subprocess.run(["git", "config", "--local", "user.name", "github-actions[bot]"], cwd=REPOSITORIO_PDFS, check=True)
         subprocess.run(["git", "add", "-f", nome_no_git], cwd=REPOSITORIO_PDFS, check=True)
+        if tem_p2:
+            subprocess.run(["git", "add", "-f", "pagina2_atual.png"], cwd=REPOSITORIO_PDFS, check=True)
         subprocess.run(["git", "commit", "-m", f"Adiciona PDF da semana {semana_str}: {titulo_pdf}"], cwd=REPOSITORIO_PDFS, check=True)
         # Tenta criar a branch main e dar push (importante se for repositório vazio)
         subprocess.run(["git", "branch", "-M", "main"], cwd=REPOSITORIO_PDFS, check=False)

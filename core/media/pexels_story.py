@@ -288,7 +288,7 @@ def _desenhar_linha_sem_keyword(mask_draw, linha, x_linha, y_linha, fonte_cta, f
         cur_x += pw + espaco_w
 
 
-def _adicionar_texto_cta(frame_array, texto, fonte_cta, chars_to_show=None, fade_alpha=1.0, deslocamento_y=0, paleta_override=None, cor_keyword=None):
+def _adicionar_texto_cta(frame_array, texto, fonte_cta, chars_to_show=None, fade_alpha=1.0, deslocamento_y=0, paleta_override=None, cor_keyword=None, mostrar_ebook_fallback=True):
     """Desenha o CTA final. Se paleta_override for fornecida (Reels Leads / Story Tarde), aplica degradê colorido nas letras.
     Caso contrário, usa o comportamento padrão: texto em branco com destaque na palavra-chave."""
     import re as _re
@@ -481,26 +481,27 @@ def _adicionar_texto_cta(frame_array, texto, fonte_cta, chars_to_show=None, fade
 
             img = Image.alpha_composite(img.convert("RGBA"), sabedoria_layer).convert("RGB")
 
-        import os
-        ebook_path = os.path.join("biblioteca_local", "logo", "ebook.png")
-        if os.path.exists(ebook_path):
-            try:
-                ebook_img = Image.open(ebook_path).convert("RGBA")
-                target_w = int(w * 0.30)
-                aspect_ratio = ebook_img.height / ebook_img.width
-                target_h = int(target_w * aspect_ratio)
-                ebook_img = ebook_img.resize((target_w, target_h), Image.Resampling.LANCZOS)
-                if fade_alpha < 1.0:
-                    alpha = ebook_img.split()[3]
-                    alpha = alpha.point(lambda p: int(p * fade_alpha))
-                    ebook_img.putalpha(alpha)
-                x_ebook = (w - target_w) // 2
-                y_ebook = int(h * 0.05)  # Topo do frame, 5% de margem
-                img_rgba = img.convert("RGBA")
-                img_rgba.paste(ebook_img, (x_ebook, y_ebook), ebook_img)
-                img = img_rgba.convert("RGB")
-            except Exception as e:
-                print(f"⚠️ Erro ao colar ebook.png: {e}")
+        if mostrar_ebook_fallback:
+            import os
+            ebook_path = os.path.join("biblioteca_local", "logo", "ebook.png")
+            if os.path.exists(ebook_path):
+                try:
+                    ebook_img = Image.open(ebook_path).convert("RGBA")
+                    target_w = int(w * 0.30)
+                    aspect_ratio = ebook_img.height / ebook_img.width
+                    target_h = int(target_w * aspect_ratio)
+                    ebook_img = ebook_img.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                    if fade_alpha < 1.0:
+                        alpha = ebook_img.split()[3]
+                        alpha = alpha.point(lambda p: int(p * fade_alpha))
+                        ebook_img.putalpha(alpha)
+                    x_ebook = (w - target_w) // 2
+                    y_ebook = int(h * 0.05)  # Topo do frame, 5% de margem
+                    img_rgba = img.convert("RGBA")
+                    img_rgba.paste(ebook_img, (x_ebook, y_ebook), ebook_img)
+                    img = img_rgba.convert("RGB")
+                except Exception as e:
+                    print(f"⚠️ Erro ao colar ebook.png: {e}")
 
         return np.array(img)
 
@@ -563,26 +564,27 @@ def _adicionar_texto_cta(frame_array, texto, fonte_cta, chars_to_show=None, fade
     # Sem escurecimento extra — o overlay da marca já cobre o vídeo inteiro
     img = Image.alpha_composite(img.convert("RGBA"), txt_layer).convert("RGB")
 
-    import os
-    ebook_path = os.path.join("biblioteca_local", "logo", "ebook.png")
-    if os.path.exists(ebook_path):
-        try:
-            ebook_img = Image.open(ebook_path).convert("RGBA")
-            target_w = int(w * 0.30)
-            aspect_ratio = ebook_img.height / ebook_img.width
-            target_h = int(target_w * aspect_ratio)
-            ebook_img = ebook_img.resize((target_w, target_h), Image.Resampling.LANCZOS)
-            if fade_alpha < 1.0:
-                alpha = ebook_img.split()[3]
-                alpha = alpha.point(lambda p: int(p * fade_alpha))
-                ebook_img.putalpha(alpha)
-            x_ebook = (w - target_w) // 2
-            y_ebook = int(h * 0.05)  # Topo do frame, 5% de margem
-            img_rgba = img.convert("RGBA")
-            img_rgba.paste(ebook_img, (x_ebook, y_ebook), ebook_img)
-            img = img_rgba.convert("RGB")
-        except Exception as e:
-            print(f"⚠️ Erro ao colar ebook.png: {e}")
+    if mostrar_ebook_fallback:
+        import os
+        ebook_path = os.path.join("biblioteca_local", "logo", "ebook.png")
+        if os.path.exists(ebook_path):
+            try:
+                ebook_img = Image.open(ebook_path).convert("RGBA")
+                target_w = int(w * 0.30)
+                aspect_ratio = ebook_img.height / ebook_img.width
+                target_h = int(target_w * aspect_ratio)
+                ebook_img = ebook_img.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                if fade_alpha < 1.0:
+                    alpha = ebook_img.split()[3]
+                    alpha = alpha.point(lambda p: int(p * fade_alpha))
+                    ebook_img.putalpha(alpha)
+                x_ebook = (w - target_w) // 2
+                y_ebook = int(h * 0.05)  # Topo do frame, 5% de margem
+                img_rgba = img.convert("RGBA")
+                img_rgba.paste(ebook_img, (x_ebook, y_ebook), ebook_img)
+                img = img_rgba.convert("RGB")
+            except Exception as e:
+                print(f"⚠️ Erro ao colar ebook.png: {e}")
 
     return np.array(img)
 
@@ -704,7 +706,7 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
         queries_higienizadas.append(q_clean)
     queries_lista = queries_higienizadas
 
-    logger.info(f"🎥 Buscando vídeos com {len(queries_lista)} quer{'y' if len(queries_lista)==1 else 'ies'} de Solidão Urbana Noturna: {queries_lista}")
+    logger.info(f"🎥 Buscando vídeos de Relacionamentos com {len(queries_lista)} quer{'y' if len(queries_lista)==1 else 'ies'}: {queries_lista}")
 
     slides = list(slides)
 
@@ -772,7 +774,7 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
             _path_cta_do_dia = _ctas_disponiveis[_idx_cta_dia % len(_ctas_disponiveis)]
             logger.info(f"🎯 [CTA DO DIA] Índice {_idx_cta_dia} → {os.path.basename(_path_cta_do_dia)} (dia: {_hoje})")
         else:
-            logger.warning("⚠️ Nenhum arquivo cta0X.png encontrado em biblioteca_local/logo. Usando marca d'água padrão.")
+            logger.debug("Nenhum arquivo cta0X.png encontrado em biblioteca_local/logo. Usando marca d'água padrão.")
 
     # Define quantos vídeos baixar de forma adaptativa:
     # Para reels_leads: 3 slides rápidos de ~4s a 5s cada = ~12s a 15s no máximo
@@ -949,14 +951,7 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
         if len(temp_vids) >= num_videos_necessarios:
             break
         q_encoded = urllib.parse.quote(q)
-        if _usar_pixabay_primeiro:
-            _buscar_pixabay(q_encoded)
-            if len(temp_vids) < num_videos_necessarios:
-                _buscar_pexels(q_encoded)
-        else:
-            _buscar_pexels(q_encoded)
-            if len(temp_vids) < num_videos_necessarios:
-                _buscar_pixabay(q_encoded)
+        _buscar_pexels(q_encoded)
 
 
 
@@ -1200,8 +1195,23 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
             # Pré-carrega o preview da Página 2 (Bento Grid) do PDF para exibir no final de reels_leads / story_tarde
             preview_pdf_card = None
             if is_reels_leads or is_story_tarde:
-                caminho_p2_png = os.path.join("gerador_pdf", "output", "pagina2_atual.png")
-                if os.path.exists(caminho_p2_png):
+                candidatos_p2 = [
+                    os.path.join("gerador_pdf", "repositorio_pdfs", "pagina2_atual.png"),
+                    os.path.join("gerador_pdf", "output", "pagina2_atual.png"),
+                ]
+                caminho_p2_png = next((p for p in candidatos_p2 if os.path.exists(p)), None)
+                if not caminho_p2_png:
+                    try:
+                        url_p2 = "https://raw.githubusercontent.com/gustavocapichoni/gustavo_8k/main/pagina2_atual.png"
+                        r_p2 = requests.get(url_p2, timeout=15)
+                        if r_p2.status_code == 200 and len(r_p2.content) > 1000:
+                            os.makedirs(os.path.join("gerador_pdf", "output"), exist_ok=True)
+                            caminho_p2_png = os.path.join("gerador_pdf", "output", "pagina2_atual.png")
+                            with open(caminho_p2_png, "wb") as fp2:
+                                fp2.write(r_p2.content)
+                    except Exception:
+                        pass
+                if caminho_p2_png and os.path.exists(caminho_p2_png):
                     try:
                         p2_raw = Image.open(caminho_p2_png).convert("RGBA")
                         max_h_card = max(180, int(clip.h * 0.28))
@@ -1341,7 +1351,8 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
                     frame = _adicionar_texto_cta(
                         frame, texto_cta_norm, fonte_cta,
                         chars_to_show=chars_to_show, fade_alpha=fade_alpha, deslocamento_y=deslocamento_y,
-                        paleta_override=paleta_cta, cor_keyword=cor_kw
+                        paleta_override=paleta_cta, cor_keyword=cor_kw,
+                        mostrar_ebook_fallback=(preview_pdf_card is None)
                     )
                 elif idx == idx_cta:
                     # Pexels Story e Conquistador: Mantém o degradê da marca até o último frame do vídeo
