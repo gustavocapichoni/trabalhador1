@@ -22,7 +22,8 @@ load_dotenv(os.path.join(BOT_PATH, ".env"))
 
 
 PROMPT_TEMPLATE = """
-Você é um estrategista de conteúdo e escritor da marca "@codigo.da.sabedoria". Sua especialidade é escrever masterclasses em formato de e-book focadas em "SABEDORIA EM AÇÃO" e "Sabedoria que Transforma Destinos".
+Você é um estrategista de conteúdo e especialista em dinâmica humana da marca "@codigodasabedoria.8".
+Seu foco exclusivo é **RELACIONAMENTOS HUMANOS** em 3 campos: **Casais**, **Família** e **Amigos** (sem tom religioso — foco em psicologia prática, comunicação, limites, leitura de sinais e sabedoria relacional).
 
 Sua missão é entregar um e-book de AÇÃO DIRETA, preparando o leitor para um plano prático, consistente e transformador.
 
@@ -69,7 +70,7 @@ REGRAS DE FORMATAÇÃO DE TEXTO E JSON:
 - Use apenas texto simples, pontos e vírgulas.
 - É PROIBIDO usar emojis, caracteres especiais, aspas redondas ou travessões longos. Use apenas aspas duplas retas (") e hífens simples (-).
 - CRÍTICO: NUNCA use quebras de linha literais (Enter) dentro dos textos do JSON. Escreva tudo na mesma linha contínua.
-- REGRA DE IMAGENS: Para a capa, cada capítulo e o plano de ação, crie um "prompt_imagem". Deve ser um descritivo em INGLÊS focado em fotografia hiper-realista, escura, cinematográfica.
+- REGRA DE IMAGENS: Para a capa, cada capítulo e o plano de ação, crie um "prompt_imagem". Deve ser um descritivo em INGLÊS focado em fotografia cinematográfica de RELACIONAMENTOS HUMANOS (casais conversando, família à mesa, amigos em diálogo, mãos dadas, clima íntimo e noturno/quente). NUNCA gere imagens de espadas, escritórios vazios ou solidão.
 
 ESTRUTURA OBRIGATÓRIA EM JSON (TUDO 100% DINÂMICO):
 
@@ -77,7 +78,7 @@ ESTRUTURA OBRIGATÓRIA EM JSON (TUDO 100% DINÂMICO):
   "frase_topo_capa": "Uma frase inspiradora e impactante em no máximo 10 palavras para o topo da capa (Ex: A SABEDORIA QUE CONSTRÓI DESTINOS INABALÁVEIS)",
   "titulo_pdf": "Título magnético, moderno e autêntico sem usar clichês",
   "subtitulo_pdf": "Subtítulo direto e elegante de benefício prático",
-  "prompt_imagem_capa": "Cinematic dark moody photography of a glowing hourglass in the dark, 8k",
+  "prompt_imagem_capa": "Cinematic moody warm photography of a couple having an intimate deep conversation at a dimly lit table, 8k",
   "capa_cards": [
     {{"titulo": "Crie um título curto e inédito para o card de diagnóstico", "texto": "Escreva aqui o diagnóstico da dor {dor_central} em até 30 palavras — direto e incisivo.", "pergunta_destaque": "Crie uma pergunta que cutuca a ferida do leitor em no máximo 10 palavras."}},
     {{"titulo": "Crie um título curto e inédito para o card do método", "texto": "Descreva o método ou benefício central do livro {livro_base} em até 20 palavras."}},
@@ -88,7 +89,7 @@ ESTRUTURA OBRIGATÓRIA EM JSON (TUDO 100% DINÂMICO):
     {{
       "numero": 1,
       "titulo": "Título inédito dinâmico para o Diagnóstico",
-      "prompt_imagem": "Cinematic moody dark photography of a tired man looking at a mirror, 8k",
+      "prompt_imagem": "Cinematic moody photography of two people sitting apart in quiet tension inside a warm living room at night, 8k",
       "paragrafos": [
         "Parágrafo 1 — EMOÇÃO: Toque na dor {dor_central}. Mostre o custo invisível da rotina automática e da falta de clareza mental.",
         "Parágrafo 2 — HISTÓRIA: Conte um breve fato, estudo ou metáfora inspirada no livro {livro_base} sobre alguém que rompeu a inércia.",
@@ -98,7 +99,7 @@ ESTRUTURA OBRIGATÓRIA EM JSON (TUDO 100% DINÂMICO):
     {{
       "numero": 2,
       "titulo": "Título inédito dinâmico para o Controle ou Perspectiva",
-      "prompt_imagem": "Cinematic dark moody photography of a glowing book and a sharp sword, 8k",
+      "prompt_imagem": "Cinematic warm moody photography of two friends talking seriously over coffee at a quiet evening cafe, 8k",
       "paragrafos": [
         "Parágrafo 1 — EMOÇÃO: A dificuldade de manter o foco e o cérebro que prefere o sofrimento conhecido à mudança.",
         "Parágrafo 2 — HISTÓRIA: Metáfora ou exemplo prático do livro {livro_base} sobre o controle dos próprios impulsos.",
@@ -108,7 +109,7 @@ ESTRUTURA OBRIGATÓRIA EM JSON (TUDO 100% DINÂMICO):
     {{
       "numero": 3,
       "titulo": "Título inédito dinâmico para Ação e Planejamento",
-      "prompt_imagem": "Cinematic dark moody photography of a compass guiding the way in a storm, 8k",
+      "prompt_imagem": "Cinematic warm photography of a family gathered together talking and smiling around a dinner table at night, 8k",
       "paragrafos": [
         "Parágrafo 1 — EMOÇÃO: O sentimento de trabalhar exausto sem nunca sentir que está chegando a algum lugar.",
         "Parágrafo 2 — HISTÓRIA: Um insight poderoso do livro {livro_base} sobre planejamento, antecipação e escolha de metas reais.",

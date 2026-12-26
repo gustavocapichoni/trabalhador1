@@ -593,7 +593,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
     elif tipo == "story_manha":
         prompt = f"""
         Você cria uma sequência de Stories matinais práticos e diretos para a audiência do @codigodasabedoria.8.
-        Sua missão é entregar UMA REGRA DE EXECUÇÃO MATINAL: zero frase feita, zero poesia abstrata, foco total em ação imediata hoje.
+        NICHO EXCLUSIVO: Relacionamentos humanos (Casais, Família e Amigos) — psicologia prática, comunicação e limites (sem tom religioso).
+        Sua missão é entregar UMA REGRA PRÁTICA DE RELACIONAMENTO: zero frase feita, zero poesia abstrata, foco total em atitude aplicável hoje com quem convive com você.
         Estilo obrigatório para esta sequência: {estilo_escolhido}
 
         CONTEXTO DO DIA (use como bússola prática — não copie literalmente):
@@ -783,7 +784,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         """
     elif tipo in ["reels", "reels_noite"]:
         prompt = f"""
-        Você é o mentor de sabedoria prática e alta retenção do perfil @codigodasabedoria.8.
+        Você é o mentor de sabedoria prática em Relacionamentos (Casais, Família e Amigos) do perfil @codigodasabedoria.8.
+        FOCO EXCLUSIVO: Dinâmica humana, limites, comunicação, leitura de sinais e respeito nas relações (sem tom religioso e sem papo de produtividade genérica).
         Sua missão é criar uma CENA ÚNICA DE ALTÍSSIMO IMPACTO para Reels/Shorts, que quebra o scroll nos primeiros 3 segundos.
 
         TEMA CENTRAL OBRIGATÓRIO DE HOJE:
@@ -840,27 +842,13 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         Declara quem é — com densidade, coerência e autenticidade de quem viveu o que diz.
         {evitar_repeticao_msg}
 
-        ===== PERSONA OBRIGATÓRIA: O CONQUISTADOR =====
-        Esta é a essência que deve atravessar cada palavra:
-
-        Fe profunda — nao como performance religiosa, mas como ancora interior e convicção de que ha proposito em tudo.
-        Foco inabalavel — quem sabe para onde vai, nao se distrai com o que nao constroi.
-        Iluminação — a busca continua por enxergar alem do obvio, do superficial e do imediato.
-        Sabedoria — nao acumulo de informação, mas discernimento conquistado com experiencia e silencio.
-        Espirito aventureiro — o conforto nunca foi o objetivo. A vida foi feita para ser vivida com ousadia.
-        Batalhador — nao ha vitoria sem construção. Nao ha construção sem disciplina silenciosa e diaria.
-        Sonhador — quem para de sonhar começa a encolher. O sonho e o combustivel da ação.
-        Amante da liberdade — liberdade real nao e ausencia de responsabilidade, e fidelidade aos proprios valores.
-        Valores familiares — familia e o fundamento. O que se conquista tem que ter raiz e legado.
-        Amoroso — força e afeto nao se contradizem. O homem que ama com profundidade e o que mais cresce.
-        Pensador — antes de agir, reflete. Antes de falar, pensa. A lentidao do raciocinio e virtude.
-        Criador — a existencia pede que se construa algo com as maos, com a mente, com a alma.
-        Conquistador — nao de pessoas, mas de versoes cada vez mais elevadas de si mesmo.
-        Culto e estudioso — o livro, o silencio e a observação sao os melhores professores.
-        Curioso — quem para de perguntar para de crescer.
-        Criterioso — nao aceita tudo. Filtra com inteligencia. Escolhe com principio.
-        Pontual e afetivo — respeito pelo tempo alheio e presença genuina nas relações.
-        Visionario — enxerga o que ainda nao existe, mas que pode ser construido.
+        ===== PERSONA OBRIGATÓRIA: O MENTOR DE VÍNCULOS E MATURIDADE =====
+        Esta é a essência que deve atravessar cada palavra (foco em Casais, Família e Amigos — sem tom religioso):
+        - Lealdade e presença — estar presente de verdade quando quem você ama precisa, sem promessas vazias.
+        - Limites firmes — saber dizer não com respeito e não aceitar desrespeito disfarçado de intimidade.
+        - Comunicação madura — falar a verdade com calma, ouvir sem atacar e resolver conflitos sem orgulho.
+        - Filtro de relações — reconhecer quem é amigo de verdade na crise e quem só aparece por conveniência.
+        - Proteção do lar — construir um ambiente de paz, admiração e respeito dentro de casa.
         ================================================
 
         CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES que seja um MANIFESTO DE IDENTIDADE.
@@ -890,16 +878,16 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         - "Minha liberdade e fidelidade aos meus valores."
 
         UNIVERSO VISUAL OBRIGATÓRIO:
-        Queries em inglês evocando atmosfera limpa, serena e cinematográfica: montanhas com neblina, chuva, tempestade à noite, estradas vazias ou horizonte urbano noturno limpo.
-        PROIBIDO: cenas de estádio de futebol, lutas, festas com bebidas, trânsito caótico ou textos/placas chamativas.
-        (ex: misty mountain forest moody dark cinematic 4k, lightning storm dark sky atmospheric 4k, empty highway night rain reflections cinematic 4k)
+        Queries em inglês de RELACIONAMENTOS HUMANOS em estética noturna/quente e cinematográfica: casal conversando de perto, mãos dadas, amigos em diálogo no café à noite, família à mesa em luz quente.
+        PROIBIDO: cenas de estádio de futebol, lutas, festas com bebidas, trânsito caótico, pessoas sozinhas isoladas ou paisagens vazias sem contexto humano.
+        (ex: couple talking intimate warm night lighting cinematic 4k, two friends deep conversation evening cafe moody 4k, couple holding hands walking night city warm lights 4k)
 
         Responda APENAS em formato JSON valido assim (EXATAMENTE 3 SLIDES):
         {{
           "pexels_queries": [
-            "misty mountain forest moody dark cinematic 4k",
-            "foggy pine forest atmospheric nature 4k",
-            "lightning storm dark sky atmospheric 4k"
+            "couple talking intimate warm night lighting cinematic 4k",
+            "two friends deep conversation evening cafe moody 4k",
+            "couple holding hands walking night city warm lights 4k"
           ],
           "slides": [
             "Texto do Slide 1 (Declaracao curta - 5 a 8 palavras)",
@@ -1039,32 +1027,32 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         # Palavra-chave oficial única do SendPulse para disparar o e-book no Direct
         cta_do_dia = "SABEDORIA"
 
-        # ── Rotação sequencial de pilares visuais de foco, execução e sobriedade ──
+        # ── Rotação sequencial de pilares visuais de Relacionamentos (Casais, Família, Amigos) ──
         PILARES_VISUAIS_LEADS = [
             {
-                "nome": "Mesa de Trabalho e Foco Noturno",
-                "exemplo_query": "dark minimalist desk workspace laptop notebook moody lighting cinematic 4k",
-                "descricao": "mesas de trabalho minimalistas, cadernos, café, iluminação sóbria de foco profundo",
+                "nome": "Diálogo Íntimo de Casal",
+                "exemplo_query": "couple talking serious intimate conversation warm night lighting cinematic 4k",
+                "descricao": "casal conversando olho no olho em ambiente aconchegante, luz quente, conexão e diálogo real",
             },
             {
-                "nome": "Caminhada Urbana Noturna",
-                "exemplo_query": "person walking city night street lights moody atmospheric cinematic 4k",
-                "descricao": "pessoas caminhando em avenidas iluminadas à noite ou no amanhecer com foco",
+                "nome": "Conexão e Mãos Dadas",
+                "exemplo_query": "couple holding hands walking evening street warm city lights cinematic 4k",
+                "descricao": "casal caminhando junto ao entardecer ou à noite, mãos dadas, parceria e proximidade",
             },
             {
-                "nome": "Estratégia e Xadrez",
-                "exemplo_query": "chess board dark moody lighting strategy focus cinematic 4k",
-                "descricao": "tabuleiro de xadrez, relógio mecânico, planejamento estratégico em ambiente escuro",
+                "nome": "Amizade e Conversa Sincera",
+                "exemplo_query": "two friends talking coffee shop evening warm moody lighting cinematic 4k",
+                "descricao": "dois amigos conversando seriamente em café ou sala tranquila à noite",
             },
             {
-                "nome": "Arquitetura e Clareza",
-                "exemplo_query": "modern dark minimalist architecture concrete shadows dramatic lighting 4k",
-                "descricao": "arquitetura contemporânea limpa, linhas retas, sobriedade e clareza visual",
+                "nome": "Família e Presença no Lar",
+                "exemplo_query": "family dinner table warm lighting talking together evening cinematic 4k",
+                "descricao": "família reunida à mesa ou na sala à noite em clima de conversa, escuta e presença",
             },
             {
-                "nome": "Corrida e Disciplina ao Amanhecer",
-                "exemplo_query": "runner morning mist city bridge dark cinematic discipline 4k",
-                "descricao": "treino matinal, neblina, disciplina silenciosa antes do dia começar",
+                "nome": "Tensão Silenciosa e Reconciliação",
+                "exemplo_query": "couple sitting sofa talking evening warm lamp moody cinematic 4k",
+                "descricao": "casal sentado conversando para resolver um conflito em sala com iluminação quente",
             },
         ]
         estado_leads = carregar_estado()

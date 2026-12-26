@@ -632,28 +632,25 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
 
     # --- Normaliza e enriquece queries com alternância temática profunda ---
     QUERIES_VIDEO_VARIADAS = [
-        # Arquitetura Noturna & Skylines Modernos
-        "modern skyscraper night golden illumination cinematic 4k",
-        "city skyline night moody dark aesthetic 35mm",
-        "urban architecture night perspective lights",
-        "luxury penthouse balcony city view night cinematic",
+        # Casais & Diálogo Íntimo
+        "couple talking intimate warm night lighting cinematic 4k",
+        "couple holding hands walking evening street warm lights",
+        "couple sitting together sofa warm lamp light evening",
+        "couple hugging warm emotional evening light cinematic",
 
-        # Contemplação Urbana & Liderança Elegante
-        "elegant person walking city street night golden lights",
-        "man in suit standing overlooking night city lights",
-        "person walking through modern glass building night",
-        "confident leader walking urban night street cinematic",
+        # Amigos & Conexão Verdadeira
+        "two friends talking seriously coffee shop evening warm light",
+        "friends laughing talking cafe warm night bokeh",
+        "two people walking talking city street evening golden lights",
 
-        # Atmosfera Noturna & Reflexos Clássicos
-        "paris street night warm street lamp reflections",
-        "london street night rain reflection modern elegance",
-        "rain drops on glass window city night lights bokeh",
-        "car driving city night headlights reflections dark aesthetic",
+        # Família & Presença no Lar
+        "family dinner table warm lighting talking together evening",
+        "parents talking with child warm home evening light",
+        "family living room warm cozy evening conversation",
 
-        # Espaços Modernos & Silêncio Noturno
-        "modern luxury library night warm lighting",
-        "subway modern architecture night empty perspective",
-        "marble hall night lights luxury architectural",
+        # Emoção Humana & Reflexão Relacional
+        "couple looking each other eyes warm ambient light 35mm",
+        "hands holding close up warm golden light emotional",
     ]
 
     if isinstance(query, str):

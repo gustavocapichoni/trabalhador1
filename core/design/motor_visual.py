@@ -80,18 +80,17 @@ def buscar_imagem_fundo(tipo, tema_escolhido, prompt_imagem=None, custom_bg=None
     query_termo = "cyberpunk,futuristic,city night,neon lights,dark gold"
     # ── Direção de Arte Fixa 'Ecos da Consciência' (80% Noturna, Luz Dourada/Âmbar, 35mm Film, Pessoas/Afetividade) ──
     UNSPLASH_FALLBACKS = {
-        "espiritualidade": ["artistic portrait person thoughtful warm golden night light 35mm", "person looking night sky city lights warm amber glow cinematic bokeh", "contemplative person night ambient lighting 35mm film aesthetic"],
-        "filosofia":       ["moody artistic portrait person looking rainy window night city 35mm", "thoughtful philosopher night city golden light deep shadows cinematic", "person meditating thoughts night cityscape warm neon glow 35mm"],
-        "psicologia":      ["intimate artistic portrait couple talking night warm ambient shadows", "person deep thought night city lights moody portrait Kodak Portra", "artistic emotion human connection night warm golden lighting 35mm"],
-        "financas":        ["modern artistic person walking night city golden neon reflections 35mm", "stylish couple night city lights warm amber glow cinematic portrait", "determined person night cityscape golden bokeh atmospheric 35mm"],
-        "liberdade":       ["young artists celebrating freedom night city rooftop warm ambient glow", "person looking at night city skyline golden lights freedom mood 35mm", "free spirit person night city street lights cinematic atmospheric"],
-        "conexoes":        ["warm genuine affectionate hug couple night intimate lighting 35mm", "friends laughing talking night city street warm golden light bokeh", "intimate human connection night moody artistic portrait Kodak Portra"],
-        "superacao":       ["determined person walking night city lights rain intense cinematic 35mm", "strong resilient person night cityscape golden amber glow mood", "person overcoming adversity night city rain reflections 35mm film"],
-        "proposito":       ["artistic portrait person contemplating under warm golden night lights", "thoughtful mentor night city lights deep shadows cinematic 35mm", "purposeful person looking horizon night city lights golden glow"],
+        "casais":        ["couple talking intimate warm night light 35mm", "couple holding hands evening street warm bokeh", "couple sitting sofa warm lamp light emotional"],
+        "familia":       ["family dinner table warm lighting evening together", "parents talking child warm home night light 35mm", "family living room cozy evening conversation"],
+        "amigos":        ["two friends talking coffee shop evening warm light", "friends walking evening city street golden lights 35mm", "two friends deep conversation cafe warm bokeh"],
+        "comunicacao":   ["couple talking eye to eye warm ambient light 35mm", "two people listening talking evening cafe moody", "intimate conversation warm lamp light shadows 35mm"],
+        "leitura_sinais":["intimate portrait two people talking moody warm light", "couple serious conversation evening shadows 35mm", "friends talking coffee shop moody Kodak Portra"],
+        "limites":       ["couple calm serious talk living room evening light", "two people talking evening warm ambient shadows 35mm", "person setting calm boundary warm home light"],
+        "conexoes":      ["warm genuine affectionate hug couple night intimate lighting 35mm", "friends laughing talking night city street warm golden light bokeh", "intimate human connection night moody artistic portrait Kodak Portra"],
     }
-    QUERY_CORINGA = "artistic cinematic portrait night city lights warm golden lighting deep shadows 35mm Kodak Portra"
+    QUERY_CORINGA = "couple talking intimate warm evening light moody cinematic 35mm Kodak Portra"
     
-    tema_key = tema_escolhido if tema_escolhido else "superacao"
+    tema_key = tema_escolhido if tema_escolhido else "casais"
     queries_fallback = UNSPLASH_FALLBACKS.get(tema_key, [QUERY_CORINGA])
     
     # Injeta queries baseadas no sentimento do dia para posts padrão (não conquistador ou leads)

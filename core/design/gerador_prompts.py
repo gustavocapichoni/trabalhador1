@@ -25,46 +25,36 @@ ESTILOS = [
 # MAPEAMENTO DE SÍMBOLOS POR TEMA
 # =====================================================================
 TEMAS_SIMBOLOS = {
-    "espiritualidade": {
-        "personagens": ["thoughtful wanderer", "person meditating in neon city", "glowing neural AI brain reflection"],
-        "objetos": ["glowing golden brain circuit diagram", "ancient pillar with futuristic hologram", "glowing golden book", "old brass lantern"],
-        "cenarios": ["futuristic sacred temple night neon", "secluded mountaintop monastery over cyber city", "dark glass tower overlooking neon city"]
+    "casais": {
+        "personagens": ["couple having an intimate deep conversation", "husband and wife holding hands", "couple sitting close together"],
+        "objetos": ["two warm coffee cups on a wooden table", "warm table lamp casting soft golden light", "intertwined hands"],
+        "cenarios": ["cozy dimly lit living room at night", "quiet evening cafe with warm bokeh lights", "rainy city street under warm streetlamps"]
     },
-    "filosofia": {
-        "personagens": ["thoughtful philosopher", "focused writer at futuristic desk", "person looking at cyber skyline"],
-        "objetos": ["ancient leather book with holographic glowing text", "glass hourglass with golden glowing sand", "glowing neural circuit pillar"],
-        "cenarios": ["futuristic high tech library with neon lights", "ancient roman ruins with cyber hologram lights", "dark gold luxury cyber office"]
+    "familia": {
+        "personagens": ["family gathered talking around a table", "parents and children sharing a warm moment", "relatives having an honest conversation"],
+        "objetos": ["warm dinner table with soft candlelight", "open family photo album", "warm glowing lamp"],
+        "cenarios": ["warm cozy home dining room at night", "intimate living room with golden evening light", "quiet porch at dusk"]
     },
-    "psicologia": {
-        "personagens": ["thoughtful person looking at neon city", "focused scientist looking at neural holographic interface", "person walking night street"],
-        "objetos": ["antique hand mirror with neon reflection", "glowing neural network diagram", "large glass window over futuristic city"],
-        "cenarios": ["futuristic cyberpunk apartment at night", "glowing dark gold reflection room", "neonlit metropolis night street"]
+    "amigos": {
+        "personagens": ["two close friends talking seriously", "two friends walking side by side at dusk", "friends sharing an honest laugh"],
+        "objetos": ["two coffee mugs at an evening table", "warm ambient cafe lantern", "open notebook between two chairs"],
+        "cenarios": ["quiet evening coffee shop with warm amber lights", "calm city park bench at dusk", "urban street with warm golden evening lights"]
     },
-    "financas": {
-        "personagens": ["elegant person in dark suit", "visionary founder looking at skyline", "cyber executive"],
-        "objetos": ["glowing golden key", "holographic financial chart", "luxury golden watch"],
-        "cenarios": ["luxurious executive office overlooking cyberpunk night city skyline", "futuristic skyscraper terrace at night", "state of the art modern cyber laboratory"]
+    "comunicacao": {
+        "personagens": ["two people looking eye to eye while talking", "couple listening attentively to each other", "two people resolving a disagreement calmly"],
+        "objetos": ["two chairs facing each other in warm light", "warm amber glass", "soft evening window light"],
+        "cenarios": ["intimate quiet lounge at night", "rainy window living room with warm lamp", "calm evening terrace"]
     },
-    "liberdade": {
-        "personagens": ["wanderer traveler looking at neon metropolis", "explorer walking night bridge", "person driving on futuristic highway"],
-        "objetos": ["glowing golden compass", "futuristic motorcycle", "glowing golden key"],
-        "cenarios": ["futuristic suspension bridge over foggy cyber canyon", "cyberpunk highway night motion", "coastal cliff overlooking glowing neon city"]
+    "leitura_sinais": {
+        "personagens": ["thoughtful person observing body language across a table", "two people in subtle emotional tension", "person noticing small details in a conversation"],
+        "objetos": ["warm coffee cup in foreground", "soft shadows on a wooden table", "reflections on evening glass"],
+        "cenarios": ["moody evening cafe with warm golden shadows", "quiet lounge at night", "dimly lit restaurant corner"]
     },
-    "conexoes": {
-        "personagens": ["people walking together in neon city", "moving crowd in futuristic metropolis", "person looking at digital connections"],
-        "objetos": ["glowing golden neural thread", "classic wooden violin with gold light", "glowing golden compass"],
-        "cenarios": ["cyberpunk street with moving crowd at night", "cozy room overlooking neon city skyline", "futuristic urban plaza at night"]
+    "limites": {
+        "personagens": ["calm assertive person setting a respectful boundary", "two people having a firm honest talk", "person protecting their home peace"],
+        "objetos": ["closed wooden door with warm interior light", "warm desk lamp", "calm evening cup of tea"],
+        "cenarios": ["quiet home entryway at dusk", "warm minimalist living room at night", "calm evening balcony"]
     },
-    "superacao": {
-        "personagens": ["runner training in rain under neon lights", "person climbing futuristic glass tower", "wanderer in cyber city"],
-        "objetos": ["glowing golden emblem", "ancient sword with cyber glow", "old stone bridge with neon lights"],
-        "cenarios": ["cyberpunk skyscraper rooftop night", "futuristic rain drenched city street", "deep cavern with glowing golden crystals"]
-    },
-    "proposito": {
-        "personagens": ["creative visionary looking at horizon", "artist working with holographic light", "focused writer in cyber room"],
-        "objetos": ["glowing golden compass", "glowing golden brain circuit pillar", "glowing golden key"],
-        "cenarios": ["futuristic glass observatory looking at night city", "high tech library with golden ambient glow", "cyberpunk city skyline night"]
-    }
 }
 
 def gerar_prompt_cinematografico(tema: str) -> str:
@@ -76,7 +66,7 @@ def gerar_prompt_cinematografico(tema: str) -> str:
     
     # Fallback se o tema não estiver mapeado
     if tema not in TEMAS_SIMBOLOS:
-        tema = "espiritualidade"
+        tema = "casais"
         
     simbolos = TEMAS_SIMBOLOS[tema]
     

@@ -79,90 +79,50 @@ _ANGULOS = [
 # Tupla: (subtema, descricao_da_cena)
 # ============================================================
 _MATRIZ_PROMPTS = [
-    # ── 1. FAIXAS DE PEDESTRES E MULTIDÃO NA CHUVA ──
+    # ── 1. CASAIS EM DIÁLOGO E CONEXÃO ──
     (
-        "crowded rainy crosswalk in London top-down",
-        "A wet street crosswalk in London at night, high angle top-down view. Dozens of black umbrellas crossing under streetlamps, rain puddle reflections of headlights.",
+        "couple deep conversation evening cafe",
+        "A couple sitting across from each other at a cozy dimly lit cafe table at night, engaged in an honest deep conversation, warm amber lamp light.",
     ),
     (
-        "pedestrian shoes on wet crosswalk low angle",
-        "Low angle ground view of shoes walking across a wet city crosswalk at night. Puddles reflecting glowing neon and amber streetlights.",
+        "couple holding hands walking rainy street",
+        "A couple walking side by side holding hands on a quiet city street at night after rain, warm streetlamp reflections on wet pavement.",
     ),
     (
-        "motion blur crowd around motionless person",
-        "A busy urban street crosswalk at night. One person stands completely still in sharp focus while the surrounding crowd passes by in motion blur.",
+        "couple sitting together living room warm lamp",
+        "A couple sitting close on a sofa in a warmly lit living room at night, listening attentively to each other in calm intimacy.",
     ),
     (
-        "oxford street london red bus rain night",
-        "A rainy night at a London intersection. A classic red double-decker bus moving in the background, wet asphalt reflecting red and gold city lights.",
-    ),
-
-    # ── 2. METRÔ NOTURNO (SUBWAY / TUBE) ──
-    (
-        "subway car passenger looking out window",
-        "Inside a dark metro subway car at night. A young thoughtful man in a dark coat sits near the window, looking out at dark tunnel wall reflections. Soft moody interior light.",
-    ),
-    (
-        "empty london underground tube platform",
-        "An empty curved London Underground subway platform at night. Soft warm vintage lighting, a single figure in a long coat waiting for the train.",
-    ),
-    (
-        "deep subway escalator perspective",
-        "Deep perspective view going down a long metallic escalator into a dark underground metro station at night. Cold shadows and warm highlights.",
-    ),
-    (
-        "metro car door window glass face reflection",
-        "Close detail shot of a person's face reflected on the glass window of a subway train door as it moves through the dark tunnel at night.",
+        "couple embracing under warm evening light",
+        "An affectionate embrace between a couple near a rainy window at night, soft golden interior light and blurred city lights outside.",
     ),
 
-    # ── 3. PRAÇAS E RUA HISTÓRICAS (PARIS / LONDRES) ──
+    # ── 2. AMIGOS E CONVERSA VERDADEIRA ──
     (
-        "couple in a foggy Paris plaza bench",
-        "A historic stone plaza in Paris at night under soft fog. A couple sitting on a wooden bench illuminated by a warm gas streetlight.",
+        "two close friends talking at night cafe",
+        "Two close friends sitting at a wooden table in a quiet evening coffee shop, talking seriously with genuine attention, warm moody lighting.",
     ),
     (
-        "person leaning on stone bridge river seine",
-        "A lonely figure leaning on the stone railing of a bridge over the Seine River in Paris at night. City palace lights reflecting on dark water.",
+        "two friends walking city bridge at dusk",
+        "Two friends walking together across a city bridge at dusk under warm golden streetlights, deep authentic conversation.",
     ),
     (
-        "paris cafe outdoor terrace rainy night",
-        "A cozy outdoor terrace of a Parisian cafe at night under a drizzle. A solitary person sitting at a small round table under warm canopy lights.",
-    ),
-    (
-        "cobblestone alley night walking away",
-        "A narrow historic cobblestone street at night. A single person in a dark coat walking away into the distance under warm wall-mounted street lanterns.",
+        "friends sharing coffee and honest talk",
+        "Two friends leaning in over warm coffee cups at a dimly lit bistro, relaxed and supportive body language.",
     ),
 
-    # ── 4. VIDRO MOLHADO & EFEITO BOKEH ──
+    # ── 3. FAMÍLIA E PRESENÇA NO LAR ──
     (
-        "looking through rain-streaked window at city lights",
-        "Intimate indoor view looking out a rain-covered window glass at night. Outside, blurred golden and amber city lights create a bokeh effect while a silhouette of a person looks outside.",
+        "family gathered around warm dinner table",
+        "A family gathered around a wooden dinner table at night under warm pendant lighting, talking and sharing a quiet meal together.",
     ),
     (
-        "view from back of rainy taxi cab at night",
-        "View from the back seat of a taxi cab driving through city rain at night. Raindrops streaks on the window pane with blurred red taillights ahead.",
+        "parents talking warmly with child in living room",
+        "Parents sitting together with their family in a cozy dimly lit living room at night, warm golden lamp glow and attentive presence.",
     ),
     (
-        "blurry cafe window rainy night bokeh",
-        "Macro detail of water droplets on a warm cafe glass window at night. Golden bokeh light circles from the city traffic outside.",
-    ),
-
-    # ── 5. OUTROS NÚCLEOS DA SOLIDÃO URBANA ──
-    (
-        "solitude inside public transportation",
-        "A crowded subway car at night. Everyone is physically close but each person is absorbed in their screen. One passenger stares out into space.",
-    ),
-    (
-        "solitude facing the speed of the city",
-        "A busy street at night captured with long exposure. Cars form trails of light in motion, people blurred shadows, one central figure standing sharp.",
-    ),
-    (
-        "isolation surrounded by skyscrapers",
-        "A person standing alone in the middle of an empty street between towering illuminated skyscrapers at night, looking up into cloudy skies.",
-    ),
-    (
-        "the last one awake in the city diner",
-        "A 24-hour diner at night, empty except for one customer sitting at the counter nursing a coffee. Wet street reflecting neon signs outside.",
+        "two generations having calm talk at home",
+        "Two family members sitting at a kitchen table at night with warm tea cups, having a calm respectful conversation.",
     ),
 ]
 
@@ -200,7 +160,7 @@ def gerar_imagem_flux(tipo: str, tema_escolhido: str = None, nome_arquivo: str =
     angulo = random.choice(_ANGULOS)
 
     prompt = (
-        f"Theme: contemporary urban solitude. City: {cidade}, at night.\n"
+        f"Theme: contemporary human relationships (couples, family, friends). City: {cidade}, at night.\n"
         f"Subtheme: {subtema}.\n"
         f"{cena}\n"
         f"Atmospheric effect: {efeito}.\n"

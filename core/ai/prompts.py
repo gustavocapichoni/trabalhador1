@@ -2,107 +2,56 @@ import random
 from core.ai.styles import REGRAS_COPY_BASE, proximo_gancho, proximo_gancho_conquistador, GANCHOS_POR_CATEGORIA, proximo_cta, proxima_arquitetura
 
 # ==========================================
-# TEMAS E SUB-ÂNGULOS APROFUNDADOS
+# TEMAS E FONTES — NICHO: RELACIONAMENTOS (CASAIS, FAMÍLIA, AMIGOS)
 # ==========================================
 FONTES_SABEDORIA = [
     {
-        "nome": "O Poder do Hábito (Charles Duhigg)",
-        "essencia": "A quebra de padrões automáticos. Como criar rotinas de campeões e dominar a execução impecável no dia a dia."
-    },
-    {
-        "nome": "Blink (Malcolm Gladwell)",
-        "essencia": "O poder do instinto e da decisão rápida. Como pessoas de alto nível tomam decisões precisas em milissegundos confiando na própria mente."
-    },
-    {
-        "nome": "Pai Rico, Pai Pobre (Robert Kiyosaki)",
-        "essencia": "A mentalidade de dono e investidor. Como o dinheiro trabalha para quem tem coragem e visão, e como a maioria foge do risco para viver no aperto."
-    },
-    {
-        "nome": "Mais Esperto que o Diabo (Napoleon Hill)",
-        "essencia": "A fuga do ritmo hipnótico e da alienação. Como assumir o controle absoluto do próprio destino e rejeitar a mediocridade das massas."
-    },
-    {
-        "nome": "O Poder da Ação (Paulo Vieira)",
-        "essencia": "Acorda para a vida que você merece. A responsabilidade inegociável de sair da passividade e executar com intensidade agora."
-    },
-    {
         "nome": "Provérbios de Salomão",
-        "essencia": "A sabedoria milenar do homem mais rico e sábio. Princípios eternos de riqueza, prudência, domínio próprio e excelência."
+        "essencia": "Sabedoria milenar sobre leitura de caráter, controle das palavras, filtro de amizades verdadeiras vs. interesseiras e paz dentro de casa."
     },
     {
-        "nome": "Malcolm X / Nelson Mandela",
-        "essencia": "O poder da autodeterminação, liderança implacável e a coragem de não aceitar a realidade imposta pelo sistema."
+        "nome": "Cantares (Cântico dos Cânticos)",
+        "essencia": "A preservação do vínculo no casal: admiração mútua, presença, cuidado nos detalhes e proteção da intimidade contra o desgaste diário."
     },
     {
-        "nome": "Marianne Williamson",
-        "essencia": "Nosso maior medo é a nossa própria luz. O poder brilhante e magnífico que existe dentro de nós. Parar de se encolher para agradar os outros."
+        "nome": "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)",
+        "essencia": "Conexão humana genuína: saber ouvir sem julgar, fazer o outro se sentir valorizado e construir respeito real em amizades e família."
     },
     {
-        "nome": "A Arte da Guerra (Sun Tzu)",
-        "essencia": "O planejamento frio e a execução tática cirúrgica. Vencer antes mesmo de entrar no campo de batalha."
+        "nome": "A Arte da Persuasão (Cialdini / Bob Burg)",
+        "essencia": "Influência ética nas relações: como ser ouvido sem impor autoridade, gerar confiança e conduzir conversas difíceis com firmeza."
     },
     {
-        "nome": "Meditações (Marco Aurélio)",
-        "essencia": "O estoicismo dos imperadores. Imunidade emocional inabalável diante do caos, paz de espírito e domínio absoluto da mente."
+        "nome": "Blink: A Decisão num Piscar de Olhos (Malcolm Gladwell)",
+        "essencia": "Leitura rápida de sinais: como perceber intenções, microexpressões e padrões de respeito ou desinteresse logo nos primeiros minutos."
     },
     {
-        "nome": "Hábitos Atômicos (James Clear)",
-        "essencia": "A ciência dos micro-avanços. Como melhorar 1% todos os dias cria um abismo intransponível entre você e a concorrência."
+        "nome": "Os 7 Princípios para o Casamento Dar Certo (John Gottman)",
+        "essencia": "Ciência prática dos casais: como identificar e cortar os 4 padrões que destroem uma relação em silêncio (crítica, desprezo, defensividade e muro)."
     },
     {
-        "nome": "Trabalho Focado (Cal Newport)",
-        "essencia": "O hiperfoco estratégico. Como produzir resultados extraordinários em um mundo viciado em distrações e superficialidade."
+        "nome": "As 5 Linguagens do Amor (Gary Chapman)",
+        "essencia": "Por que duas pessoas se amam mas não se sentem amadas: aprender a falar a linguagem afetiva certa no casal e dentro da família."
     },
     {
-        "nome": "Essencialismo (Greg McKeown)",
-        "essencia": "A busca disciplinada por menos. Eliminar o desnecessário para investir energia máxima apenas no que realmente move a agulha."
+        "nome": "Limites (Henry Cloud & John Townsend)",
+        "essencia": "Aprender a dizer não sem culpa, lidar com parentes invasivos e filtrar amizades unilaterais mantendo respeito e firmeza."
     },
     {
-        "nome": "Princípios (Ray Dalio)",
-        "essencia": "Tomada de decisão fria e hiper-realista. Aceitar a realidade como ela é e construir sistemas infalíveis de execução."
+        "nome": "Comunicação Não-Violenta (Marshall Rosenberg)",
+        "essencia": "Como expressar necessidades e resolver conflitos com parceiro, filhos ou amigos sem atacar, acusar ou se calar."
     },
     {
-        "nome": "Os Segredos da Mente Milionária (T. Harv Eker)",
-        "essencia": "A reprogramação dos arquivos mentais sobre riqueza. Como quebrar crenças limitantes sobre dinheiro e faturamento."
-    },
-    {
-        "nome": "Consistência Diária",
-        "essencia": "A consistência bate o talento todos os dias. Fazer o básico bem feito mesmo sem vontade, sem esperar condições perfeitas."
-    },
-    {
-        "nome": "Disciplina Silenciosa",
-        "essencia": "Fazer no escuro o que vai te destacar no claro. Construir resultado em silêncio sem buscar aplauso imediato."
-    },
-    {
-        "nome": "Foco e Corte de Distrações",
-        "essencia": "Cortar o que rouba sua atenção para proteger o que realmente importa na sua rotina e nos seus objetivos."
-    },
-    {
-        "nome": "Liberdade com Responsabilidade",
-        "essencia": "Liberdade real não é fazer tudo o que dá na telha — é ter controle das próprias escolhas e assumir o preço delas."
-    },
-    {
-        "nome": "Coragem para Começar Imperfeito",
-        "essencia": "Quem espera a hora certa nunca sai do lugar. A clareza só vem depois que você dá o primeiro passo."
-    },
-    {
-        "nome": "Família e Legado",
-        "essencia": "O sucesso só tem valor quando protege e honra quem caminha com você. Construir com raiz, lealdade e presença."
-    },
-    {
-        "nome": "Princípio da Ação Real",
-        "essencia": "Ideia sem execução não muda nada. O que separa quem avança de quem só planeja é o que você faz hoje."
+        "nome": "Inteligência Emocional (Daniel Goleman)",
+        "essencia": "Autocontrole na hora da briga, leitura emocional do outro e maturidade para responder em vez de reagir no impulso."
     }
 ]
 
 PERSONAS_MAPEADAS = {
-    "O LÍDER CARISMÁTICO": "Tom de quem puxa a multidão. Fala sobre ambição, aproveitar a vida como se não houvesse amanhã, viver em êxtase e conquistar o topo. Eletrizante, apaixonado, contagiante.",
-    "O VISIONÁRIO": "Comunicações que inspiram ação e grandeza. Estilo magnético de quem constrói o futuro, desafia o status quo e recusa o básico.",
-    "O SÁBIO REI": "Traz verdades atemporais sobre riqueza, prosperidade e como governar a própria vida com majestade e domínio emocional inabalável.",
-    "A ESTRELA (O ÍMÃ)": "Foca em autoconfiança absurda, luz própria brilhante e atração magnética. Tem a certeza absoluta do próprio valor e convida os outros a brilharem também.",
-    "O ESTRATEGISTA FRIO": "Focado em paciência tática, observação silenciosa e planejamento sem alarde. Fala sobre vencer sem precisar fazer barulho.",
-    "O MESTRE ESTOICO": "Sereno e inabalável. Ensina imunidade emocional absoluta contra críticas, inveja ou julgamentos do mundo.",
-    "O EXECUTIVO DE ELITE": "Comunicação cirúrgica focada em alta performance, gestão impecável de tempo e eliminação total de distrações."
+    "O OBSERVADOR DE SINAIS": "Leitura cirúrgica de comportamento humano. Mostra detalhes que as pessoas ignoram em conversas, amizades e relacionamentos.",
+    "O ESTRATEGISTA DE VÍNCULOS": "Firme, maduro e prático. Ensina a construir respeito, impor limites sem agressividade e proteger a paz no lar.",
+    "O COMUNICADOR DIRETO": "Claro e sem rodeios. Mostra exatamente o que dizer e o que evitar em conversas difíceis com casal, família ou amigos.",
+    "O MENTOR DE MATURIDADE": "Equilibrado e experiente. Ajuda a sair de jogos emocionais, carência e reatividade para relações mais adultas e leves.",
 }
 
 def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_gancho=0, indice_cta=0, indice_arquitetura=0, is_conquistador=False, sentimento_escolhido=None):

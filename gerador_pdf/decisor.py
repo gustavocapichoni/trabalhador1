@@ -109,86 +109,76 @@ def buscar_historico_pdfs_recentes(limite=4):
 
 sys.path.insert(0, BOT_PATH)
 
-# Mapeamento de temas para livros (espelhado do prompts.py do bot)
+# Mapeamento de temas para livros — Nicho: Relacionamentos (Casais, Família, Amigos)
 LIVROS_POR_TEMA = {
-    "espiritualidade": {
-        "nome_display": "Espiritualidade e Fé",
-        "livros": ["Os Evangelhos", "Provérbios de Salomão", "O Homem Mais Inteligente da História"],
-        "dor_central": "sentir que a vida perdeu o sentido e a conexão com algo maior"
+    "casais": {
+        "nome_display": "Relacionamento de Casal e Conexão",
+        "livros": ["Os 7 Princípios para o Casamento Dar Certo", "As 5 Linguagens do Amor", "Cantares (Cântico dos Cânticos)"],
+        "dor_central": "sentir o relacionamento esfriar na rotina e discutir sempre pelos mesmos motivos"
     },
-    "filosofia": {
-        "nome_display": "Filosofia e Autoconhecimento",
-        "livros": ["A Arte da Guerra", "O Vendedor de Sonhos"],
-        "dor_central": "tentar agradar a todos enquanto se perde de si mesmo"
+    "familia": {
+        "nome_display": "Família, Limites e Paz no Lar",
+        "livros": ["Limites (Henry Cloud & John Townsend)", "Provérbios de Salomão", "Comunicação Não-Violenta"],
+        "dor_central": "viver cercado de cobranças, invasão de limites e tensão dentro da própria casa"
     },
-    "psicologia": {
-        "nome_display": "Psicologia e Comportamento Humano",
-        "livros": ["Rápido e Devagar", "Blink", "Armadilhas da Mente"],
-        "dor_central": "o cérebro que sabota e prefere o sofrimento conhecido à mudança"
+    "amigos": {
+        "nome_display": "Amizades, Lealdade e Filtro Social",
+        "livros": ["Como Fazer Amigos e Influenciar Pessoas", "Provérbios de Salomão", "Blink: A Decisão num Piscar de Olhos"],
+        "dor_central": "perceber que você entrega lealdade demais para pessoas que só aparecem por conveniência"
     },
-    "financas": {
-        "nome_display": "Mentalidade Financeira",
-        "livros": ["Pai Rico Pai Pobre", "Mais Esperto que o Diabo"],
-        "dor_central": "trabalhar exausto sem nunca sentir que está chegando a algum lugar"
+    "comunicacao": {
+        "nome_display": "Comunicação e Persuasão nas Relações",
+        "livros": ["Comunicação Não-Violenta", "A Arte da Persuasão", "Como Fazer Amigos e Influenciar Pessoas"],
+        "dor_central": "tentar conversar sobre o que incomoda e terminar cada diálogo em briga ou silêncio"
     },
-    "liberdade": {
-        "nome_display": "Liberdade e Coragem",
-        "livros": ["O Vendedor de Sonhos", "O Poder da Ação", "Mais Esperto que o Diabo"],
-        "dor_central": "adiar os próprios sonhos para construir a meta de outra pessoa"
+    "leitura_sinais": {
+        "nome_display": "Leitura de Sinais e Inteligência Emocional",
+        "livros": ["Blink: A Decisão num Piscar de Olhos", "Inteligência Emocional", "Limites (Henry Cloud & John Townsend)"],
+        "dor_central": "ignorar os sinais de desrespeito no começo e só perceber o desgaste quando já doeu"
     },
-    "conexoes": {
-        "nome_display": "Relacionamentos e IE",
-        "livros": ["Como Fazer Amigos e Influenciar Pessoas", "A Arte da Persuasão"],
-        "dor_central": "a solidão dentro de relacionamentos que já não se comunicam de verdade"
+    "limites": {
+        "nome_display": "Respeito, Limites e Maturidade",
+        "livros": ["Limites (Henry Cloud & John Townsend)", "Inteligência Emocional", "Os 7 Princípios para o Casamento Dar Certo"],
+        "dor_central": "dizer sim para todo mundo com medo de desagradar e acumular ressentimento em silêncio"
     },
-    "superacao": {
-        "nome_display": "Superação e Hábitos",
-        "livros": ["O Poder do Hábito", "O Poder da Ação", "A Arte da Guerra"],
-        "dor_central": "a voz interna que manda desistir toda vez que a mudança começa a doer"
-    },
-    "proposito": {
-        "nome_display": "Propósito e Legado",
-        "livros": ["Eclesiastes", "Provérbios de Salomão", "Mais Esperto que o Diabo"],
-        "dor_central": "conquistar tudo materialmente mas sentir um vazio inexplicável por dentro"
-    }
 }
 
-# Ciclo mensal de 4 semanas (arco lógico de transformação)
+# Ciclo mensal de 4 semanas (arco lógico para Relacionamentos)
 CICLO_MENSAL_SEMANAS = {
     1: {
-        "nome_ciclo": "Semana 1 - Despertar",
-        "pilares": "filosofia da liberdade, riqueza, crescimento e vontade de mudança",
-        "temas_compativeis": ["liberdade", "financas", "filosofia"],
+        "nome_ciclo": "Semana 1 - Leitura e Sinais",
+        "pilares": "leitura de comportamento, sinais de respeito, filtro de amizades e vínculo",
+        "temas_compativeis": ["leitura_sinais", "amigos"],
         "direcao_logica": (
-            "Acordar o desejo genuíno de mudança. Mostrar que liberdade financeira e mental começam com "
-            "decisão, responsabilidade própria e abandono da vida no automático."
+            "Ensinar a enxergar padrões reais nas relações (casal, família e amigos) sem ingenuidade, "
+            "identificando quem soma e onde existem falhas silenciosas de respeito."
         ),
     },
     2: {
-        "nome_ciclo": "Semana 2 - Estrutura",
-        "pilares": "metas, organização, propósito e direção",
-        "temas_compativeis": ["proposito", "filosofia", "espiritualidade"],
+        "nome_ciclo": "Semana 2 - Comunicação e Diálogo",
+        "pilares": "escuta ativa, conversas difíceis, persuasão ética e linguagem afetiva",
+        "temas_compativeis": ["comunicacao", "casais"],
         "direcao_logica": (
-            "Transformar vontade em direção clara. Ensinar a definir metas reais, organizar prioridades e "
-            "alinhar a rotina ao propósito, eliminando ruído e dispersão."
+            "Dar ferramentas práticas de conversa para que casais, pais, filhos e amigos consigam falar "
+            "sobre problemas reais sem ataque, defensividade ou muro de silêncio."
         ),
     },
     3: {
-        "nome_ciclo": "Semana 3 - Execução",
-        "pilares": "ação, movimento, disponibilidade e esforço de execução",
-        "temas_compativeis": ["superacao", "psicologia", "conexoes"],
+        "nome_ciclo": "Semana 3 - Limites e Respeito",
+        "pilares": "dizer não sem culpa, proteção do lar, maturidade emocional e posicionamento",
+        "temas_compativeis": ["limites", "familia"],
         "direcao_logica": (
-            "Quebrar a hesitação e entrar em movimento consistente. Mostrar como vencer o atrito inicial, "
-            "manter disponibilidade diária e sustentar o esforço de execução mesmo sem motivação."
+            "Mostrar como colocar limites firmes e respeitosos em relacionamentos desgastantes, "
+            "protegendo a paz dentro de casa e cortando relações unilaterais."
         ),
     },
     4: {
-        "nome_ciclo": "Semana 4 - Conquista",
-        "pilares": "satisfação de objetivo concluído, como a ação traz mudanças e o que você pode fazer hoje",
-        "temas_compativeis": ["superacao", "proposito", "liberdade", "financas"],
+        "nome_ciclo": "Semana 4 - Construção e Vínculo",
+        "pilares": "admiração mútua, presença real, lealdade e acordos práticos",
+        "temas_compativeis": ["casais", "amigos", "familia"],
         "direcao_logica": (
-            "Fechar o ciclo com evidência concreta de progresso. Celebrar a satisfação de concluir um objetivo, "
-            "provar como a ação gera mudança real e entregar um passo imediato que o leitor pode fazer HOJE."
+            "Entregar um plano prático de reconstrução e fortalecimento de vínculos saudáveis: "
+            "acordos claros para o casal, presença na família e seleção consciente de amizades."
         ),
     },
 }
