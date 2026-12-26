@@ -1448,9 +1448,20 @@ def gerar_pdf(filename="O_Fio_de_Ouro_Restauracao.pdf", conteudo=None):
         
         plan_rows = []
         for p_idx, passo in enumerate(passos):
-            num = str(passo.get("numero", p_idx + 1))
-            title = passo.get("titulo", f"Passo {num}")
-            desc = passo.get("descricao", "")
+            if isinstance(passo, dict):
+                num = str(passo.get("numero", p_idx + 1))
+                title = passo.get("titulo", f"Passo {num}")
+                desc = passo.get("descricao", "")
+            else:
+                num = str(p_idx + 1)
+                texto_p = str(passo).strip()
+                if ":" in texto_p:
+                    partes = texto_p.split(":", 1)
+                    title = partes[0].strip()
+                    desc = partes[1].strip()
+                else:
+                    title = f"Passo {num}"
+                    desc = texto_p
             
             text_color, bg_color = badge_cores[p_idx % len(badge_cores)]
             

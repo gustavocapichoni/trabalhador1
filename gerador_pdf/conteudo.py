@@ -126,7 +126,7 @@ ESTRUTURA OBRIGATÓRIA EM JSON (TUDO 100% DINÂMICO):
     "prompt_imagem": "Crie um prompt cinematográfico em inglês para a imagem do plano de ação, hiper-realista e dark.",
     "subtitulo": "Crie um subtítulo que explique de forma instigante como executar este método específico.",
     "passos": [
-      "ATENÇÃO: Crie entre 3 e 6 passos — o número exato deve ser o que faz mais sentido para o método criado. Cada passo deve ter: numero (inteiro), titulo (inédito e criativo) e descricao (prática e aplicável hoje, baseada em {livro_base})."
+      {{"numero": 1, "titulo": "Título inédito do passo 1", "descricao": "Crie entre 3 e 6 objetos como este — cada passo com numero (inteiro), titulo (curto e criativo) e descricao (prática e aplicável hoje, baseada em {livro_base})."}}
     ]
   }},
   "fechamento": "Seus resultados mudam quando suas atitudes mudam. O primeiro passo começa agora.",
