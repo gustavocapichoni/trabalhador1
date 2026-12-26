@@ -384,16 +384,32 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
             logger.info(f"🎲 Tema do dia continuado: {tema_escolhido}")
         else:
             temas_lista = [f["nome"] for f in FONTES_SABEDORIA]
-            idx = estado.get("index_tema_diario", 0)
-            if idx >= len(temas_lista): idx = 0
-            
-            tema_escolhido = temas_lista[idx]
-            
+            tema_bandit = None
+            modo_decisao = "COLETA_PURA"
+            try:
+                from core.analytics.decisor_aprendizado import escolher_por_bandit
+                tema_bandit, modo_decisao = escolher_por_bandit("temas", temas_lista)
+            except Exception as e_bt:
+                logger.debug(f"Aviso Bandit tema: {e_bt}")
+
+            if tema_bandit and tema_bandit in temas_lista:
+                tema_escolhido = tema_bandit
+                logger.info(f"🧠 [Bandit {modo_decisao}] Tema escolhido por desempenho: {tema_escolhido}")
+            else:
+                idx = estado.get("index_tema_diario", 0)
+                if idx >= len(temas_lista): idx = 0
+                tema_escolhido = temas_lista[idx]
+                estado["index_tema_diario"] = (idx + 1) % len(temas_lista)
+                logger.info(f"🎲 Novo tema sequencial diário ativado ({modo_decisao}): {tema_escolhido}")
+
             estado["tema_do_dia"] = tema_escolhido
             estado["data_tema_do_dia"] = dia_hoje_str
-            estado["index_tema_diario"] = (idx + 1) % len(temas_lista)
             salvar_estado(estado)
-            logger.info(f"🎲 Novo tema sequencial diário ativado: {tema_escolhido}")
+            try:
+                from core.utils.contexto import registrar_contexto
+                registrar_contexto("modo_decisao", modo_decisao)
+            except Exception:
+                pass
 
     if not custom_tema:
         # Busca histórico deste TEMA em TODOS os formatos (anti-repetição unificada)
@@ -429,6 +445,10 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
                 
                 if rec_cruzada.get("aviso_estrategico"):
                     contexto_analytics += f"AVISO URGENTE DA IA ESTRATEGISTA: {rec_cruzada['aviso_estrategico']}\n\n"
+
+                if rec_cruzada.get("regras_evitar"):
+                    evitar_str = "\n  - ".join(rec_cruzada["regras_evitar"])
+                    contexto_analytics += f"ERROS A EVITAR (baseado nos piores posts):\n  - {evitar_str}\n\n"
                 
                 # Também adiciona o resumo clássico (fallback matemático / resumo final)
                 contexto_analytics += f"RESUMO DO CONTEXTO: {rec_cruzada.get('contexto_para_gemini', '')}\n\n"

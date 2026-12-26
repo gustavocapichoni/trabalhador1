@@ -35,6 +35,9 @@ def registrar_postagem(tipo, tema, post_id, estilo, frase_visual="", legenda="",
     arquitetura_nome = obter_contexto("arquitetura_nome", default="")
     sentimento_post  = obter_contexto("sentimento_post",  default="")
     estilo_sorteado  = obter_contexto("estilo_escolhido", default="")
+    animacao_post    = obter_contexto("animacao",         default="")
+    efeito_post      = obter_contexto("efeito",           default="")
+    modo_decisao     = obter_contexto("modo_decisao",     default="COLETA_PURA")
     analytics_ativo  = obter_contexto("analytics_ativo",  default=False)
     analytics_vibe   = obter_contexto("analytics_vibe",   default="")
     analytics_padroes= obter_contexto("analytics_padroes",default="")
@@ -67,6 +70,9 @@ def registrar_postagem(tipo, tema, post_id, estilo, frase_visual="", legenda="",
         "arquitetura_nome": arquitetura_nome,
         "sentimento_post": sentimento_post,
         "estilo_sorteado": estilo_sorteado,
+        "animacao": animacao_post,
+        "efeito": efeito_post,
+        "modo_decisao": modo_decisao,
         "analytics_ativo": analytics_ativo,
         "analytics_vibe": analytics_vibe,
         "analytics_padroes": analytics_padroes

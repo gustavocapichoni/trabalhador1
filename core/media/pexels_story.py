@@ -658,6 +658,16 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
     else:
         queries_lista = list(query) + [random.choice(QUERIES_VIDEO_VARIADAS)]
 
+    # Se o cérebro autônomo já destravou (pós 15 dias), prioriza query campeã/experimento na frente
+    try:
+        from core.analytics.decisor_aprendizado import escolher_por_bandit
+        q_bandit, modo_q = escolher_por_bandit("queries_video", queries_lista + QUERIES_VIDEO_VARIADAS)
+        if q_bandit:
+            queries_lista = [q_bandit] + [q for q in queries_lista if q != q_bandit]
+            logger.info(f"🧠 [Bandit {modo_q}] Query visual priorizada: '{q_bandit}'")
+    except Exception as e_bq:
+        logger.debug(f"Aviso Bandit query: {e_bq}")
+
     # --- HIGIENIZAÇÃO E PADRONIZAÇÃO DE QUERIES (Filtro Estrito: Sofisticação, Foco & Maestria) ---
     # Elimina vídeos claros, festas, bebidas, estádios, esportes diurnos e praias.
     TERMOS_PROIBIDOS_VIDEO = [
@@ -1149,19 +1159,40 @@ def gerar_pexels_story(query, slides, caminho_saida="pexels_story.mp4", tema=Non
             
             slide_start_times[total_slides] = duracao
 
-            # Efeito visual de marca: GARANTE escurecimento e tom dark gold/amber para NUNCA ter vídeos claros estourados
+            # Efeito visual de marca: usa escolha do Bandit pós-15 dias ou sorteio padrão na fase de coleta
             efeitos_marca = ["warm_amber", "dark_gold_neon", "vignette_dark"]
             efeito_escolhido = random.choice(efeitos_marca)
+            try:
+                from core.analytics.decisor_aprendizado import escolher_por_bandit
+                ef_bandit, _ = escolher_por_bandit("efeitos", efeitos_marca)
+                if ef_bandit in efeitos_marca:
+                    efeito_escolhido = ef_bandit
+            except Exception:
+                pass
             logger.info(f"🟠 Filtro de marca exclusivo aplicado: {efeito_escolhido.upper()}")
 
-            # Para o Conquistador: usa animação sequencial pré-definida; demais formatos: sorteio aleatório
+            # Para o Conquistador: usa animação sequencial pré-definida; demais formatos: Bandit pós-15 dias ou sorteio
             if is_conquistador and animacao_conquistador:
                 animacao = animacao_conquistador
                 logger.info(f"🎬 [CONQUISTADOR] Animação sequencial: {animacao.upper()}")
             else:
                 animacoes_disponiveis = ["typewriter", "fade", "reveal", "static"]
                 animacao = random.choice(animacoes_disponiveis)
+                try:
+                    from core.analytics.decisor_aprendizado import escolher_por_bandit
+                    an_bandit, _ = escolher_por_bandit("animacoes", animacoes_disponiveis)
+                    if an_bandit in animacoes_disponiveis:
+                        animacao = an_bandit
+                except Exception:
+                    pass
                 logger.info(f"🎬 Animação de texto selecionada: {animacao.upper()}")
+
+            try:
+                from core.utils.contexto import registrar_contexto
+                registrar_contexto("efeito", efeito_escolhido)
+                registrar_contexto("animacao", animacao)
+            except Exception:
+                pass
 
 
 

@@ -84,10 +84,26 @@ def garantir_audio_reels(pastas=None):
                 random.shuffle(todos_nomes)
                 fila_nomes = todos_nomes
 
-            # Pega o próximo nome de música da fila
-            nome_escolhido = fila_nomes.pop(0)
+            # Se o cérebro autônomo já estiver destravado (pós 15 dias), escolhe pela regra 70/20/10
+            nome_escolhido = None
+            modo_musica = "COLETA_PURA"
+            try:
+                from core.analytics.decisor_aprendizado import escolher_por_bandit
+                nome_bandit, modo_musica = escolher_por_bandit("musicas", list(mp3_map.keys()))
+                if nome_bandit and nome_bandit in mp3_map:
+                    nome_escolhido = nome_bandit
+                    if nome_escolhido in fila_nomes:
+                        fila_nomes.remove(nome_escolhido)
+                    logger.info(f"🧠 [Bandit {modo_musica}] Música escolhida por desempenho: '{nome_escolhido}'")
+            except Exception as e_bm:
+                logger.debug(f"Aviso Bandit música: {e_bm}")
+
+            if not nome_escolhido:
+                # Modo COLETA_PURA (primeiros 15 dias) ou fallback: pega o próximo da fila rotativa
+                nome_escolhido = fila_nomes.pop(0)
+
             caminho_escolhido = mp3_map[nome_escolhido]
-            logger.info(f"🎵 Próxima música ({pasta_principal}): '{nome_escolhido}' | Restam {len(fila_nomes)} no ciclo.")
+            logger.info(f"🎵 Próxima música ({pasta_principal}): '{nome_escolhido}' | Modo: {modo_musica} | Restam {len(fila_nomes)} no ciclo.")
 
             try:
                 from core.utils.contexto import registrar_contexto

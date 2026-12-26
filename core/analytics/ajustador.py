@@ -128,7 +128,7 @@ def _separar_grupos_posts(metricas):
             })
 
     if not posts_com_gs:
-        return [], [], 0.0
+        return [], [], [], 0.0
 
     growth_medio = sum(p["growth_score"] for p in posts_com_gs) / len(posts_com_gs)
     limite_viral = growth_medio * 2.0
@@ -139,10 +139,11 @@ def _separar_grupos_posts(metricas):
         key=lambda x: x["growth_score"], reverse=True
     )
     top_10 = restantes[:10]
+    piores_3 = sorted(posts_com_gs, key=lambda x: x["growth_score"])[:3]
 
     print(f"  Growth médio: {growth_medio:.4f} | Limite viral (2x): {limite_viral:.4f}")
-    print(f"  Posts que BOMBARAM: {len(bombaram)} | Top 10 consistentes: {len(top_10)}")
-    return bombaram, top_10, growth_medio
+    print(f"  Posts que BOMBARAM: {len(bombaram)} | Top 10: {len(top_10)} | Piores 3: {len(piores_3)}")
+    return bombaram, top_10, piores_3, growth_medio
 
 
 def _formatar_post_para_prompt(post, indice):
@@ -174,8 +175,8 @@ def _obter_hipoteses_validadas():
         return ""
 
 
-def _montar_prompt_estrategista(bombaram, top_10, growth_medio, contexto_matematico, olhos_da_rede, hipoteses_validadas):
-    """Monta o prompt completo para a IA estrategista."""
+def _montar_prompt_estrategista(bombaram, top_10, growth_medio, contexto_matematico, olhos_da_rede, hipoteses_validadas, piores_3=None):
+    """Monta o prompt completo para a IA estrategista (comparando campeões vs fracassos)."""
     bloco_bombaram = "\n\n".join(
         _formatar_post_para_prompt(p, i + 1) for i, p in enumerate(bombaram)
     ) if bombaram else "Nenhum post atingiu o limiar viral neste período."
@@ -184,11 +185,15 @@ def _montar_prompt_estrategista(bombaram, top_10, growth_medio, contexto_matemat
         _formatar_post_para_prompt(p, i + 1) for i, p in enumerate(top_10)
     ) if top_10 else "Dados insuficientes."
 
+    bloco_piores = "\n\n".join(
+        _formatar_post_para_prompt(p, i + 1) for i, p in enumerate(piores_3 or [])
+    ) if piores_3 else "Dados insuficientes."
+
     bloco_hipoteses = hipoteses_validadas if hipoteses_validadas else "Nenhuma hipótese confirmada ainda."
 
     return f"""Você é o Estrategista Chefe de Conteúdo da conta @codigodasabedoria.8 no Instagram.
 Nicho: relacionamentos humanos (casais, família e amigos), comunicação, leitura de sinais, limites e respeito (sem tom religioso).
-Missão: analisar os dados reais da semana e gerar as RECOMENDAÇÕES ESTRATÉGICAS que vão guiar TODAS as postagens da próxima semana.
+Missão: analisar os dados reais da semana (sucessos E fracassos) e gerar as RECOMENDAÇÕES ESTRATÉGICAS que vão guiar TODAS as postagens da próxima semana.
 
 [PESO 80%] POSTS QUE BOMBARAM (acima de 2x o growth médio: {growth_medio:.4f})
 Estes são os mais importantes. Identifique os padrões que os tornaram virais.
@@ -197,6 +202,10 @@ Estes são os mais importantes. Identifique os padrões que os tornaram virais.
 [PESO 20%] TOP 10 POSTS CONSISTENTES
 Posts que performaram bem de forma constante (mas não viralizaram).
 {bloco_top10}
+
+[CONTRASTE DE FALHAS] 3 PIORES POSTS DO PERÍODO
+Compare com os campeões e identifique exatamente o que NÃO funcionou (gancho, tom, abordagem ou tema).
+{bloco_piores}
 
 TENDÊNCIAS DA SEMANA (Olhos da Rede):
 {olhos_da_rede if olhos_da_rede else "Dados de tendências não disponíveis."}
@@ -216,6 +225,7 @@ INSTRUÇÃO: Com base em TUDO acima, gere as recomendações em JSON válido com
   "ctas_testear": ["CTA novo 1", "CTA novo 2"],
   "ideias_de_narrativa": ["Ideia completa de post 1 (tema + gancho + desenvolvimento + CTA)", "Ideia completa de post 2"],
   "aviso_estrategico": "Algo crítico que os dados revelam que o bot deve evitar ou priorizar urgentemente",
+  "regras_evitar": ["regra prática 1 baseada nos 3 piores posts", "regra prática 2 a evitar"],
   "contexto_para_gemini": "Resumo direto e poderoso (máximo 300 palavras) para injetar em CADA prompt de criação de post desta semana."
 }}"""
 
@@ -344,10 +354,18 @@ def gerar_recomendacoes_cruzadas(analises_por_periodo, metricas=None):
         contexto_matematico += "CTAs líderes: " + " | ".join(f"{c} ({v:.4f})" for c, v in top_c) + "\n"
     contexto_matematico += f"Growth Score de referência: {gs_referencia:.4f}\n"
 
-    # Lógica 80/20
-    bombaram, top_10, growth_medio = [], [], gs_referencia
+    # Lógica 80/20 + Contraste com Piores 3
+    bombaram, top_10, piores_3, growth_medio = [], [], [], gs_referencia
     if metricas:
-        bombaram, top_10, growth_medio = _separar_grupos_posts(metricas)
+        bombaram, top_10, piores_3, growth_medio = _separar_grupos_posts(metricas)
+
+    # Resumo autônomo (Trava 15d + rankings genoma + quarentena)
+    aprendizado_autonomo = {}
+    try:
+        from core.analytics.decisor_aprendizado import gerar_resumo_aprendizado
+        aprendizado_autonomo = gerar_resumo_aprendizado(metricas or {})
+    except Exception as e_ap:
+        print(f"  ⚠️ Aviso aprendizado autônomo: {e_ap}")
 
     # Olhos da Rede (do Firestore)
     olhos_da_rede = ""
@@ -363,7 +381,7 @@ def gerar_recomendacoes_cruzadas(analises_por_periodo, metricas=None):
     # Chamada à IA
     recomendacoes_ia = None
     if bombaram or top_10:
-        prompt = _montar_prompt_estrategista(bombaram, top_10, growth_medio, contexto_matematico, olhos_da_rede, hipoteses_validadas)
+        prompt = _montar_prompt_estrategista(bombaram, top_10, growth_medio, contexto_matematico, olhos_da_rede, hipoteses_validadas, piores_3=piores_3)
         recomendacoes_ia = _chamar_ia_estrategista(prompt)
 
     if recomendacoes_ia:
@@ -393,6 +411,8 @@ def gerar_recomendacoes_cruzadas(analises_por_periodo, metricas=None):
         "ctas_testear":         recomendacoes_ia.get("ctas_testear", []),
         "ideias_de_narrativa":  recomendacoes_ia.get("ideias_de_narrativa", []),
         "aviso_estrategico":    recomendacoes_ia.get("aviso_estrategico", ""),
+        "regras_evitar":        recomendacoes_ia.get("regras_evitar", []),
+        "aprendizado_autonomo": aprendizado_autonomo,
         "posts_que_bombaram":   len(bombaram),
         "top_10_consistentes":  len(top_10),
         # Campo principal injetado em cada postagem

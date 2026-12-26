@@ -151,6 +151,10 @@ def analisar_padroes(dados_metricas, dias_limite=7):
     # --- Novas Dimensões Analíticas ---
     imagens_stats       = {}
     musicas_stats       = {}
+    musicas_reais_stats = {}
+    queries_video_stats = {}
+    animacoes_stats     = {}
+    efeitos_stats       = {}
     tons_stats          = {}
     estruturas_stats    = {}
     complexidades_stats = {}
@@ -187,6 +191,10 @@ def analisar_padroes(dados_metricas, dias_limite=7):
         
         imagem_cat    = info.get("categoria_imagem", "")
         musica_cat    = info.get("categoria_musica", "")
+        musica_real   = info.get("musica_real", "")
+        query_video   = info.get("query_video", "")
+        animacao      = info.get("animacao", "")
+        efeito        = info.get("efeito", "")
         tom_emocional = info.get("tom_emocional", "")
         estrutura     = info.get("estrutura_narrativa", "")
         complexidade  = info.get("complexidade", "")
@@ -230,6 +238,26 @@ def analisar_padroes(dados_metricas, dias_limite=7):
                 musicas_stats[musica_cat] = _stats_vazio()
             _acumular(musicas_stats[musica_cat], mets, info, formato)
 
+        if musica_real:
+            if musica_real not in musicas_reais_stats:
+                musicas_reais_stats[musica_real] = _stats_vazio()
+            _acumular(musicas_reais_stats[musica_real], mets, info, formato)
+
+        if query_video:
+            if query_video not in queries_video_stats:
+                queries_video_stats[query_video] = _stats_vazio()
+            _acumular(queries_video_stats[query_video], mets, info, formato)
+
+        if animacao:
+            if animacao not in animacoes_stats:
+                animacoes_stats[animacao] = _stats_vazio()
+            _acumular(animacoes_stats[animacao], mets, info, formato)
+
+        if efeito:
+            if efeito not in efeitos_stats:
+                efeitos_stats[efeito] = _stats_vazio()
+            _acumular(efeitos_stats[efeito], mets, info, formato)
+
         if tom_emocional:
             if tom_emocional not in tons_stats:
                 tons_stats[tom_emocional] = _stats_vazio()
@@ -261,7 +289,7 @@ def analisar_padroes(dados_metricas, dias_limite=7):
         return {"aviso": f"Nenhum post encontrado nos ultimos {dias_limite} dias."}
 
     # Calcula médias
-    for d in [temas_stats, formatos_stats, estilos_stats, ganchos_stats, ctas_stats, imagens_stats, musicas_stats, tons_stats, estruturas_stats, complexidades_stats]:
+    for d in [temas_stats, formatos_stats, estilos_stats, ganchos_stats, ctas_stats, imagens_stats, musicas_stats, musicas_reais_stats, queries_video_stats, animacoes_stats, efeitos_stats, tons_stats, estruturas_stats, complexidades_stats]:
         for k in d:
             d[k] = _medias(d[k])
 
@@ -291,8 +319,12 @@ def analisar_padroes(dados_metricas, dias_limite=7):
         "estilos_stats":  estilos_stats,
         "ganchos_stats":  ganchos_stats,
         "ctas_stats":     ctas_stats,
-        "imagens_stats":  imagens_stats,
-        "musicas_stats":  musicas_stats,
+        "imagens_stats":       imagens_stats,
+        "musicas_stats":       musicas_stats,
+        "musicas_reais_stats": musicas_reais_stats,
+        "queries_video_stats": queries_video_stats,
+        "animacoes_stats":     animacoes_stats,
+        "efeitos_stats":       efeitos_stats,
         "tons_stats":     tons_stats,
         "estruturas_stats": estruturas_stats,
         "complexidades_stats": complexidades_stats,
