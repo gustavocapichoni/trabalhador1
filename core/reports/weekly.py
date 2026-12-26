@@ -1,357 +1,283 @@
 import os
 import sys
 import json
-import time
 import requests
-import smtplib
 from datetime import datetime, timedelta, timezone
-from email.mime.text import MIMEText
-from email.header import Header
 from dotenv import load_dotenv
 
 # Garante que importações da raiz do projeto funcionem
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(ROOT_DIR)
 
-from core.config.state import carregar_estado
 from core.publisher.email_notifier import enviar_email_notificacao
 
-# Configura o terminal para aceitar UTF-8 (emojis) no Windows
 try:
     sys.stdout.reconfigure(encoding='utf-8')
 except AttributeError:
     pass
 
-# Carrega as variáveis de ambiente do .env se existir
 load_dotenv()
 
 IG_ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
 IG_ACCOUNT_ID = os.getenv("IG_ACCOUNT_ID")
-SMTP_EMAIL = os.getenv("SMTP_EMAIL")
-SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
-NOTIFY_EMAIL = os.getenv("NOTIFY_EMAIL")
-ESTADO_FILE = "estado.json"
-
+METRICAS_CONSOLIDADAS_FILE = "core/analytics/dados/metricas_consolidadas.json"
+RECOMENDACOES_FILE = "core/analytics/dados/recomendacoes.json"
 
 
 def obter_id_conta_instagram():
-    """Tenta descobrir o ID da conta do Instagram se não estiver explicitamente configurado."""
+    """Tenta descobrir o ID da conta do Instagram se não estiver configurado."""
     global IG_ACCOUNT_ID
     if IG_ACCOUNT_ID:
         return IG_ACCOUNT_ID
-        
     if not IG_ACCESS_TOKEN:
         return None
-        
-    print("🔍 IG_ACCOUNT_ID ausente no ambiente. Tentando descobrir automaticamente...")
     try:
         url_pages = f"https://graph.facebook.com/v19.0/me/accounts?access_token={IG_ACCESS_TOKEN}"
         res = requests.get(url_pages, timeout=15)
         if res.status_code == 200:
-            pages = res.json().get("data", [])
-            for page in pages:
-                page_id = page.get("id")
-                url_ig = f"https://graph.facebook.com/v19.0/{page_id}?fields=instagram_business_account&access_token={IG_ACCESS_TOKEN}"
+            for page in res.json().get("data", []):
+                url_ig = f"https://graph.facebook.com/v19.0/{page.get('id')}?fields=instagram_business_account&access_token={IG_ACCESS_TOKEN}"
                 res_ig = requests.get(url_ig, timeout=15)
                 if res_ig.status_code == 200:
-                    ig_data = res_ig.json()
-                    ig_biz = ig_data.get("instagram_business_account", {})
-                    ig_id = ig_biz.get("id")
+                    ig_id = res_ig.json().get("instagram_business_account", {}).get("id")
                     if ig_id:
-                        print(f"✅ Conta do Instagram encontrada: {ig_id}")
                         IG_ACCOUNT_ID = ig_id
                         return ig_id
-        else:
-            print(f"⚠️ Erro ao buscar páginas vinculadas: {res.text}")
     except Exception as e:
-        print(f"⚠️ Erro ao descobrir conta do Instagram automaticamente: {e}")
+        print(f"⚠️ Erro ao descobrir conta do Instagram: {e}")
     return None
+
 
 def obter_metricas_instagram(ig_id):
     if not ig_id or not IG_ACCESS_TOKEN:
         return None
-        
-    print(f"📊 Buscando métricas para a conta {ig_id}...")
     try:
         url = f"https://graph.facebook.com/v19.0/{ig_id}?fields=followers_count,media_count,name,username&access_token={IG_ACCESS_TOKEN}"
         res = requests.get(url, timeout=15)
         if res.status_code == 200:
             return res.json()
-        else:
-            print(f"⚠️ Erro ao consultar métricas da Meta API: {res.text}")
     except Exception as e:
-        print(f"⚠️ Erro de rede ao buscar métricas: {e}")
+        print(f"⚠️ Erro ao buscar métricas da Meta API: {e}")
     return None
 
-def carregar_historico_recente():
-    posts_recentes = []
-    from core.analytics.db import get_db
-    db = get_db()
-    if not db:
-        return posts_recentes
 
+def _carregar_leads_semana():
+    """Lê leads capturados nos últimos 7 dias e total acumulado com segmentação."""
+    resumo = {"total_geral": 0, "na_semana": 0, "areas": {}, "dores": {}}
     try:
-        limite_data = datetime.now(timezone.utc) - timedelta(days=7)
-        # Tenta pegar apenas da data para frente (string sorting)
-        limite_str = limite_data.strftime("%Y-%m-%d %H:%M:%S")
-        
-        docs = db.collection("historico_posts").where("data", ">=", limite_str).stream()
-        for doc in docs:
-            posts_recentes.append(doc.to_dict())
-            
-    except Exception as e:
-        print(f"⚠️ Erro ao consultar historico_posts: {e}")
-            
-    return posts_recentes
+        from core.analytics.db import get_db
+        db = get_db()
+        if not db:
+            return resumo
 
-def analisar_melhores_horarios():
-    """Lê os dados de métricas locais e calcula os 6 horários com maior média de views e detalha formatos, temas e abordagens campeãs."""
-    metricas_file = "core/analytics/dados/metricas.json"
-    if not os.path.exists(metricas_file):
-        return None
-        
-    try:
-        with open(metricas_file, "r", encoding="utf-8") as f:
-            dados = json.load(f)
-            
-        posts = dados.get("posts", {})
-        horarios = {}
-        
-        for post_id, info in posts.items():
-            info_post = info.get("info_post", {})
-            metricas = info.get("metricas", {})
-            
-            data_str = info_post.get("data")
-            if not data_str:
-                continue
-                
-            try:
-                hora = datetime.strptime(data_str, "%Y-%m-%d %H:%M:%S").hour
-            except:
-                continue
-                
-            views = metricas.get("views") or metricas.get("impressions") or metricas.get("plays") or 0
-            
-            if hora not in horarios:
-                horarios[hora] = {
-                    "total_views": 0, 
-                    "count": 0,
-                    "tipos": {},
-                    "temas": {},
-                    "estilos": {}
-                }
-                
-            horarios[hora]["total_views"] += views
-            horarios[hora]["count"] += 1
-            
-            tipo = info_post.get("tipo", "desconhecido").upper()
-            tema = info_post.get("tema", "desconhecido").lower()
-            estilo = info_post.get("estilo_copy", "padrão")
-            if estilo and ":" in estilo:
-                estilo = estilo.split(":")[0]
-            
-            horarios[hora]["tipos"][tipo] = horarios[hora]["tipos"].get(tipo, 0) + views
-            horarios[hora]["temas"][tema] = horarios[hora]["temas"].get(tema, 0) + views
-            horarios[hora]["estilos"][estilo] = horarios[hora]["estilos"].get(estilo, 0) + views
-            
-        ranking = []
-        for h, stats in horarios.items():
-            if stats["count"] > 0:
-                media = stats["total_views"] / stats["count"]
-                
-                melhor_tipo = max(stats["tipos"], key=stats["tipos"].get) if stats["tipos"] else "N/A"
-                melhor_tema = max(stats["temas"], key=stats["temas"].get) if stats["temas"] else "N/A"
-                melhor_estilo = max(stats["estilos"], key=stats["estilos"].get) if stats["estilos"] else "N/A"
-                
-                ranking.append({
-                    "hora": h, 
-                    "media": media, 
-                    "posts": stats["count"],
-                    "melhor_tipo": melhor_tipo,
-                    "melhor_tema": melhor_tema,
-                    "melhor_estilo": melhor_estilo
-                })
-                
-        ranking.sort(key=lambda x: x["media"], reverse=True)
-        return ranking[:6]
-    except Exception as e:
-        print(f"⚠️ Erro ao analisar horários: {e}")
-        return None
+        agora = datetime.now(timezone.utc)
+        limite = agora - timedelta(days=7)
 
-def obter_top_posts_semanais():
-    metricas_file = "core/analytics/dados/metricas.json"
-    if not os.path.exists(metricas_file):
-        return None
-        
-    try:
-        with open(metricas_file, "r", encoding="utf-8") as f:
-            dados = json.load(f)
-            
-        posts = dados.get("posts", {})
-        posts_semanais = []
-        limite_data = datetime.now(timezone.utc) - timedelta(days=7)
-        
-        for post_id, info in posts.items():
-            info_post = info.get("info_post", {})
-            metricas = info.get("metricas", {})
-            
-            data_str = info_post.get("data")
-            if not data_str:
-                continue
-                
-            try:
-                post_dt = datetime.strptime(data_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-            except:
-                continue
-                
-            if post_dt >= limite_data:
-                posts_semanais.append({
-                    "post_id": post_id,
-                    "data": data_str,
-                    "tipo": info_post.get("tipo", "desconhecido"),
-                    "tema": info_post.get("tema", "desconhecido"),
-                    "estilo": info_post.get("estilo_copy", "padrão"),
-                    "likes": metricas.get("likes", 0),
-                    "comments": metricas.get("comments", 0),
-                    "shares": metricas.get("shares", 0),
-                    "saved": metricas.get("saved", 0),
-                    "views": metricas.get("views") or metricas.get("impressions") or metricas.get("plays") or 0,
-                    "caption": metricas.get("caption", "") or info_post.get("legenda", ""),
-                    "frase_visual": info_post.get("frase_visual", ""),
-                    "permalink": metricas.get("permalink", "")
-                })
-        
-        top_views = sorted(posts_semanais, key=lambda x: x["views"], reverse=True)[:5]
-        top_likes = sorted(posts_semanais, key=lambda x: x["likes"], reverse=True)[:5]
-        top_shares = sorted(posts_semanais, key=lambda x: x["shares"], reverse=True)[:5]
-        top_saves = sorted(posts_semanais, key=lambda x: x["saved"], reverse=True)[:5]
-        
-        return {
-            "top_views": top_views,
-            "top_likes": top_likes,
-            "top_shares": top_shares,
-            "top_saves": top_saves
-        }
+        for doc in db.collection("leads").stream():
+            d = doc.to_dict() or {}
+            resumo["total_geral"] += 1
+
+            ts = d.get("data_captura") or d.get("timestamp") or d.get("created_at")
+            dt = None
+            if hasattr(ts, "timestamp"):
+                dt = datetime.fromtimestamp(ts.timestamp(), tz=timezone.utc)
+            elif isinstance(ts, str):
+                try:
+                    dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                except Exception:
+                    dt = None
+
+            if dt and dt >= limite:
+                resumo["na_semana"] += 1
+
+            area = d.get("area_relacionamento")
+            if area:
+                resumo["areas"][area] = resumo["areas"].get(area, 0) + 1
+            dor = d.get("dor_label") or d.get("dor_principal")
+            if dor:
+                resumo["dores"][dor] = resumo["dores"].get(dor, 0) + 1
     except Exception as e:
-        print(f"⚠️ Erro ao obter top posts semanais: {e}")
-        return None
+        print(f"⚠️ Erro ao ler leads no Firestore: {e}")
+    return resumo
+
+
+def _carregar_posts_semana():
+    """Carrega posts dos últimos 7 dias de metricas_consolidadas.json (ou Firestore)."""
+    dados = {}
+    if os.path.exists(METRICAS_CONSOLIDADAS_FILE):
+        try:
+            with open(METRICAS_CONSOLIDADAS_FILE, "r", encoding="utf-8") as f:
+                dados = json.load(f)
+        except Exception:
+            dados = {}
+
+    if not dados.get("posts"):
+        try:
+            from core.analytics.db import get_db
+            db = get_db()
+            if db:
+                posts_fb = {}
+                for doc in db.collection("metricas_posts").stream():
+                    posts_fb[doc.id] = doc.to_dict()
+                dados = {"posts": posts_fb}
+        except Exception:
+            pass
+
+    posts_semana = []
+    limite = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=7)
+    for pid, item in (dados.get("posts") or {}).items():
+        info = item.get("info_post", {})
+        mets = item.get("metricas", {})
+        data_str = info.get("data", "")
+        if not data_str:
+            continue
+        try:
+            dt = datetime.strptime(data_str[:19], "%Y-%m-%d %H:%M:%S")
+        except Exception:
+            continue
+        if dt < limite:
+            continue
+
+        posts_semana.append({
+            "post_id": pid,
+            "data": data_str,
+            "tipo": info.get("tipo", "post"),
+            "tema": info.get("tema", "—"),
+            "views": mets.get("views", mets.get("plays", mets.get("reach", 0))) or 0,
+            "likes": mets.get("likes", 0) or 0,
+            "comments": mets.get("comments", 0) or 0,
+            "shares": mets.get("shares", 0) or 0,
+            "saved": mets.get("saved", 0) or 0,
+            "profile_visits": mets.get("profile_visits", 0) or 0,
+            "permalink": mets.get("permalink", ""),
+        })
+    return posts_semana
+
+
+def _carregar_recomendacoes():
+    if os.path.exists(RECOMENDACOES_FILE):
+        try:
+            with open(RECOMENDACOES_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
 
 def gerar_e_enviar_relatorio():
-    print("📋 Gerando relatório semanal do Bot Instagram...")
+    print("📋 Gerando relatório semanal executivo (@codigodasabedoria.8)...")
     ig_id = obter_id_conta_instagram()
-    metrics = obter_metricas_instagram(ig_id)
-    posts = carregar_historico_recente()
-    
-    # Monta a mensagem do relatório
-    corpo = []
-    corpo.append("📊 RELATÓRIO SEMANAL — BOT INSTAGRAM 📊")
-    corpo.append("="*40)
-    
-    if metrics:
-        corpo.append(f"Nome da Conta: {metrics.get('name')}")
-        corpo.append(f"Username: @{metrics.get('username')}")
-        corpo.append(f"Seguidores: {metrics.get('followers_count')}")
-        corpo.append(f"Total de Publicações: {metrics.get('media_count')}")
-    else:
-        corpo.append("⚠️ Não foi possível obter métricas da Meta API para esta conta.")
-        
-    corpo.append("\n" + "="*40)
-    corpo.append(f"📝 RESUMO DE ATIVIDADE (Últimos 7 dias)")
-    corpo.append(f"Total de posts feitos pelo bot na semana: {len(posts)}")
-    corpo.append("="*40)
-    
-    if posts:
-        for idx, post in enumerate(posts, 1):
-            corpo.append(f"{idx}. [{post.get('data')}] Tipo: {post.get('tipo').upper()} | Tema: {post.get('tema')}")
-            if post.get("post_id"):
-                corpo.append(f"   ID: {post.get('post_id')}")
-    else:
-        corpo.append("Nenhum post registrado nos últimos 7 dias no arquivo de estado.")
-        
-    # --- Nova Seção: Top Destaques da Semana ---
-    corpo.append("\n" + "="*40)
-    corpo.append("🏆 DESTAQUES DA SEMANA (TOP 5) 🏆")
-    corpo.append("="*40)
-    
-    top_posts = obter_top_posts_semanais()
-    if top_posts and any(top_posts.values()):
-        # 1. Mais Visualizados
-        corpo.append("\n🎬 REELS/POSTS MAIS VISUALIZADOS:")
-        for idx, post in enumerate(top_posts["top_views"], 1):
-            caption_resumida = post["caption"][:60].replace("\n", " ") + "..." if post["caption"] else "Sem legenda"
-            frase_visual = f"\"{post['frase_visual']}\"" if post['frase_visual'] else "Não gravada"
-            corpo.append(f"   #{idx} - {post['views']} views | Tema: {post['tema']} | Tipo: {post['tipo']}")
-            corpo.append(f"       Frase Visual (Na tela): {frase_visual}")
-            corpo.append(f"       Legenda (Texto do Post): \"{caption_resumida}\"")
-            if post["permalink"]:
-                corpo.append(f"       Ver no Instagram: {post['permalink']}")
-                
-        # 2. Mais Curtidos
-        corpo.append("\n❤️ REELS/POSTS MAIS CURTIDOS:")
-        for idx, post in enumerate(top_posts["top_likes"], 1):
-            caption_resumida = post["caption"][:60].replace("\n", " ") + "..." if post["caption"] else "Sem legenda"
-            frase_visual = f"\"{post['frase_visual']}\"" if post['frase_visual'] else "Não gravada"
-            corpo.append(f"   #{idx} - {post['likes']} curtidas | Tema: {post['tema']} | Tipo: {post['tipo']}")
-            corpo.append(f"       Frase Visual (Na tela): {frase_visual}")
-            corpo.append(f"       Legenda (Texto do Post): \"{caption_resumida}\"")
-            if post["permalink"]:
-                corpo.append(f"       Ver no Instagram: {post['permalink']}")
-                
-        # 3. Mais Compartilhados
-        corpo.append("\n✈️ REELS/POSTS MAIS COMPARTILHADOS:")
-        for idx, post in enumerate(top_posts["top_shares"], 1):
-            caption_resumida = post["caption"][:60].replace("\n", " ") + "..." if post["caption"] else "Sem legenda"
-            frase_visual = f"\"{post['frase_visual']}\"" if post['frase_visual'] else "Não gravada"
-            corpo.append(f"   #{idx} - {post['shares']} envios | Tema: {post['tema']} | Tipo: {post['tipo']}")
-            corpo.append(f"       Frase Visual (Na tela): {frase_visual}")
-            corpo.append(f"       Legenda (Texto do Post): \"{caption_resumida}\"")
-            if post["permalink"]:
-                corpo.append(f"       Ver no Instagram: {post['permalink']}")
-                
-        # 4. Mais Salvos
-        corpo.append("\n📌 REELS/POSTS MAIS SALVOS (SAVES):")
-        for idx, post in enumerate(top_posts["top_saves"], 1):
-            caption_resumida = post["caption"][:60].replace("\n", " ") + "..." if post["caption"] else "Sem legenda"
-            frase_visual = f"\"{post['frase_visual']}\"" if post['frase_visual'] else "Não gravada"
-            corpo.append(f"   #{idx} - {post['saved']} salvamentos | Tema: {post['tema']} | Tipo: {post['tipo']}")
-            corpo.append(f"       Frase Visual (Na tela): {frase_visual}")
-            corpo.append(f"       Legenda (Texto do Post): \"{caption_resumida}\"")
-            if post["permalink"]:
-                corpo.append(f"       Ver no Instagram: {post['permalink']}")
-    else:
-        corpo.append("Ainda não há dados de métricas suficientes para listar os posts mais populares.")
+    ig_info = obter_metricas_instagram(ig_id)
+    leads = _carregar_leads_semana()
+    posts = _carregar_posts_semana()
+    recs = _carregar_recomendacoes()
 
-    # --- Nova Seção: Horários de Ouro ---
-    corpo.append("\n" + "="*40)
-    corpo.append("⏰ TOP 6 MELHORES HORÁRIOS (Média de Views/Plays)")
-    corpo.append("="*40)
-    
-    melhores_horarios = analisar_melhores_horarios()
-    if melhores_horarios:
-        for idx, item in enumerate(melhores_horarios, 1):
-            hora_str = f"{item['hora']:02d}:00"
-            corpo.append(
-                f"🏆 #{idx} - {hora_str} | Média: {int(item['media'])} views ({item['posts']} posts)\n"
-                f"       Melhor Formato: {item['melhor_tipo']} | Tema Vencedor: {item['melhor_tema']} | Abordagem: {item['melhor_estilo']}"
-            )
-        corpo.append("\n💡 Dica: Ajuste o agendamento no github actions (cron) para priorizar estes horários!")
+    from core.analytics.decisor_aprendizado import verificar_trava_15_dias
+    ap = recs.get("aprendizado_autonomo", {})
+    trava = ap.get("trava_15d") or verificar_trava_15_dias()
+
+    corpo = []
+    corpo.append("📊 RELATÓRIO SEMANAL EXECUTIVO — CÓDIGO DA SABEDORIA")
+    corpo.append("=" * 52)
+
+    # ── BLOCO 1: FUNIL E LEADS ──────────────────────────────────────────
+    corpo.append("\n1) FUNIL & LEADS DA SEMANA")
+    corpo.append("-" * 52)
+    if ig_info:
+        corpo.append(f"• Conta: @{ig_info.get('username')} | Seguidores atuais: {ig_info.get('followers_count', 0):,}")
+
+    total_views = sum(p["views"] for p in posts)
+    total_comments = sum(p["comments"] for p in posts)
+    total_visitas = sum(p["profile_visits"] for p in posts)
+    total_shares = sum(p["shares"] for p in posts)
+    corpo.append(f"• Posts analisados (7d): {len(posts)} | Views: {total_views:,} | Visitas perfil: {total_visitas:,}")
+    corpo.append(f"• Comentários (7d): {total_comments:,} | Compartilhamentos (7d): {total_shares:,}")
+    corpo.append(f"• Leads capturados (7d): {leads['na_semana']} | Total acumulado no banco: {leads['total_geral']}")
+
+    if leads["areas"]:
+        soma_a = sum(leads["areas"].values())
+        dist_a = " | ".join(
+            f"{k.upper()}: {round(v / soma_a * 100)}%"
+            for k, v in sorted(leads["areas"].items(), key=lambda x: x[1], reverse=True)
+        )
+        corpo.append(f"• Área escolhida no site: {dist_a}")
+    if leads["dores"]:
+        top_dor = max(leads["dores"].items(), key=lambda x: x[1])
+        corpo.append(f"• Dor #1 relatada pelos leads: {top_dor[0]} ({top_dor[1]}x)")
+
+    # ── BLOCO 2: CÉREBRO AUTÔNOMO (TRAVA 15D + 70/20/10) ────────────────
+    corpo.append("\n2) STATUS DO CÉREBRO AUTÔNOMO")
+    corpo.append("-" * 52)
+    if trava.get("destravado_efetivo"):
+        corpo.append(f"• Modo: ATIVO 70/20/10 ({trava.get('posts_maturados_janela', 0)} posts maturados na janela)")
     else:
-        corpo.append("Ainda não há dados suficientes para determinar os melhores horários.")
-        
-    corpo.append("\n" + "="*40)
-    corpo.append("Bot automático de postagens Instagram - Monitoramento Ativo")
-    
+        corpo.append(
+            f"• Modo: COLETA PURA (Trava 15 dias — Dia {trava.get('dias_passados', 0)}/15, "
+            f"faltam {trava.get('dias_restantes', 15)}d | Maturados: {trava.get('posts_maturados_janela', 0)})"
+        )
+
+    rankings = ap.get("rankings_genoma", {})
+    labels_dim = [
+        ("temas", "Melhor Tema"),
+        ("musicas", "Melhor Música"),
+        ("queries_video", "Melhor Cena/Query"),
+        ("animacoes", "Melhor Animação"),
+    ]
+    for dim, label in labels_dim:
+        rank_dim = rankings.get(dim, {})
+        if rank_dim:
+            campeao = next(iter(rank_dim.items()))
+            corpo.append(f"• {label}: {campeao[0]} (score {campeao[1]['score']:.4f} em {campeao[1]['count']}x)")
+
+    quarentenas = [f"{dim}: {', '.join(itens)}" for dim, itens in ap.get("quarentena", {}).items() if itens]
+    if quarentenas:
+        corpo.append(f"• Em quarentena automática: {' | '.join(quarentenas)}")
+
+    # ── BLOCO 3: O QUE FUNCIONOU VS. O QUE FALHOU ──────────────────────
+    corpo.append("\n3) O QUE FUNCIONOU VS. O QUE FALHOU (IA ESTRATEGISTA)")
+    corpo.append("-" * 52)
+    if recs.get("padroes_campeoes"):
+        corpo.append(f"• Padrões campeões: {recs['padroes_campeoes']}")
+    if recs.get("regras_evitar"):
+        corpo.append("• Erros a evitar (baseados nos 3 piores posts):")
+        for r in recs["regras_evitar"][:3]:
+            corpo.append(f"   - {r}")
+    if recs.get("aviso_estrategico"):
+        corpo.append(f"• Aviso estratégico: {recs['aviso_estrategico']}")
+    if not (recs.get("padroes_campeoes") or recs.get("regras_evitar") or recs.get("aviso_estrategico")):
+        corpo.append("• Aguardando fechamento semanal com dados do novo nicho.")
+
+    # ── BLOCO 4: TOP 3 POSTS POR FUNÇÃO REAL ────────────────────────────
+    corpo.append("\n4) TOP 3 POSTS DA SEMANA POR RESULTADO")
+    corpo.append("-" * 52)
+    if posts:
+        top_visita = max(posts, key=lambda x: x["profile_visits"])
+        top_coment = max(posts, key=lambda x: x["comments"])
+        top_vinculo = max(posts, key=lambda x: x["shares"] + x["saved"])
+
+        destaques = [
+            ("Descoberta (Visitas ao Perfil)", top_visita, f"{top_visita['profile_visits']} visitas | {top_visita['views']} views"),
+            ("Captura (Comentários)", top_coment, f"{top_coment['comments']} comentários | {top_coment['views']} views"),
+            ("Vínculo (Shares + Saves)", top_vinculo, f"{top_vinculo['shares']} shares + {top_vinculo['saved']} saves"),
+        ]
+        for titulo, p, resumo_m in destaques:
+            corpo.append(f"• {titulo}: [{p['tipo']}] {p['tema']} — {resumo_m}")
+            if p.get("permalink"):
+                corpo.append(f"  Link: {p['permalink']}")
+    else:
+        corpo.append("• Nenhum post com métricas nos últimos 7 dias.")
+
+    corpo.append("\n" + "=" * 52)
     mensagem_final = "\n".join(corpo)
-    print("\n--- Conteúdo do Relatório ---")
     print(mensagem_final)
-    print("-----------------------------\n")
-    
+
     enviar_email_notificacao(
-        assunto="📊 Relatório Semanal de Atividade - Instagram Bot",
-        mensagem=mensagem_final
+        assunto="📊 Relatório Semanal — Funil, Leads e Cérebro (@codigodasabedoria.8)",
+        mensagem=mensagem_final,
     )
 
+
 if __name__ == "__main__":
-    if not IG_ACCESS_TOKEN:
-        print("⚠️ IG_ACCESS_TOKEN não está configurado. Rodando relatório local apenas em modo log...")
     gerar_e_enviar_relatorio()
