@@ -1,5 +1,5 @@
 {
-    "atualizado_em": "2026-12-28 07:03:10 UTC",
+    "atualizado_em": "2026-12-28 11:03:53 UTC",
     "ciclos_utilizados": [
         "anual",
         "semestral",
@@ -7,58 +7,60 @@
         "mensal",
         "semanal"
     ],
-    "growth_score_referencia": 0.0345,
+    "growth_score_referencia": 0.0442,
     "icc_por_tema": {},
     "tema_maior_icc": null,
     "peso_final_temas": {
-        "Cantares (Cântico dos Cânticos)": 0.601,
-        "Provérbios de Salomão": 0.397,
+        "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": 0.377,
+        "Cantares (Cântico dos Cânticos)": 0.375,
+        "Provérbios de Salomão": 0.247,
         "Descoberto Automaticamente": 0.001
     },
     "peso_final_formatos": {
-        "reels_conquistador": 0.613,
-        "reels_leads": 0.336,
-        "reels": 0.052
+        "reels_conquistador": 0.591,
+        "reels_leads": 0.324,
+        "reels": 0.085
     },
     "peso_final_estilos": {
-        "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.355,
-        "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.283,
-        "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.188,
-        "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.174
+        "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.377,
+        "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.275,
+        "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.179,
+        "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.169
     },
     "ganchos_growth_score": {
-        "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": 0.0514,
+        "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": 0.0576,
         "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": 0.1245
     },
     "ctas_growth_score": {
-        "comentario": 0.0481,
-        "seguir": 0.0879,
+        "comentario": 0.0401,
         "salvamento": 0.071,
+        "seguir": 0.1266,
         "compartilhamento": 0.1184
     },
-    "vibe_da_semana": "Firme, direta e inegociável. A semana pede conversas francas sobre limites, respeito e o fim da tolerância a migalhas afetivas, falando de igual para igual com o leitor.",
-    "padroes_campeoes": "Uso de ganchos baseados em afirmações fortes e ousadas que confrontam o senso comum ('Se você não é prioridade...', 'A resposta mais elegante...'), combinados com temas de autonomia emocional e clareza de limites.",
+    "vibe_da_semana": "Firme, direta e realista. A semana exige conversas duras, mas necessárias, sobre limites e respeito, cortando o excesso de romantismo e focando na inteligência relacional pura.",
+    "padroes_campeoes": "Os posts que superaram a média utilizaram ganchos de Afirmação forte e Urgência/Alerta, combinados com quebras de crenças sobre valor próprio, dinamismo em amizades e comunicação assertiva sem drama.",
     "temas_prioritarios": [
+        "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)",
         "Cantares (Cântico dos Cânticos)",
         "Provérbios de Salomão"
     ],
     "ganchos_exclusivos": [
-        "Respeito não se pede chorando, se estabelece saindo.",
-        "O maior ladrão da sua paz não é o outro, é a permissão que você dá.",
-        "Quem aceita migalhas de afeto acaba passando fome emocional."
+        "O respeito não se pede implorando; ele é imposto pela qualidade dos seus limites.",
+        "Existe um acordo silencioso que está drenando a sua energia em todas as suas relações.",
+        "Quem aceita qualquer tratamento está assinando o atestado de irrelevância na vida dos outros."
     ],
     "ctas_testear": [
-        "Comente 'LIMITE' se você concorda que paz vale mais do que presença vazia.",
-        "Envie este post para quem precisa parar de implorar atenção."
+        "Comente 'LIMITE' se você vai mudar isso hoje.",
+        "Envie para quem precisa ler essa verdade agora."
     ],
     "ideias_de_narrativa": [
-        "Tema: Provérbios de Salomão | Gancho: Afirmação ousada | Desenvolvimento: Explicar que insistir em relações unilaterais drena a energia vital e que o silêncio é a resposta mais madura | CTA: Comentário",
-        "Tema: Cantares (Cântico dos Cânticos) | Gancho: Quebra de crença sobre prioridades | Desenvolvimento: Mostrar que quem quer estar presente cria espaço, e quem inventa desculpas está apenas ocupando lugar | CTA: Salvamento"
+        "Post 1: Tema: Como Fazer Amigos e Influenciar Pessoas | Gancho: Urgência/Alerta | Desenvolvimento: Explicar que interromper o outro para dar opinião não é diálogo, é competição por atenção. Quem quer influenciar, primeiro escuta até o fim. | CTA: Seguir",
+        "Post 2: Tema: Cantares | Gancho: Afirmação ousada | Desenvolvimento: Desconstruir a ideia de que o amor suporta tudo em silêncio. O afeto real exige reciprocidade ativa e presença genuína, não desculpas esfarrapadas. | CTA: Compartilhamento"
     ],
-    "aviso_estrategico": "Evitar posts sem ganchos definidos ou títulos vazios (como os que falharam zerando o growth score). Todo post deve abrir com um choque de realidade imediato nos primeiros segundos.",
+    "aviso_estrategico": "Evitar totalmente posts vazios ou sem contexto ('Descoberto Automaticamente' sem estrutura clara), pois eles despencaram no Growth Score. Garanta que o gancho traga impacto imediato nos primeiros segundos.",
     "regras_evitar": [
-        "Nunca publique conteúdos sem um gancho claro de afirmação ou urgência nos primeiros segundos.",
-        "Evite ganchos genéricos ou títulos sem conflito humano evidente."
+        "Evitar ganchos vagos ou textos sem uma chamada clara para reflexão prática.",
+        "Evitar tom religioso ou piegas; manter o foco estrito em inteligência humana e comportamental."
     ],
     "aprendizado_autonomo": {
         "trava_15d": {
@@ -68,21 +70,58 @@
             "data_inicio_nicho": "2026-12-26 00:00:00",
             "modo_padrao": "COLETA_PURA",
             "destravado_efetivo": false,
-            "posts_maturados_janela": 1,
-            "media_global_objetivo": 0.0
+            "posts_maturados_janela": 4,
+            "media_global_objetivo": 0.04262
         },
         "rankings_genoma": {
             "temas": {
+                "Provérbios de Salomão": {
+                    "score": 0.05683,
+                    "count": 3
+                },
                 "Descoberto Automaticamente": {
                     "score": 0.0,
                     "count": 1
                 }
             },
-            "ganchos": {},
-            "musicas": {},
-            "queries_video": {},
-            "animacoes": {},
-            "efeitos": {}
+            "ganchos": {
+                "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": {
+                    "score": 0.05683,
+                    "count": 3
+                }
+            },
+            "musicas": {
+                "8.MP3": {
+                    "score": 0.10764,
+                    "count": 1
+                },
+                "solarflex-vlogs-background-music-558275.mp3": {
+                    "score": 0.06286,
+                    "count": 1
+                },
+                "3.mp3": {
+                    "score": 0.0,
+                    "count": 1
+                }
+            },
+            "queries_video": {
+                "two friends talking coffee shop evening warm moody lighting cinematic 4k": {
+                    "score": 0.06286,
+                    "count": 1
+                }
+            },
+            "animacoes": {
+                "reveal": {
+                    "score": 0.06286,
+                    "count": 1
+                }
+            },
+            "efeitos": {
+                "warm_amber": {
+                    "score": 0.06286,
+                    "count": 1
+                }
+            }
         },
         "quarentena": {
             "temas": [],
@@ -93,30 +132,31 @@
             "efeitos": []
         }
     },
-    "posts_que_bombaram": 1,
+    "posts_que_bombaram": 2,
     "top_10_consistentes": 10,
-    "contexto_para_gemini": "Diretrizes @codigodasabedoria.8 para a semana: Foco absoluto em relacionamentos, limites, leitura de sinais e respeito, sem tom religioso. O tom deve ser firme, maduro e focado em quebrar crenças sobre dependência emocional e migalhas de afeto. Use ganchos de afirmação forte ('AFIRMAÇÃO — Abra com uma visão grandiosa e ousada') e foque nos temas Cantares e Provérbios de Salomão. Vá direto ao ponto, confrontando o leitor com a realidade de suas escolhas afetivas sem apelar para drama vazio.",
+    "contexto_para_gemini": "Você é o Estrategista Chefe da @codigodasabedoria.8. Nossa missão é falar sobre relacionamentos humanos, limites, comunicação e respeito sem tom religioso. O público responde intensamente a ganchos de Afirmação e Urgência/Alerta que quebram crenças sobre carência, amizades unilaterais e comunicação egoísta. Use linguagem firme, realista e empoderadora, baseada em Dale Carnegie, dinâmica de casais e sabedoria prática. Evite drama vazio; traga sempre uma chave mental de ação e respeito próprio.",
     "analises_raw": {
         "semanal": {
             "periodo_dias": 7,
-            "total_posts_analisados": 32,
-            "alcance_medio": 36.22,
-            "saves_medio": 0.19,
+            "total_posts_analisados": 34,
+            "alcance_medio": 34.26,
+            "saves_medio": 0.18,
             "distribuicao_temas": {
                 "Descoberto Automaticamente": 0.001,
-                "Provérbios de Salomão": 0.397,
-                "Cantares (Cântico dos Cânticos)": 0.601
+                "Provérbios de Salomão": 0.247,
+                "Cantares (Cântico dos Cânticos)": 0.375,
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": 0.377
             },
             "distribuicao_formatos": {
-                "reels_leads": 0.336,
-                "reels": 0.052,
-                "reels_conquistador": 0.613
+                "reels_leads": 0.324,
+                "reels": 0.085,
+                "reels_conquistador": 0.591
             },
             "distribuicao_estilos": {
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.355,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.283,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.188,
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.174
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.275,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.377,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.179,
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.169
             },
             "temas_stats": {
                 "Descoberto Automaticamente": {
@@ -130,9 +170,9 @@
                     "count": 21
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0548,
-                    "engagement_score": 64.33,
-                    "ctr_feed": 0.7882,
+                    "growth_score": 0.0545,
+                    "engagement_score": 64.2317,
+                    "ctr_feed": 0.7873,
                     "taxa_salvamento": 0.0057,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -158,6 +198,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": {
+                    "growth_score": 0.0833,
+                    "engagement_score": 37.625,
+                    "ctr_feed": 0.8,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 }
             },
             "formatos_stats": {
@@ -182,14 +232,14 @@
                     "count": 3
                 },
                 "reels": {
-                    "growth_score": 0.0105,
-                    "engagement_score": 68.4625,
-                    "ctr_feed": 1.382,
-                    "taxa_salvamento": 0.0019,
+                    "growth_score": 0.0179,
+                    "engagement_score": 68.7576,
+                    "ctr_feed": 1.3921,
+                    "taxa_salvamento": 0.0018,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 20
+                    "count": 21
                 },
                 "story_tarde": {
                     "growth_score": 0.0,
@@ -209,7 +259,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 3
                 },
                 "reels_conquistador": {
                     "growth_score": 0.1245,
@@ -224,44 +274,34 @@
             },
             "estilos_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 },
                 "aviso_ebook_semanal": {
                     "growth_score": 0.0,
@@ -272,18 +312,28 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "ganchos_stats": {
                 "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": {
-                    "growth_score": 0.0514,
-                    "engagement_score": 55.1325,
-                    "ctr_feed": 0.8003,
-                    "taxa_salvamento": 0.0024,
+                    "growth_score": 0.0576,
+                    "engagement_score": 51.572,
+                    "ctr_feed": 0.7997,
+                    "taxa_salvamento": 0.0019,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 8
+                    "count": 10
                 },
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
                     "growth_score": 0.1245,
@@ -298,24 +348,14 @@
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0481,
-                    "engagement_score": 68.034,
-                    "ctr_feed": 0.6982,
-                    "taxa_salvamento": 0.003,
+                    "growth_score": 0.0401,
+                    "engagement_score": 56.695,
+                    "ctr_feed": 0.5819,
+                    "taxa_salvamento": 0.0025,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
-                },
-                "seguir": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 6
                 },
                 "salvamento": {
                     "growth_score": 0.071,
@@ -326,6 +366,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 3
+                },
+                "seguir": {
+                    "growth_score": 0.1266,
+                    "engagement_score": 60.235,
+                    "ctr_feed": 1.4163,
+                    "taxa_salvamento": 0.0094,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "compartilhamento": {
                     "growth_score": 0.1184,
@@ -360,26 +410,36 @@
                     "count": 1
                 },
                 "Minimalista": {
-                    "growth_score": 0.0516,
-                    "engagement_score": 24.84,
-                    "ctr_feed": 0.7095,
-                    "taxa_salvamento": 0.0048,
+                    "growth_score": 0.0619,
+                    "engagement_score": 29.0033,
+                    "ctr_feed": 0.7388,
+                    "taxa_salvamento": 0.0031,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 4
+                    "count": 6
                 }
             },
             "musicas_stats": {
                 "Misterioso": {
-                    "growth_score": 0.0572,
-                    "engagement_score": 61.7533,
-                    "ctr_feed": 0.8571,
-                    "taxa_salvamento": 0.0064,
+                    "growth_score": 0.0842,
+                    "engagement_score": 64.98,
+                    "ctr_feed": 1.0415,
+                    "taxa_salvamento": 0.0047,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 3
+                    "count": 4
+                },
+                "Lofi": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "Acústico": {
                     "growth_score": 0.0977,
@@ -391,7 +451,7 @@
                     "conversao_perfil": 0.0,
                     "count": 5
                 },
-                "Lofi": {
+                "Sem Música": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -399,7 +459,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 1
                 }
             },
             "musicas_reais_stats": {
@@ -414,6 +474,16 @@
                     "count": 1
                 },
                 "Alan Walker - Faded.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -444,10 +514,40 @@
                     "count": 1
                 },
                 "8.MP3": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "0724.MP3": {
+                    "growth_score": 0.1184,
+                    "engagement_score": 53.55,
+                    "ctr_feed": 1.6,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "absolutesound-vocal-background-music-562024 (1).mp3": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -473,19 +573,9 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "absolutesound-vocal-background-music-562024 (1).mp3": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "0724.MP3": {
-                    "growth_score": 0.1184,
-                    "engagement_score": 53.55,
+                "Easy On Me - Adele.mp3": {
+                    "growth_score": 0.1667,
+                    "engagement_score": 75.25,
                     "ctr_feed": 1.6,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -493,17 +583,7 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                "solarflex-travel-558250.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -535,10 +615,30 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
+                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
                 "family dinner table warm lighting talking together evening cinematic 4k": {
                     "growth_score": 0.0801,
                     "engagement_score": 132.33,
                     "ctr_feed": 1.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -554,26 +654,6 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 }
             },
             "animacoes_stats": {
@@ -652,30 +732,30 @@
             },
             "tons_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -694,20 +774,20 @@
             },
             "estruturas_stats": {
                 "Problema-Solução": {
-                    "growth_score": 0.0636,
-                    "engagement_score": 65.0444,
-                    "ctr_feed": 0.8691,
-                    "taxa_salvamento": 0.0017,
+                    "growth_score": 0.0672,
+                    "engagement_score": 60.0591,
+                    "ctr_feed": 0.8565,
+                    "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 9
+                    "count": 11
                 },
                 "Ameaça-Alívio": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -716,14 +796,14 @@
             },
             "complexidades_stats": {
                 "Média": {
-                    "growth_score": 0.0573,
-                    "engagement_score": 51.17,
-                    "ctr_feed": 0.6786,
-                    "taxa_salvamento": 0.0032,
+                    "growth_score": 0.0636,
+                    "engagement_score": 47.71,
+                    "ctr_feed": 0.7082,
+                    "taxa_salvamento": 0.0024,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 6
+                    "count": 8
                 },
                 "Alta": {
                     "growth_score": 0.0605,
@@ -750,24 +830,25 @@
         },
         "mensal": {
             "periodo_dias": 30,
-            "total_posts_analisados": 32,
-            "alcance_medio": 36.22,
-            "saves_medio": 0.19,
+            "total_posts_analisados": 34,
+            "alcance_medio": 34.26,
+            "saves_medio": 0.18,
             "distribuicao_temas": {
                 "Descoberto Automaticamente": 0.001,
-                "Provérbios de Salomão": 0.397,
-                "Cantares (Cântico dos Cânticos)": 0.601
+                "Provérbios de Salomão": 0.247,
+                "Cantares (Cântico dos Cânticos)": 0.375,
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": 0.377
             },
             "distribuicao_formatos": {
-                "reels_leads": 0.336,
-                "reels": 0.052,
-                "reels_conquistador": 0.613
+                "reels_leads": 0.324,
+                "reels": 0.085,
+                "reels_conquistador": 0.591
             },
             "distribuicao_estilos": {
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.355,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.283,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.188,
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.174
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.275,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.377,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.179,
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.169
             },
             "temas_stats": {
                 "Descoberto Automaticamente": {
@@ -781,9 +862,9 @@
                     "count": 21
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0548,
-                    "engagement_score": 64.33,
-                    "ctr_feed": 0.7882,
+                    "growth_score": 0.0545,
+                    "engagement_score": 64.2317,
+                    "ctr_feed": 0.7873,
                     "taxa_salvamento": 0.0057,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -809,6 +890,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": {
+                    "growth_score": 0.0833,
+                    "engagement_score": 37.625,
+                    "ctr_feed": 0.8,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 }
             },
             "formatos_stats": {
@@ -833,14 +924,14 @@
                     "count": 3
                 },
                 "reels": {
-                    "growth_score": 0.0105,
-                    "engagement_score": 68.4625,
-                    "ctr_feed": 1.382,
-                    "taxa_salvamento": 0.0019,
+                    "growth_score": 0.0179,
+                    "engagement_score": 68.7576,
+                    "ctr_feed": 1.3921,
+                    "taxa_salvamento": 0.0018,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 20
+                    "count": 21
                 },
                 "story_tarde": {
                     "growth_score": 0.0,
@@ -860,7 +951,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 3
                 },
                 "reels_conquistador": {
                     "growth_score": 0.1245,
@@ -875,44 +966,34 @@
             },
             "estilos_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 },
                 "aviso_ebook_semanal": {
                     "growth_score": 0.0,
@@ -923,18 +1004,28 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "ganchos_stats": {
                 "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": {
-                    "growth_score": 0.0514,
-                    "engagement_score": 55.1325,
-                    "ctr_feed": 0.8003,
-                    "taxa_salvamento": 0.0024,
+                    "growth_score": 0.0576,
+                    "engagement_score": 51.572,
+                    "ctr_feed": 0.7997,
+                    "taxa_salvamento": 0.0019,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 8
+                    "count": 10
                 },
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
                     "growth_score": 0.1245,
@@ -949,24 +1040,14 @@
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0481,
-                    "engagement_score": 68.034,
-                    "ctr_feed": 0.6982,
-                    "taxa_salvamento": 0.003,
+                    "growth_score": 0.0401,
+                    "engagement_score": 56.695,
+                    "ctr_feed": 0.5819,
+                    "taxa_salvamento": 0.0025,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
-                },
-                "seguir": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 6
                 },
                 "salvamento": {
                     "growth_score": 0.071,
@@ -977,6 +1058,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 3
+                },
+                "seguir": {
+                    "growth_score": 0.1266,
+                    "engagement_score": 60.235,
+                    "ctr_feed": 1.4163,
+                    "taxa_salvamento": 0.0094,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "compartilhamento": {
                     "growth_score": 0.1184,
@@ -1011,26 +1102,36 @@
                     "count": 1
                 },
                 "Minimalista": {
-                    "growth_score": 0.0516,
-                    "engagement_score": 24.84,
-                    "ctr_feed": 0.7095,
-                    "taxa_salvamento": 0.0048,
+                    "growth_score": 0.0619,
+                    "engagement_score": 29.0033,
+                    "ctr_feed": 0.7388,
+                    "taxa_salvamento": 0.0031,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 4
+                    "count": 6
                 }
             },
             "musicas_stats": {
                 "Misterioso": {
-                    "growth_score": 0.0572,
-                    "engagement_score": 61.7533,
-                    "ctr_feed": 0.8571,
-                    "taxa_salvamento": 0.0064,
+                    "growth_score": 0.0842,
+                    "engagement_score": 64.98,
+                    "ctr_feed": 1.0415,
+                    "taxa_salvamento": 0.0047,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 3
+                    "count": 4
+                },
+                "Lofi": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "Acústico": {
                     "growth_score": 0.0977,
@@ -1042,7 +1143,7 @@
                     "conversao_perfil": 0.0,
                     "count": 5
                 },
-                "Lofi": {
+                "Sem Música": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -1050,7 +1151,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 1
                 }
             },
             "musicas_reais_stats": {
@@ -1065,6 +1166,16 @@
                     "count": 1
                 },
                 "Alan Walker - Faded.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -1095,10 +1206,40 @@
                     "count": 1
                 },
                 "8.MP3": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "0724.MP3": {
+                    "growth_score": 0.1184,
+                    "engagement_score": 53.55,
+                    "ctr_feed": 1.6,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "absolutesound-vocal-background-music-562024 (1).mp3": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -1124,19 +1265,9 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "absolutesound-vocal-background-music-562024 (1).mp3": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "0724.MP3": {
-                    "growth_score": 0.1184,
-                    "engagement_score": 53.55,
+                "Easy On Me - Adele.mp3": {
+                    "growth_score": 0.1667,
+                    "engagement_score": 75.25,
                     "ctr_feed": 1.6,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -1144,17 +1275,7 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                "solarflex-travel-558250.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -1186,10 +1307,30 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
+                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
                 "family dinner table warm lighting talking together evening cinematic 4k": {
                     "growth_score": 0.0801,
                     "engagement_score": 132.33,
                     "ctr_feed": 1.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1205,26 +1346,6 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 }
             },
             "animacoes_stats": {
@@ -1303,30 +1424,30 @@
             },
             "tons_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -1345,20 +1466,20 @@
             },
             "estruturas_stats": {
                 "Problema-Solução": {
-                    "growth_score": 0.0636,
-                    "engagement_score": 65.0444,
-                    "ctr_feed": 0.8691,
-                    "taxa_salvamento": 0.0017,
+                    "growth_score": 0.0672,
+                    "engagement_score": 60.0591,
+                    "ctr_feed": 0.8565,
+                    "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 9
+                    "count": 11
                 },
                 "Ameaça-Alívio": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -1367,14 +1488,14 @@
             },
             "complexidades_stats": {
                 "Média": {
-                    "growth_score": 0.0573,
-                    "engagement_score": 51.17,
-                    "ctr_feed": 0.6786,
-                    "taxa_salvamento": 0.0032,
+                    "growth_score": 0.0636,
+                    "engagement_score": 47.71,
+                    "ctr_feed": 0.7082,
+                    "taxa_salvamento": 0.0024,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 6
+                    "count": 8
                 },
                 "Alta": {
                     "growth_score": 0.0605,
@@ -1401,24 +1522,25 @@
         },
         "trimestral": {
             "periodo_dias": 90,
-            "total_posts_analisados": 32,
-            "alcance_medio": 36.22,
-            "saves_medio": 0.19,
+            "total_posts_analisados": 34,
+            "alcance_medio": 34.26,
+            "saves_medio": 0.18,
             "distribuicao_temas": {
                 "Descoberto Automaticamente": 0.001,
-                "Provérbios de Salomão": 0.397,
-                "Cantares (Cântico dos Cânticos)": 0.601
+                "Provérbios de Salomão": 0.247,
+                "Cantares (Cântico dos Cânticos)": 0.375,
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": 0.377
             },
             "distribuicao_formatos": {
-                "reels_leads": 0.336,
-                "reels": 0.052,
-                "reels_conquistador": 0.613
+                "reels_leads": 0.324,
+                "reels": 0.085,
+                "reels_conquistador": 0.591
             },
             "distribuicao_estilos": {
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.355,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.283,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.188,
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.174
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.275,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.377,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.179,
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.169
             },
             "temas_stats": {
                 "Descoberto Automaticamente": {
@@ -1432,9 +1554,9 @@
                     "count": 21
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0548,
-                    "engagement_score": 64.33,
-                    "ctr_feed": 0.7882,
+                    "growth_score": 0.0545,
+                    "engagement_score": 64.2317,
+                    "ctr_feed": 0.7873,
                     "taxa_salvamento": 0.0057,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1460,6 +1582,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": {
+                    "growth_score": 0.0833,
+                    "engagement_score": 37.625,
+                    "ctr_feed": 0.8,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 }
             },
             "formatos_stats": {
@@ -1484,14 +1616,14 @@
                     "count": 3
                 },
                 "reels": {
-                    "growth_score": 0.0105,
-                    "engagement_score": 68.4625,
-                    "ctr_feed": 1.382,
-                    "taxa_salvamento": 0.0019,
+                    "growth_score": 0.0179,
+                    "engagement_score": 68.7576,
+                    "ctr_feed": 1.3921,
+                    "taxa_salvamento": 0.0018,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 20
+                    "count": 21
                 },
                 "story_tarde": {
                     "growth_score": 0.0,
@@ -1511,7 +1643,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 3
                 },
                 "reels_conquistador": {
                     "growth_score": 0.1245,
@@ -1526,44 +1658,34 @@
             },
             "estilos_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 },
                 "aviso_ebook_semanal": {
                     "growth_score": 0.0,
@@ -1574,18 +1696,28 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "ganchos_stats": {
                 "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": {
-                    "growth_score": 0.0514,
-                    "engagement_score": 55.1325,
-                    "ctr_feed": 0.8003,
-                    "taxa_salvamento": 0.0024,
+                    "growth_score": 0.0576,
+                    "engagement_score": 51.572,
+                    "ctr_feed": 0.7997,
+                    "taxa_salvamento": 0.0019,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 8
+                    "count": 10
                 },
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
                     "growth_score": 0.1245,
@@ -1600,24 +1732,14 @@
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0481,
-                    "engagement_score": 68.034,
-                    "ctr_feed": 0.6982,
-                    "taxa_salvamento": 0.003,
+                    "growth_score": 0.0401,
+                    "engagement_score": 56.695,
+                    "ctr_feed": 0.5819,
+                    "taxa_salvamento": 0.0025,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
-                },
-                "seguir": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 6
                 },
                 "salvamento": {
                     "growth_score": 0.071,
@@ -1628,6 +1750,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 3
+                },
+                "seguir": {
+                    "growth_score": 0.1266,
+                    "engagement_score": 60.235,
+                    "ctr_feed": 1.4163,
+                    "taxa_salvamento": 0.0094,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "compartilhamento": {
                     "growth_score": 0.1184,
@@ -1662,26 +1794,36 @@
                     "count": 1
                 },
                 "Minimalista": {
-                    "growth_score": 0.0516,
-                    "engagement_score": 24.84,
-                    "ctr_feed": 0.7095,
-                    "taxa_salvamento": 0.0048,
+                    "growth_score": 0.0619,
+                    "engagement_score": 29.0033,
+                    "ctr_feed": 0.7388,
+                    "taxa_salvamento": 0.0031,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 4
+                    "count": 6
                 }
             },
             "musicas_stats": {
                 "Misterioso": {
-                    "growth_score": 0.0572,
-                    "engagement_score": 61.7533,
-                    "ctr_feed": 0.8571,
-                    "taxa_salvamento": 0.0064,
+                    "growth_score": 0.0842,
+                    "engagement_score": 64.98,
+                    "ctr_feed": 1.0415,
+                    "taxa_salvamento": 0.0047,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 3
+                    "count": 4
+                },
+                "Lofi": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "Acústico": {
                     "growth_score": 0.0977,
@@ -1693,7 +1835,7 @@
                     "conversao_perfil": 0.0,
                     "count": 5
                 },
-                "Lofi": {
+                "Sem Música": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -1701,7 +1843,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 1
                 }
             },
             "musicas_reais_stats": {
@@ -1716,6 +1858,16 @@
                     "count": 1
                 },
                 "Alan Walker - Faded.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -1746,10 +1898,40 @@
                     "count": 1
                 },
                 "8.MP3": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "0724.MP3": {
+                    "growth_score": 0.1184,
+                    "engagement_score": 53.55,
+                    "ctr_feed": 1.6,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "absolutesound-vocal-background-music-562024 (1).mp3": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -1775,19 +1957,9 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "absolutesound-vocal-background-music-562024 (1).mp3": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "0724.MP3": {
-                    "growth_score": 0.1184,
-                    "engagement_score": 53.55,
+                "Easy On Me - Adele.mp3": {
+                    "growth_score": 0.1667,
+                    "engagement_score": 75.25,
                     "ctr_feed": 1.6,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -1795,17 +1967,7 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                "solarflex-travel-558250.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -1837,10 +1999,30 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
+                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
                 "family dinner table warm lighting talking together evening cinematic 4k": {
                     "growth_score": 0.0801,
                     "engagement_score": 132.33,
                     "ctr_feed": 1.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -1856,26 +2038,6 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 }
             },
             "animacoes_stats": {
@@ -1954,30 +2116,30 @@
             },
             "tons_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -1996,20 +2158,20 @@
             },
             "estruturas_stats": {
                 "Problema-Solução": {
-                    "growth_score": 0.0636,
-                    "engagement_score": 65.0444,
-                    "ctr_feed": 0.8691,
-                    "taxa_salvamento": 0.0017,
+                    "growth_score": 0.0672,
+                    "engagement_score": 60.0591,
+                    "ctr_feed": 0.8565,
+                    "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 9
+                    "count": 11
                 },
                 "Ameaça-Alívio": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -2018,14 +2180,14 @@
             },
             "complexidades_stats": {
                 "Média": {
-                    "growth_score": 0.0573,
-                    "engagement_score": 51.17,
-                    "ctr_feed": 0.6786,
-                    "taxa_salvamento": 0.0032,
+                    "growth_score": 0.0636,
+                    "engagement_score": 47.71,
+                    "ctr_feed": 0.7082,
+                    "taxa_salvamento": 0.0024,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 6
+                    "count": 8
                 },
                 "Alta": {
                     "growth_score": 0.0605,
@@ -2052,24 +2214,25 @@
         },
         "semestral": {
             "periodo_dias": 180,
-            "total_posts_analisados": 32,
-            "alcance_medio": 36.22,
-            "saves_medio": 0.19,
+            "total_posts_analisados": 34,
+            "alcance_medio": 34.26,
+            "saves_medio": 0.18,
             "distribuicao_temas": {
                 "Descoberto Automaticamente": 0.001,
-                "Provérbios de Salomão": 0.397,
-                "Cantares (Cântico dos Cânticos)": 0.601
+                "Provérbios de Salomão": 0.247,
+                "Cantares (Cântico dos Cânticos)": 0.375,
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": 0.377
             },
             "distribuicao_formatos": {
-                "reels_leads": 0.336,
-                "reels": 0.052,
-                "reels_conquistador": 0.613
+                "reels_leads": 0.324,
+                "reels": 0.085,
+                "reels_conquistador": 0.591
             },
             "distribuicao_estilos": {
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.355,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.283,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.188,
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.174
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.275,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.377,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.179,
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.169
             },
             "temas_stats": {
                 "Descoberto Automaticamente": {
@@ -2083,9 +2246,9 @@
                     "count": 21
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0548,
-                    "engagement_score": 64.33,
-                    "ctr_feed": 0.7882,
+                    "growth_score": 0.0545,
+                    "engagement_score": 64.2317,
+                    "ctr_feed": 0.7873,
                     "taxa_salvamento": 0.0057,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2111,6 +2274,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": {
+                    "growth_score": 0.0833,
+                    "engagement_score": 37.625,
+                    "ctr_feed": 0.8,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 }
             },
             "formatos_stats": {
@@ -2135,14 +2308,14 @@
                     "count": 3
                 },
                 "reels": {
-                    "growth_score": 0.0105,
-                    "engagement_score": 68.4625,
-                    "ctr_feed": 1.382,
-                    "taxa_salvamento": 0.0019,
+                    "growth_score": 0.0179,
+                    "engagement_score": 68.7576,
+                    "ctr_feed": 1.3921,
+                    "taxa_salvamento": 0.0018,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 20
+                    "count": 21
                 },
                 "story_tarde": {
                     "growth_score": 0.0,
@@ -2162,7 +2335,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 3
                 },
                 "reels_conquistador": {
                     "growth_score": 0.1245,
@@ -2177,44 +2350,34 @@
             },
             "estilos_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 },
                 "aviso_ebook_semanal": {
                     "growth_score": 0.0,
@@ -2225,18 +2388,28 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "ganchos_stats": {
                 "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": {
-                    "growth_score": 0.0514,
-                    "engagement_score": 55.1325,
-                    "ctr_feed": 0.8003,
-                    "taxa_salvamento": 0.0024,
+                    "growth_score": 0.0576,
+                    "engagement_score": 51.572,
+                    "ctr_feed": 0.7997,
+                    "taxa_salvamento": 0.0019,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 8
+                    "count": 10
                 },
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
                     "growth_score": 0.1245,
@@ -2251,24 +2424,14 @@
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0481,
-                    "engagement_score": 68.034,
-                    "ctr_feed": 0.6982,
-                    "taxa_salvamento": 0.003,
+                    "growth_score": 0.0401,
+                    "engagement_score": 56.695,
+                    "ctr_feed": 0.5819,
+                    "taxa_salvamento": 0.0025,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
-                },
-                "seguir": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 6
                 },
                 "salvamento": {
                     "growth_score": 0.071,
@@ -2279,6 +2442,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 3
+                },
+                "seguir": {
+                    "growth_score": 0.1266,
+                    "engagement_score": 60.235,
+                    "ctr_feed": 1.4163,
+                    "taxa_salvamento": 0.0094,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "compartilhamento": {
                     "growth_score": 0.1184,
@@ -2313,26 +2486,36 @@
                     "count": 1
                 },
                 "Minimalista": {
-                    "growth_score": 0.0516,
-                    "engagement_score": 24.84,
-                    "ctr_feed": 0.7095,
-                    "taxa_salvamento": 0.0048,
+                    "growth_score": 0.0619,
+                    "engagement_score": 29.0033,
+                    "ctr_feed": 0.7388,
+                    "taxa_salvamento": 0.0031,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 4
+                    "count": 6
                 }
             },
             "musicas_stats": {
                 "Misterioso": {
-                    "growth_score": 0.0572,
-                    "engagement_score": 61.7533,
-                    "ctr_feed": 0.8571,
-                    "taxa_salvamento": 0.0064,
+                    "growth_score": 0.0842,
+                    "engagement_score": 64.98,
+                    "ctr_feed": 1.0415,
+                    "taxa_salvamento": 0.0047,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 3
+                    "count": 4
+                },
+                "Lofi": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "Acústico": {
                     "growth_score": 0.0977,
@@ -2344,7 +2527,7 @@
                     "conversao_perfil": 0.0,
                     "count": 5
                 },
-                "Lofi": {
+                "Sem Música": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -2352,7 +2535,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 1
                 }
             },
             "musicas_reais_stats": {
@@ -2367,6 +2550,16 @@
                     "count": 1
                 },
                 "Alan Walker - Faded.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -2397,10 +2590,40 @@
                     "count": 1
                 },
                 "8.MP3": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "0724.MP3": {
+                    "growth_score": 0.1184,
+                    "engagement_score": 53.55,
+                    "ctr_feed": 1.6,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "absolutesound-vocal-background-music-562024 (1).mp3": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -2426,19 +2649,9 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "absolutesound-vocal-background-music-562024 (1).mp3": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "0724.MP3": {
-                    "growth_score": 0.1184,
-                    "engagement_score": 53.55,
+                "Easy On Me - Adele.mp3": {
+                    "growth_score": 0.1667,
+                    "engagement_score": 75.25,
                     "ctr_feed": 1.6,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -2446,17 +2659,7 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                "solarflex-travel-558250.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -2488,10 +2691,30 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
+                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
                 "family dinner table warm lighting talking together evening cinematic 4k": {
                     "growth_score": 0.0801,
                     "engagement_score": 132.33,
                     "ctr_feed": 1.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2507,26 +2730,6 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 }
             },
             "animacoes_stats": {
@@ -2605,30 +2808,30 @@
             },
             "tons_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -2647,20 +2850,20 @@
             },
             "estruturas_stats": {
                 "Problema-Solução": {
-                    "growth_score": 0.0636,
-                    "engagement_score": 65.0444,
-                    "ctr_feed": 0.8691,
-                    "taxa_salvamento": 0.0017,
+                    "growth_score": 0.0672,
+                    "engagement_score": 60.0591,
+                    "ctr_feed": 0.8565,
+                    "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 9
+                    "count": 11
                 },
                 "Ameaça-Alívio": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -2669,14 +2872,14 @@
             },
             "complexidades_stats": {
                 "Média": {
-                    "growth_score": 0.0573,
-                    "engagement_score": 51.17,
-                    "ctr_feed": 0.6786,
-                    "taxa_salvamento": 0.0032,
+                    "growth_score": 0.0636,
+                    "engagement_score": 47.71,
+                    "ctr_feed": 0.7082,
+                    "taxa_salvamento": 0.0024,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 6
+                    "count": 8
                 },
                 "Alta": {
                     "growth_score": 0.0605,
@@ -2703,24 +2906,25 @@
         },
         "anual": {
             "periodo_dias": 365,
-            "total_posts_analisados": 32,
-            "alcance_medio": 36.22,
-            "saves_medio": 0.19,
+            "total_posts_analisados": 34,
+            "alcance_medio": 34.26,
+            "saves_medio": 0.18,
             "distribuicao_temas": {
                 "Descoberto Automaticamente": 0.001,
-                "Provérbios de Salomão": 0.397,
-                "Cantares (Cântico dos Cânticos)": 0.601
+                "Provérbios de Salomão": 0.247,
+                "Cantares (Cântico dos Cânticos)": 0.375,
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": 0.377
             },
             "distribuicao_formatos": {
-                "reels_leads": 0.336,
-                "reels": 0.052,
-                "reels_conquistador": 0.613
+                "reels_leads": 0.324,
+                "reels": 0.085,
+                "reels_conquistador": 0.591
             },
             "distribuicao_estilos": {
-                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.355,
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.283,
-                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.188,
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.174
+                "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": 0.275,
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": 0.377,
+                "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": 0.179,
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": 0.169
             },
             "temas_stats": {
                 "Descoberto Automaticamente": {
@@ -2734,9 +2938,9 @@
                     "count": 21
                 },
                 "Provérbios de Salomão": {
-                    "growth_score": 0.0548,
-                    "engagement_score": 64.33,
-                    "ctr_feed": 0.7882,
+                    "growth_score": 0.0545,
+                    "engagement_score": 64.2317,
+                    "ctr_feed": 0.7873,
                     "taxa_salvamento": 0.0057,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -2762,6 +2966,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Como Fazer Amigos e Influenciar Pessoas (Dale Carnegie)": {
+                    "growth_score": 0.0833,
+                    "engagement_score": 37.625,
+                    "ctr_feed": 0.8,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 }
             },
             "formatos_stats": {
@@ -2786,14 +3000,14 @@
                     "count": 3
                 },
                 "reels": {
-                    "growth_score": 0.0105,
-                    "engagement_score": 68.4625,
-                    "ctr_feed": 1.382,
-                    "taxa_salvamento": 0.0019,
+                    "growth_score": 0.0179,
+                    "engagement_score": 68.7576,
+                    "ctr_feed": 1.3921,
+                    "taxa_salvamento": 0.0018,
                     "taxa_compartilhamento": 0.0008,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 20
+                    "count": 21
                 },
                 "story_tarde": {
                     "growth_score": 0.0,
@@ -2813,7 +3027,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 3
                 },
                 "reels_conquistador": {
                     "growth_score": 0.1245,
@@ -2828,44 +3042,34 @@
             },
             "estilos_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 },
                 "aviso_ebook_semanal": {
                     "growth_score": 0.0,
@@ -2876,18 +3080,28 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 1
+                },
+                "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
                 }
             },
             "ganchos_stats": {
                 "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.": {
-                    "growth_score": 0.0514,
-                    "engagement_score": 55.1325,
-                    "ctr_feed": 0.8003,
-                    "taxa_salvamento": 0.0024,
+                    "growth_score": 0.0576,
+                    "engagement_score": 51.572,
+                    "ctr_feed": 0.7997,
+                    "taxa_salvamento": 0.0019,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 8
+                    "count": 10
                 },
                 "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.": {
                     "growth_score": 0.1245,
@@ -2902,24 +3116,14 @@
             },
             "ctas_stats": {
                 "comentario": {
-                    "growth_score": 0.0481,
-                    "engagement_score": 68.034,
-                    "ctr_feed": 0.6982,
-                    "taxa_salvamento": 0.003,
+                    "growth_score": 0.0401,
+                    "engagement_score": 56.695,
+                    "ctr_feed": 0.5819,
+                    "taxa_salvamento": 0.0025,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 5
-                },
-                "seguir": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
+                    "count": 6
                 },
                 "salvamento": {
                     "growth_score": 0.071,
@@ -2930,6 +3134,16 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 3
+                },
+                "seguir": {
+                    "growth_score": 0.1266,
+                    "engagement_score": 60.235,
+                    "ctr_feed": 1.4163,
+                    "taxa_salvamento": 0.0094,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "compartilhamento": {
                     "growth_score": 0.1184,
@@ -2964,26 +3178,36 @@
                     "count": 1
                 },
                 "Minimalista": {
-                    "growth_score": 0.0516,
-                    "engagement_score": 24.84,
-                    "ctr_feed": 0.7095,
-                    "taxa_salvamento": 0.0048,
+                    "growth_score": 0.0619,
+                    "engagement_score": 29.0033,
+                    "ctr_feed": 0.7388,
+                    "taxa_salvamento": 0.0031,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 4
+                    "count": 6
                 }
             },
             "musicas_stats": {
                 "Misterioso": {
-                    "growth_score": 0.0572,
-                    "engagement_score": 61.7533,
-                    "ctr_feed": 0.8571,
-                    "taxa_salvamento": 0.0064,
+                    "growth_score": 0.0842,
+                    "engagement_score": 64.98,
+                    "ctr_feed": 1.0415,
+                    "taxa_salvamento": 0.0047,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 3
+                    "count": 4
+                },
+                "Lofi": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 2
                 },
                 "Acústico": {
                     "growth_score": 0.0977,
@@ -2995,7 +3219,7 @@
                     "conversao_perfil": 0.0,
                     "count": 5
                 },
-                "Lofi": {
+                "Sem Música": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -3003,7 +3227,7 @@
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 2
+                    "count": 1
                 }
             },
             "musicas_reais_stats": {
@@ -3018,6 +3242,16 @@
                     "count": 1
                 },
                 "Alan Walker - Faded.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -3048,10 +3282,40 @@
                     "count": 1
                 },
                 "8.MP3": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "0724.MP3": {
+                    "growth_score": 0.1184,
+                    "engagement_score": 53.55,
+                    "ctr_feed": 1.6,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "absolutesound-vocal-background-music-562024 (1).mp3": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -3077,19 +3341,9 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "absolutesound-vocal-background-music-562024 (1).mp3": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "0724.MP3": {
-                    "growth_score": 0.1184,
-                    "engagement_score": 53.55,
+                "Easy On Me - Adele.mp3": {
+                    "growth_score": 0.1667,
+                    "engagement_score": 75.25,
                     "ctr_feed": 1.6,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
@@ -3097,17 +3351,7 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
-                "Serhat-Durmus-Hislerim-_feat.-Zerrin_-__.mp3": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "alex-morgan-islamic-islamic-music-545510.mp3": {
+                "solarflex-travel-558250.mp3": {
                     "growth_score": 0.0,
                     "engagement_score": 0.0,
                     "ctr_feed": 0.0,
@@ -3139,10 +3383,30 @@
                     "conversao_perfil": 0.0,
                     "count": 1
                 },
+                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
+                    "growth_score": 0.0,
+                    "engagement_score": 0.0,
+                    "ctr_feed": 0.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
                 "family dinner table warm lighting talking together evening cinematic 4k": {
                     "growth_score": 0.0801,
                     "engagement_score": 132.33,
                     "ctr_feed": 1.0,
+                    "taxa_salvamento": 0.0,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 1
+                },
+                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
+                    "growth_score": 0.0408,
+                    "engagement_score": 69.92,
+                    "ctr_feed": 1.2308,
                     "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
@@ -3158,26 +3422,6 @@
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 2
-                },
-                "couple sitting sofa talking evening warm lamp moody cinematic 4k": {
-                    "growth_score": 0.0408,
-                    "engagement_score": 69.92,
-                    "ctr_feed": 1.2308,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
-                },
-                "hands holding close up warm golden light emotional night cinematic aesthetic 4k": {
-                    "growth_score": 0.0,
-                    "engagement_score": 0.0,
-                    "ctr_feed": 0.0,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 1
                 }
             },
             "animacoes_stats": {
@@ -3256,30 +3500,30 @@
             },
             "tons_stats": {
                 "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')": {
-                    "growth_score": 0.0832,
-                    "engagement_score": 82.4,
-                    "ctr_feed": 0.9978,
-                    "taxa_salvamento": 0.0038,
+                    "growth_score": 0.0666,
+                    "engagement_score": 65.92,
+                    "ctr_feed": 0.7982,
+                    "taxa_salvamento": 0.003,
+                    "taxa_compartilhamento": 0.0,
+                    "taxa_visita_perfil": 0.0,
+                    "conversao_perfil": 0.0,
+                    "count": 5
+                },
+                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
+                    "growth_score": 0.0913,
+                    "engagement_score": 65.2825,
+                    "ctr_feed": 1.05,
+                    "taxa_salvamento": 0.0,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
                     "count": 4
                 },
-                "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')": {
-                    "growth_score": 0.0662,
-                    "engagement_score": 61.96,
-                    "ctr_feed": 0.8667,
-                    "taxa_salvamento": 0.0,
-                    "taxa_compartilhamento": 0.0,
-                    "taxa_visita_perfil": 0.0,
-                    "conversao_perfil": 0.0,
-                    "count": 3
-                },
                 "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')": {
-                    "growth_score": 0.044,
-                    "engagement_score": 22.905,
-                    "ctr_feed": 0.619,
-                    "taxa_salvamento": 0.0096,
+                    "growth_score": 0.0432,
+                    "engagement_score": 22.61,
+                    "ctr_feed": 0.6163,
+                    "taxa_salvamento": 0.0094,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -3298,20 +3542,20 @@
             },
             "estruturas_stats": {
                 "Problema-Solução": {
-                    "growth_score": 0.0636,
-                    "engagement_score": 65.0444,
-                    "ctr_feed": 0.8691,
-                    "taxa_salvamento": 0.0017,
+                    "growth_score": 0.0672,
+                    "engagement_score": 60.0591,
+                    "ctr_feed": 0.8565,
+                    "taxa_salvamento": 0.0014,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 9
+                    "count": 11
                 },
                 "Ameaça-Alívio": {
-                    "growth_score": 0.0879,
-                    "engagement_score": 45.81,
-                    "ctr_feed": 1.2381,
-                    "taxa_salvamento": 0.0192,
+                    "growth_score": 0.0865,
+                    "engagement_score": 45.22,
+                    "ctr_feed": 1.2326,
+                    "taxa_salvamento": 0.0189,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
@@ -3320,14 +3564,14 @@
             },
             "complexidades_stats": {
                 "Média": {
-                    "growth_score": 0.0573,
-                    "engagement_score": 51.17,
-                    "ctr_feed": 0.6786,
-                    "taxa_salvamento": 0.0032,
+                    "growth_score": 0.0636,
+                    "engagement_score": 47.71,
+                    "ctr_feed": 0.7082,
+                    "taxa_salvamento": 0.0024,
                     "taxa_compartilhamento": 0.0,
                     "taxa_visita_perfil": 0.0,
                     "conversao_perfil": 0.0,
-                    "count": 6
+                    "count": 8
                 },
                 "Alta": {
                     "growth_score": 0.0605,
