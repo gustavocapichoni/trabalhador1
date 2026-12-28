@@ -213,13 +213,13 @@ def main():
 
             conteudo = {
                 "frase": [
-                    f"Gente, o e-book \"{_titulo_ebook}\" da semana já foi liberado no seu e-mail.",
-                    "Não recebeu ou ainda não é inscrito? Responde \"SABEDORIA\" que eu te mando o link direto no Direct — ou acessa pelo link da bio.",
-                    "Toda semana um e-book pro seu crescimento — de finanças a comportamento, pra dar um up na sua jornada."
+                    f"O guia visual \"{_titulo_ebook}\" da semana já foi liberado no seu e-mail.",
+                    "Não recebeu ou ainda não se cadastrou? Comenta \"SABEDORIA\" no vídeo de hoje ou acessa pelo link da bio.",
+                    "Toda semana um mapa prático para suas relações — casal, família e amizades."
                 ],
                 "usar_musica": True,
             }
-            tema_escolhido = "disciplina"
+            tema_escolhido = "casais"
             estilo_escolhido = "aviso_ebook_semanal"
             print(f"📣 [Story E-book] Copy direta ativada (dia={_agora_brt.strftime('%A')}) | e-book: '{_titulo_ebook}'")
         else:
