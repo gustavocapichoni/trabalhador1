@@ -3,59 +3,59 @@
     "hipoteses": [
         {
             "amostra": 2,
-            "metrica_alvo": "growth_score",
-            "status": "em_observacao",
             "id": "h7aa588",
             "confianca": 0.5,
-            "hipotese": "Ganchos do tipo 'AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.' geram maior crescimento de perfil do que outros ganchos.",
             "grupo_a": "AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.",
+            "hipotese": "Ganchos do tipo 'AFIRMAÇÃO — Abra com uma visão grandiosa e ousada.' geram maior crescimento de perfil do que outros ganchos.",
+            "metrica_alvo": "growth_score",
+            "status": "em_observacao",
+            "grupo_b": "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio.",
+            "criada_em": "2026-12-28",
             "variaveis_testadas": [
                 "gancho_categoria"
-            ],
-            "criada_em": "2026-12-28",
-            "grupo_b": "URGÊNCIA / ALERTA — Mostre o custo silencioso de continuar adiando ou errando hoje. Tom firme, sem apelar para drama vazio."
+            ]
         },
         {
             "amostra": 2,
-            "metrica_alvo": "growth_score",
-            "status": "em_observacao",
             "id": "he5e3a0",
             "confianca": 0.5,
-            "hipotese": "CTA do tipo 'seguir' gera mais conversão de seguidores.",
             "grupo_a": "seguir",
-            "variaveis_testadas": [
-                "tipo_cta"
-            ],
-            "criada_em": "2026-12-28",
-            "grupo_b": "comentario"
-        },
-        {
-            "amostra": 1,
+            "hipotese": "CTA do tipo 'seguir' gera mais conversão de seguidores.",
             "metrica_alvo": "growth_score",
             "status": "em_observacao",
-            "id": "ha27e78",
-            "confianca": 0.5,
-            "hipotese": "Ganchos baseados em CURIOSIDADE convertem 25% mais seguidores do que ganchos genéricos.",
-            "grupo_a": "curiosidade",
-            "variaveis_testadas": [
-                "gancho_categoria"
-            ],
+            "grupo_b": "comentario",
             "criada_em": "2026-12-28",
-            "grupo_b": "generico"
+            "variaveis_testadas": [
+                "tipo_cta"
+            ]
         },
         {
             "amostra": 1,
-            "metrica_alvo": "conversao_perfil",
+            "id": "ha27e78",
+            "confianca": 0.5,
+            "grupo_a": "curiosidade",
+            "hipotese": "Ganchos baseados em CURIOSIDADE convertem 25% mais seguidores do que ganchos genéricos.",
+            "metrica_alvo": "growth_score",
             "status": "em_observacao",
+            "grupo_b": "generico",
+            "criada_em": "2026-12-28",
+            "variaveis_testadas": [
+                "gancho_categoria"
+            ]
+        },
+        {
+            "amostra": 1,
             "id": "hc29b6f",
             "confianca": 0.5,
-            "hipotese": "Posts com foco em CASAIS e LIMITES geram mais compartilhamentos e salvamentos.",
             "grupo_a": "casais",
+            "hipotese": "Posts com foco em CASAIS e LIMITES geram mais compartilhamentos e salvamentos.",
+            "metrica_alvo": "conversao_perfil",
+            "status": "em_observacao",
+            "grupo_b": "outros",
+            "criada_em": "2026-12-28",
             "variaveis_testadas": [
                 "tema"
-            ],
-            "criada_em": "2026-12-28",
-            "grupo_b": "outros"
+            ]
         }
     ]
 }
