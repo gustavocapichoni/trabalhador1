@@ -4,82 +4,82 @@ import random
 # ESTILOS DE COPY (abordagem narrativa / tons)
 # ==========================================
 ESTILOS_COPY = [
-    "Fazer uma pergunta: crie curiosidade abrindo uma lacuna na mente do leitor (ex: 'Você acredita que controla sua própria mente?')",
-    "Criar um conflito interno: exponha uma contradição de comportamento cotidiana (ex: 'Você quer mudar de vida, mas repete os mesmos hábitos.')",
-    "Quebrar uma crença: vá contra o senso comum imediatamente (ex: 'O maior erro é achar que falta tempo.')",
-    "Prometer revelar algo: instigue o leitor com um segredo ou mecânica oculta (ex: 'Existe uma mentira silenciosa que está destruindo sua paz.')",
+    "Identificar e explicar: apresente uma situação real do cotidiano e mostre o mecanismo psicológico por trás dela.",
+    "Quebrar um padrão: desfaça um mito comum nos relacionamentos e mostre a atitude prática que resolve.",
+    "Passo a passo direto: ensine uma mudança simples de comportamento com exemplo real de como aplicar hoje.",
+    "Causa e transformação: mostre como um pequeno ajuste na comunicação ou nos limites muda o clima da relação.",
 ]
 
 # ==========================================
-# GANCHOS ORGANIZADOS POR CATEGORIA (GUIA 50 GANCHOS VIRAIS 2026 + CLÁSSICOS)
-# Frases autorais, no singular direto, de alta retenção e impacto emocional.
+# GANCHOS ORGANIZADOS POR CATEGORIA (RELACIONAMENTOS: AMOR, FAMÍLIA, AMIZADES)
+# Foco construtivo: identificar situações reais, explicar o porquê e ensinar como agir.
 # ==========================================
 GANCHOS_POR_CATEGORIA = {
-    # 01. Leitura de Sinais / Curiosidade Relacional
+    # 01. Compreensão / Psicologia dos Vínculos
     "curiosidade": [
-        "O sinal silencioso de que alguém perdeu o respeito por você.",
-        "Por que certas amizades somem quando você começa a crescer.",
-        "O que uma pessoa revela nos primeiros 5 minutos de conversa.",
-        "Existe um detalhe que mostra quem realmente está do seu lado.",
-        "Por que quem você mais ama às vezes não se sente amado.",
-        "O que acontece dentro de casa quando você para de reagir na raiva.",
+        "Por que duas pessoas que se amam entram na mesma discussão toda semana.",
+        "O que realmente faz alguém se sentir ouvido em uma conversa difícil.",
+        "Por que certos conflitos em família se repetem mesmo quando há boa intenção.",
+        "O detalhe na forma de falar que muda a reação do outro na hora.",
+        "Por que confiar não é esperar perfeição, mas observar consistência.",
+        "O que acontece na relação quando você troca acusação por clareza.",
     ],
-    # 02. Quebra de Padrão / Limites
+    # 02. Quebra de Mito / Construção Saudável
     "negacao": [
-        "Amar alguém não significa aceitar tudo em silêncio.",
-        "Parar de agradar todo mundo é o único jeito de ser respeitado.",
-        "Não é falta de amor no casal — é erro de linguagem.",
-        "Nem todo mundo que senta à sua mesa torce pela sua paz.",
-        "Evitar conversa difícil não preserva a relação; só adia o desgaste.",
-        "Família não é desculpa para invadir seus limites.",
+        "Amar alguém não é adivinhar o que o outro sente — é aprender a perguntar.",
+        "Colocar limite não é falta de afeto; é o que permite a relação continuar saudável.",
+        "Evitar conversa difícil não protege o vínculo; só impede a solução.",
+        "Não é falta de amor no casal — muitas vezes é falta de alinhamento.",
+        "Amizade saudável não exige disponibilidade total, exige reciprocidade.",
+        "Respeito em família se constrói com diálogo claro, não com silêncio forçado.",
     ],
-    # 03. Alerta / Desgaste Silencioso
+    # 03. Alerta Construtivo / Prevenção de Desgaste
     "medo_urgencia": [
-        "Esse hábito pequeno está esfriando seu relacionamento todo dia.",
-        "Se você precisa implorar por atenção, já passou da hora de parar.",
-        "3 sinais de que você está carregando uma amizade sozinho.",
-        "O erro na comunicação que transforma qualquer conversa em briga.",
-        "Quando o silêncio vira punição, o vínculo começa a morrer.",
-        "O preço de engolir tudo para manter uma falsa paz em casa.",
+        "O hábito na comunicação que afasta casais sem que nenhum dos dois perceba.",
+        "Por que responder no calor da raiva custa caro para qualquer vínculo.",
+        "3 sinais de que uma amizade precisa de conversa franca e novos limites.",
+        "Quando o silêncio vira distância, é hora de mudar a forma de conversar.",
+        "O erro ao tentar agradar todo mundo na família que gera desgaste silencioso.",
+        "Como diferenciar um conflito comum de um padrão que exige proteção.",
     ],
-    # 04. Prática / Autoridade em Relacionamentos
+    # 04. Prática / Ferramentas Cotidianas
     "prova_social": [
-        "A regra simples que mudou o clima dentro da minha casa.",
-        "Como dizer não para alguém próximo sem gerar guerra.",
-        "O jeito certo de falar o que incomoda sem atacar o outro.",
-        "Como filtrar quem merece acesso à sua vida e à sua família.",
-        "O hábito de 10 minutos que evita o distanciamento do casal.",
+        "A regra simples de escuta que reduz brigas dentro de casa.",
+        "Como dizer não para alguém próximo mantendo firmeza e respeito.",
+        "O jeito prático de falar o que incomoda sem colocar o outro na defesa.",
+        "O hábito de 10 minutos que fortalece a conexão e a confiança do casal.",
+        "Como reconstruir a confiança com atitudes pequenas e consistentes.",
     ],
-    # 05. Pergunta Direta
+    # 05. Pergunta Reflexiva Direta
     "pergunta_direta": [
-        "Você confia nas pessoas que chama de amigos quando não está por perto?",
-        "Sua família conhece você de verdade ou só a sua versão ocupada?",
-        "No seu relacionamento, vocês conversam para resolver ou para vencer a briga?",
-        "Quem esteve ao seu lado quando você não tinha nada para oferecer?",
-        "Até quando você vai aceitar migalhas de atenção por medo de ficar só?",
+        "Na última discussão, você falou para resolver o problema ou para provar seu ponto?",
+        "Você tem expressado o que precisa com clareza ou esperado que adivinhem?",
+        "Nas suas amizades, existe espaço para conversa honesta sem medo de atrito?",
+        "Como você costuma reagir quando alguém próximo coloca um limite em você?",
+        "Qual pequena atitude sua poderia melhorar o clima em casa ainda hoje?",
     ],
-    # 06. Identificação / Espelhamento
+    # 06. Identificação / Situação Real + Direção
     "identificacao": [
-        "Você cuida de todo mundo, mas ninguém pergunta como você está.",
-        "Dói perceber que uma amizade antiga só existe quando você procura.",
-        "A solidão mais pesada é estar acompanhado e não se sentir ouvido.",
-        "Você evita falar o que sente só para não começar outra discussão.",
+        "Você quer resolver a situação, mas na hora da conversa trava ou se fecha.",
+        "Às vezes você cuida de todos ao redor e esquece de comunicar o que precisa.",
+        "Dói tentar conversar com boa intenção e sentir que o outro não entendeu.",
+        "É possível amar sua família e ainda assim precisar de limites claros.",
     ],
-    # 07. Passos Práticos / Listas
+    # 07. Passos Práticos / Guias Diretos
     "lista_passo": [
-        "3 sinais claros de respeito genuíno em qualquer relacionamento.",
-        "4 frases que desarmam uma briga antes dela sair do controle.",
-        "3 limites saudáveis que todo casal precisa combinar cedo.",
-        "3 filtros simples para saber quem merece sua confiança.",
+        "3 passos para ter uma conversa difícil sem transformar em briga.",
+        "4 atitudes práticas que fortalecem a confiança no dia a dia.",
+        "3 limites saudáveis que todo relacionamento precisa combinar cedo.",
+        "3 hábitos simples para manter amizades leais e recíprocas.",
     ],
     # 08. Aberturas para a IA completar
     "completar_ia": [
-        "Se você precisa pisar em ovos perto de alguém, perceba que...",
-        "Numa discussão de casal, o erro não é discordar — é...",
-        "Amizade verdadeira não se mede na festa, se mede quando...",
-        "Quando você começa a colocar limites na família, descobre que...",
-        "A maioria dos casais não termina por falta de amor, mas porque...",
-        "Antes de confiar um segredo a alguém, observe como essa pessoa...",
+        "Quando uma conversa começa a virar briga, o passo mais maduro é...",
+        "Em um relacionamento saudável, discordar não significa falta de amor, mas...",
+        "Para construir confiança em uma amizade, a atitude mais importante é...",
+        "Quando você aprende a colocar limites com respeito em casa, percebe que...",
+        "A maioria dos casais melhora a convivência no dia em que aprende a...",
+        "Antes de tirar conclusões sobre o silêncio de alguém, vale observar se...",
     ],
 }
 
@@ -96,56 +96,51 @@ LISTA_GANCHOS_SEQUENCIAL = [
 
 
 # ==========================================
-# GANCHOS CONQUISTADOR — ganchos diretos de altíssimo impacto visual e emocional
+# GANCHOS CONQUISTADOR — princípios diretos de maturidade e construção de vínculos
 # ==========================================
 LISTA_GANCHOS_CONQUISTADOR = [
-    "Nunca se esqueça de quem esteve lá nos seus piores dias.",
-    "Respeito dentro de casa vale mais do que aplauso na rua.",
-    "Não prolongue ciclos falidos por causa de boas memórias passadas.",
-    "A resposta mais elegante para quem te desrespeita é o limite firme.",
-    "Se você não é prioridade na relação, pare de se tratar como opção.",
-    "Honre a sua palavra e cuide de quem caminha ao seu lado no silêncio.",
-    "Proteja seu lar e sua família de conversas e pessoas tóxicas.",
-    "A maturidade chega quando você aprende a ouvir sem atacar.",
-    "Quem te respeita na sua ausência é quem merece ficar na sua mesa.",
-    "Limites claros não afastam quem te ama — só filtram quem te usava.",
+    "Respeito dentro de casa se constrói com escuta e coerência diária.",
+    "Maturidade emocional é responder com clareza em vez de reagir na raiva.",
+    "Limites claros protegem o vínculo e evitam ressentimentos futuros.",
+    "Confiança se reconstrói quando palavras e atitudes caminham juntas.",
+    "Ouvir para compreender muda o rumo de qualquer conversa difícil.",
+    "Reciprocidade é o sinal mais honesto de uma amizade saudável.",
+    "Amor saudável cresce onde existe diálogo, respeito e segurança.",
+    "Pedir o que você precisa com calma é melhor do que cobrar no silêncio.",
+    "Educação emocional em casa começa pelo exemplo de quem lidera o diálogo.",
+    "Saber dizer não com respeito fortalece todas as relações verdadeiras.",
     "Construa uma relação onde os dois possam descansar, não competir.",
-    "Não confunda paciência com aceitar desrespeito repetido.",
-    "Falar a verdade com calma vale mais do que mil discursos na raiva.",
-    "Valorize quem permanece presente quando você não tem nada a oferecer.",
-    "O tempo revela quem é leal de verdade e quem só estava por conveniência.",
+    "Pequenas mudanças na forma de falar transformam a convivência diária.",
+    "Falar a verdade com calma resolve o que o orgulho só adia.",
+    "Relacionamento abusivo não se conserta com paciência — exige proteção e ajuda.",
+    "Amizades duradouras nascem da lealdade, da presença e do respeito mútuo.",
 ]
 
 
 # ==========================================
-# ARQUITETURAS NARRATIVAS (6 formatos rotativos)
-# Garante que o fluxo de entrega da mensagem mude a cada postagem,
-# quebrando a mesmice do clássico "Problema-Solução".
+# ARQUITETURAS NARRATIVAS (5 formatos educativos rotativos)
+# Baseados na jornada: Problema -> Compreensão -> Orientação -> Passo a passo -> Resultado esperado
 # ==========================================
 ARQUITETURAS_NARRATIVAS = [
     {
-        "nome": "Visão de Grandeza",
-        "descricao": "Identifique uma ambição ardente do leitor logo após o gancho, eleve o estado de espírito (mostre o topo) e então entregue o princípio prático para chegar lá."
+        "nome": "Jornada Completa de Resolução",
+        "descricao": "Apresente uma situação real (Problema), explique a raiz psicológica do comportamento (Compreensão), ensine a atitude prática (Orientação + Passo a passo) e mostre a melhoria concreta no vínculo (Resultado esperado)."
     },
     {
-        "nome": "O Ponto de Virada",
-        "descricao": "Fale como se estivesse compartilhando o momento exato em que a sua vida mudou ('O dia em que a chave virou para mim...'). Use a primeira pessoa do plural ('nós') para criar aliança de poder com o ouvinte."
+        "nome": "Psicologia do Comportamento",
+        "descricao": "Mostre por que reagimos assim em conflitos de casal, família ou amizade (defesa, medo, expectativa não dita), desfaça o mal-entendido e dê um passo prático para mudar a resposta hoje."
     },
     {
-        "nome": "Pergunta & Investigação Magnética",
-        "descricao": "Faça uma série de perguntas e vá guiando o leitor passo a passo para desmascarar as próprias desculpas, revelando que ele já tem o poder que procura."
+        "nome": "Guia Prático de Comunicação",
+        "descricao": "Compare uma fala que gera atrito com uma fala clara e respeitosa. Mostre o passo a passo de como conduzir a conversa no cotidiano e o ganho real na convivência."
     },
     {
-        "nome": "Verdade Direta",
-        "descricao": "Frases curtas e sem rodeios sobre disciplina, consistência e escolhas reais do dia a dia. Nada de metáforas complicadas."
+        "nome": "Construção de Limites Saudáveis",
+        "descricao": "Identifique uma situação de invasão ou desgaste, explique por que ceder por culpa piora a relação, ensine como posicionar limites com firmeza e calma e mostre como isso fortalece o respeito."
     },
     {
-        "nome": "Confronto de Autoridade",
-        "descricao": "Abordagem crua, direta e magnética. Quebre a ilusão da mediocridade e chame o leitor para assumir o controle absoluto da própria vida agora mesmo, com energia de líder."
-    },
-    {
-        "nome": "A Cena do Triunfo",
-        "descricao": "Crie uma cena curta INÉDITA com um personagem sem nome em um cenário de sucesso (NÃO copie o exemplo antigo das 23h). Narre o momento da vitória silenciosa e deixe que a lição prática surja da atitude dele."
+        "nome": "Pequena Mudança, Grande Impacto",
+        "descricao": "Pegue um hábito pequeno do dia a dia (escuta, presença, validação, pedido claro), explique seu efeito psicológico no outro e mostre como aplicá-lo imediatamente para transformar o clima da relação."
     }
 ]
 
@@ -203,14 +198,25 @@ def proxima_arquitetura(indice_atual=0):
 REGRAS_COPY_BASE = """
 REGRAS ABSOLUTAS DE COPY (violá-las é inaceitável):
 
-🎯 CAPAS E TÍTULOS DE IMPACTO (REGRA DA CAPA LIMPA):
-- A frase da capa ou primeiro slide DEVE ter no MÁXIMO 5 PALAVRAS. Proibido colocar parágrafos ou frases longas cobrindo a tela do vídeo. Use um gancho curto, provocador e cortante.
+🧭 MISSÃO EDITORIAL DO CÓDIGO DA SABEDORIA:
+- Não somos apenas uma página que aponta problemas. Somos um espaço educativo para compreender, desenvolver e construir relacionamentos melhores em 3 pilares:
+  1. AMOR: comunicação, confiança, reciprocidade, intimidade, maturidade e resolução de conflitos.
+  2. FAMÍLIA: convivência, educação emocional, respeito, diálogo e fortalecimento dos vínculos familiares.
+  3. AMIZADES: lealdade, reciprocidade, limites, confiança e construção de relações saudáveis.
 
-🔥 DORES REAIS E CONCRETAS (CHEGA DE ABSTRAÇÃO):
-- Proibido usar frases poéticas abstratas e vazias que não dizem nada ao leitor. Foque em conflitos e dores reais da rotina: dinheiro, procrastinação, falta de foco, ansiedade com o futuro, decisões difíceis, acordar sem propósito.
+🪜 ESTRUTURA OBRIGATÓRIA DA MENSAGEM (adaptada ao tamanho de cada formato):
+Problema -> Compreensão (psicologia/comportamento humano) -> Orientação (atitude prática) -> Passo a passo (como fazer no cotidiano) -> Resultado esperado.
+- O leitor deve terminar cada publicação sabendo algo novo e tendo pelo menos uma atitude prática que possa colocar em ação hoje.
+
+🎯 CAPAS E TÍTULOS DE IMPACTO (REGRA DA CAPA LIMPA):
+- O gancho ou primeiro slide deve ser curto, direto e claro para parar o scroll, conectando com uma situação real de relacionamento.
 
 💬 PALAVRA-CHAVE DE ENGAJAMENTO ÚNICA:
-- Para posts de atração, conversão e entrega de e-books/materiais, a palavra-chave é EXCLUSIVAMENTE 'SABEDORIA' (destacada em aspas simples). É PROIBIDO inventar ou usar qualquer outra palavra (como FOCO, MAPA, ROTINA, MENTE, CLAREZA ou CONEXAO).
+- Quando houver chamada para receber o guia semanal no Direct/e-mail, a palavra-chave é EXCLUSIVAMENTE 'SABEDORIA' (destacada em aspas simples). É PROIBIDO inventar outras palavras (como FOCO, MAPA, ROTINA, MENTE, CLAREZA ou CONEXAO) e PROIBIDO mencionar "Coletânea VIP" ou qualquer produto pago.
+
+🛡️ DIRETRIZ ÉTICA E DE SEGURANÇA (INEGOCIÁVEL):
+- Nunca incentive a permanência em relacionamentos abusivos; saiba diferenciar conflitos comuns de convivência de situações de abuso, violência ou desrespeito grave que exigem proteção, afastamento e ajuda especializada.
+- Evite fórmulas mágicas, promessas milagrosas de transformação e generalizações sobre comportamento humano ("todo homem...", "toda mulher...", "sempre acontece...").
 
 ❌ PROIBIDO — NUNCA use estas frases de autoajuda vazia:
 - "Acredite em você", "Você é capaz", "Nunca desista", "Foco e determinação"
@@ -221,28 +227,10 @@ REGRAS ABSOLUTAS DE COPY (violá-las é inaceitável):
 - PROIBIDO "filosofês" ou palavras rebuscadas que ninguém fala no dia a dia (ex: "arquitetura interna", "ruído público", "terreno invisível", "estagnação espiritual", "ritmo hipnótico", "estruturas opressivas"). Escreva simples e direto, como "A consistência bate o talento todos os dias".
 - Você tem total liberdade para citar livros, filósofos, teorias e autores para dar peso de autoridade à mensagem.
 
-✅ OBRIGATÓRIO — o tom cirúrgico e atraente:
-- O primeiro slide deve ser um gancho cliffhanger curto e cortante. Ele DEVE quebrar o padrão e parar o scroll.
-- Use linguagem direta, falada e visceral (coloquial do Brasil).
-- Use sentenças curtas e parágrafos de uma linha. Textos longos matam a retenção.
-
-🧠 PERCEPÇÃO DE VALOR (DO INÍCIO AO FIM DA MENSAGEM):
-Todo conteúdo deve fazer o leitor sentir que acabou de receber um insight difícil de encontrar.
-- Evite frases motivacionais genéricas, conselhos óbvios, listas superficiais e clichês.
-- Prefira: revelar o mecanismo psicológico por trás do comportamento, explicar o motivo invisível que gera o problema, apresentar uma mudança de perspectiva que aumente a clareza do leitor, entregar um princípio aplicável imediatamente.
-
-🛡️ AUTORIDADE MORAL:
-Nunca tente convencer o leitor de que você tem autoridade. Faça com que ele conclua isso sozinho pela qualidade da explicação:
-- Explique causas antes de soluções.
-- Revele mecanismos antes de recomendações.
-- Mostre princípios antes de técnicas.
-
-🎯 O CONCEITO CENTRAL (Filtro de Qualidade):
-Toda postagem gerada deve aumentar ativamente uma destas três percepções no leitor:
-1. "Nunca tinha pensado por esse ângulo."
-2. "Agora entendi por que isso acontece."
-3. "Isso vale muito mais do que o tempo que levei para consumir."
-Se nenhuma dessas sensações estiver presente do início ao fim, a postagem está superficial e deve ser reescrita.
+✅ OBRIGATÓRIO — LINGUAGEM HUMANA E DIDÁTICA:
+- Use linguagem direta, falada e respeitosa (português do Brasil).
+- Sempre que apresentar um problema, ofereça compreensão psicológica e uma direção prática para solucioná-lo.
+- Use exemplos concretos do cotidiano (uma conversa em casa, um pedido ao parceiro, um limite com amigo ou familiar).
 """
 
 

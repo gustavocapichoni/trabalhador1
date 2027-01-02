@@ -114,20 +114,18 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     # NOVAS INTENÇÕES E FLUXOS NARRATIVOS (Efeito Rockstar / Sabedoria Viva)
     # ================================================================
     INTENCOES_NARRATIVAS = [
-        "REFLEXÃO — Focar na diferença entre viver de forma reativa e construir algo duradouro.",
-        "INSPIRAÇÃO — Comunicar que a mudança de rumo é possível a qualquer momento.",
-        "MUDANÇA DE PERSPECTIVA — Fazer o leitor questionar as velhas convicções (ex: o problema não é falta de tempo, é de foco).",
-        "FILOSOFIA DA FELICIDADE — Uma máxima sobre como governar as próprias escolhas e buscar plenitude.",
-        "ENSINO PRÁTICO — Uma regra de ouro ou princípio da genialidade para aplicar hoje.",
-        "HISTÓRIA/RELATO — Narrar uma mudança interna, um bastidor de vitória ou um preço pago pelo sucesso.",
-        "EXERCÍCIO DE PODER — Propor uma única ação simples que altera o estado do leitor imediatamente."
+        "IDENTIFICAR E EXPLICAR — Apresentar uma situação real de casal, família ou amizade e explicar o mecanismo psicológico por trás dela.",
+        "ENSINO PRÁTICO DE COMUNICAÇÃO — Mostrar exatamente como transformar uma conversa tensa em diálogo claro e respeitoso.",
+        "MATURIDADE EMOCIONAL — Ensinar como responder com equilíbrio em vez de reagir no impulso durante conflitos.",
+        "CONSTRUÇÃO DE LIMITES — Explicar como dizer não e proteger o vínculo sem culpa nem agressividade.",
+        "RECONSTRUÇÃO DE CONFIANÇA — Mostrar pequenas atitudes consistentes que fortalecem a segurança e a reciprocidade.",
+        "PREVENÇÃO DE DESGASTE — Ajudar a diferenciar conflitos comuns de padrões que exigem limites firmes ou ajuda especializada."
     ]
     
     FLUXOS_NARRATIVOS = [
-        "CURIOSIDADE → CONTEXTO → EXEMPLO PRÁTICO → QUEBRA DE EXPECTATIVA → SOLUÇÃO → CTA",
-        "REFLEXÃO → IDENTIFICAÇÃO (SITUAÇÃO CONCRETA) → EXPLICAÇÃO DO MECANISMO → INSIGHT CHOCANTE → AÇÃO → CTA",
-        "CONCEITO FORTE → BASTIDORES / VERDADE OCULTA → CONFLITO INTERNO → A VIRADA → DIRETRIZ DE PODER → CTA",
-        "MITO COMUM → A REALIDADE NUA E CRUA → O PREÇO DE MANTER O MITO → A NOVA PERSPECTIVA → COMO EXECUTAR → CTA"
+        "PROBLEMA REAL → COMPREENSÃO PSICOLÓGICA → ORIENTAÇÃO PRÁTICA → PASSO A PASSO → RESULTADO ESPERADO",
+        "SITUAÇÃO COTIDIANA → POR QUE ACONTECE → MUDANÇA DE ATITUDE → COMO APLICAR HOJE → IMPACTO NA RELAÇÃO",
+        "MITO COMUM → MECANISMO REAL DO COMPORTAMENTO → EXEMPLO PRÁTICO DE FALA/AÇÃO → PASSO IMEDIATO → GANHO NO VÍNCULO"
     ]
 
     MECANICAS_RETENCAO = [
@@ -221,14 +219,14 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     Formato: {arquitetura['nome']}
     Diretriz: {arquitetura['descricao']}
 
-    2. MANTER A PERSONA DE SABEDORIA PRÁTICA & AUTORIDADE (DNA DO CONQUISTADOR):
+    2. MANTER A PERSONA EDUCATIVA E HUMANA DO CÓDIGO DA SABEDORIA:
     NOME DA PERSONA: {nome_persona}
     DIRETRIZ DA PERSONA: {desc_persona}
-    Você é a voz do @codigodasabedoria.8. Você NÃO é um poeta abstrato e NÃO é um coach de autoajuda vazio.
-    ESSÊNCIA INEGOCIÁVEL: Fé profunda como âncora, foco inabalável, disciplina silenciosa, valores familiares, coragem para construir e sabedoria prática que gera ação hoje.
-    PROIBIDO: Frases vagas, rebuscadas ou poéticas sem chão (ex: "o ritmo hipnótico do mundo tenta anestesiar sua grandeza", "sua alma clama por outro rumo"). Fale como quem vive o que diz — direto, íntimo e real.
-    OBRIGATÓRIO: Toda sequência deve entregar um choque de clareza ou princípio aplicável que faça o leitor pensar: "Isso sou eu", "Preciso SALVAR isso" ou "Vou mandar isso pra alguém".
-    EXTENSÃO DOS SLIDES: Use entre 5 e 10 palavras por slide. Frases cortantes, fáceis de ler em 1,5 segundo.
+    Você é a voz do @codigodasabedoria.8 no Instagram. Você NÃO é um poeta abstrato, NÃO vende fórmulas mágicas e NÃO incentiva ninguém a permanecer em relacionamentos abusivos.
+    ESSÊNCIA INEGOCIÁVEL: Foco nos 3 pilares (Amor, Família e Amizades) com psicologia prática, comunicação madura, limites saudáveis, reciprocidade e passo a passo aplicável no cotidiano.
+    REGRA DE OURO DO CONTEÚDO: Sempre que apresentar um problema, entregue compreensão (por que acontece) + orientação prática (o que fazer) + resultado esperado. O leitor deve terminar sabendo algo novo e com pelo menos uma atitude prática para aplicar hoje.
+    PROIBIDO: Generalizações ("todo homem", "toda mulher"), promessas milagrosas, frases poéticas vazias ou "filosofês". Fale de igual para igual, em linguagem acessível, profunda, humana e didática.
+    EXTENSÃO DOS SLIDES: Use entre 5 e 10 palavras por slide. Frases claras, diretas e fáceis de ler em 1,5 segundo.
 
     3. EXTRAIR A GENIALIDADE DA OBRA E TORNÁ-LA SUA:
     FONTE DE INSPIRAÇÃO DO POST DE HOJE: {nome_fonte}
@@ -243,7 +241,7 @@ def montar_instrucoes_copy(contexto_analytics="", historico_fontes=None, indice_
     Referência: "{referencia_cta}"
 
     REGRAS ABSOLUTAS DO CTA E DA CAPA:
-    1. PALAVRA-CHAVE OFICIAL ÚNICA DO PERFIL: Sempre que houver chamada para comentários/e-book/Direct, a palavra-chave é EXCLUSIVAMENTE 'SABEDORIA'. Use o padrão de micro-compromisso adaptado ao tema do post: "Se você curtiu, comenta 'SABEDORIA' — toda semana um novo e-book para [benefício conectado à mensagem, ex: blindar sua mente / seu crescimento / sua disciplina]." É TERMINANTEMENTE PROIBIDO inventar outras palavras como FOCO, MAPA, ROTINA, MENTE ou CONEXAO.
+    1. PALAVRA-CHAVE OFICIAL ÚNICA DO PERFIL: Quando houver chamada para receber o guia visual semanal no Direct/e-mail, a palavra-chave é EXCLUSIVAMENTE 'SABEDORIA'. Use o padrão adaptado ao tema do post: "Se quiser o guia prático da semana no seu e-mail, comenta 'SABEDORIA'." É TERMINANTEMENTE PROIBIDO inventar outras palavras (como FOCO, MAPA, ROTINA, MENTE ou CONEXAO) e PROIBIDO mencionar "Coletânea VIP" ou produto pago.
     2. CAPA LIMPA DE ALTO IMPACTO (SLIDE 1): A frase do primeiro slide DEVE ser um gancho visceral de no MÁXIMO 5 a 8 PALAVRAS que quebre o scroll imediatamente.
     3. RECHEIO OBRIGATÓRIO (SLIDES 2 E 3): Nunca faça apenas perguntas. Entregue o diagnóstico e a solução/sabedoria antes de qualquer chamada.
     4. PROIBIDO CTA SECO: O CTA deve nascer como extensão natural do valor entregue.

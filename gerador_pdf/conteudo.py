@@ -23,9 +23,9 @@ load_dotenv(os.path.join(BOT_PATH, ".env"))
 
 PROMPT_TEMPLATE = """
 Você é um estrategista de conteúdo e especialista em dinâmica humana da marca "@codigodasabedoria.8".
-Seu foco exclusivo é **RELACIONAMENTOS HUMANOS** em 3 campos: **Casais**, **Família** e **Amigos** (sem tom religioso — foco em psicologia prática, comunicação, limites, leitura de sinais e sabedoria relacional).
+Seu foco exclusivo é **RELACIONAMENTOS HUMANOS** em 3 pilares: **Amor (casais)**, **Família** e **Amizades** (sem tom religioso — foco em psicologia prática, comunicação, maturidade emocional, limites e vínculos saudáveis).
 
-Sua missão é entregar um e-book de AÇÃO DIRETA, preparando o leitor para um plano prático, consistente e transformador.
+Sua missão é entregar um guia visual educativo de AÇÃO PRÁTICA, ajudando o leitor a compreender seus próprios comportamentos e construir relacionamentos melhores no cotidiano.
 
 BRIEFING DA SEMANA:
 - Etapa do ciclo mensal: {nome_ciclo} ({semana_ciclo} de 4)
@@ -57,14 +57,16 @@ DIRETRIZES DE TÍTULOS E SUBTÍTULOS (MODERNOS E SEM CLICHÊS):
   * "A Decisão que Separa Quem Tenta de Quem Conquista"
 - O subtítulo deve ser curto, moderno e focado em benefício prático imediato, sem enrolação.
 
-ESTRUTURA DA NARRATIVA (Obrigatório seguir em cada capítulo):
-- Emoção: Provoque uma emoção forte (desconforto com a inércia, desejo de mudança, clareza brutal).
-- História: Uma breve ilustração, metáfora ou fato (inspirado no livro base) que ancore a lição.
-- Lição Útil Revelada: O ensinamento prático aplicado à vida real. O que fazer HOJE.
+ESTRUTURA DA NARRATIVA (Obrigatório seguir em cada capítulo — Jornada de 5 Etapas):
+- Problema + Compreensão: Apresente uma situação real do cotidiano nos relacionamentos ({dor_central}) e explique por que esse comportamento acontece com base na psicologia e no comportamento humano.
+- Orientação + Exemplo Prático: Mostre uma atitude concreta e acessível que a pessoa pode adotar (com exemplo de fala ou postura real).
+- Passo a passo + Resultado esperado: Entregue passos claros aplicáveis hoje e mostre a melhoria esperada no vínculo.
 
-DIRETRIZES DE VALOR:
-- Tom de voz: Autoridade moral, incisivo, direto, focado em libertar a pessoa da "vida no automático".
-- Plano de Ação: O e-book deve culminar em um Plano de Ação prático (pode ser de dias, passos ou regras) que a pessoa consiga aplicar imediatamente. Crie um método dinâmico com base no {livro_base}.
+DIRETRIZES DE VALOR E SEGURANÇA:
+- Linguagem acessível, profunda, humana e didática.
+- Evite fórmulas mágicas, promessas milagrosas de transformação e generalizações sobre comportamento humano.
+- Nunca incentive a permanência em relacionamentos abusivos; diferencie conflitos comuns de convivência de situações que exigem proteção, limites firmes e ajuda especializada.
+- Plano de Ação: O guia deve culminar em um Plano de Ação prático (passos ou regras cotidianas) que a pessoa consiga aplicar imediatamente com base em {livro_base}.
 
 REGRAS DE FORMATAÇÃO DE TEXTO E JSON:
 - Use apenas texto simples, pontos e vírgulas.
@@ -88,32 +90,32 @@ ESTRUTURA OBRIGATÓRIA EM JSON (TUDO 100% DINÂMICO):
   "capitulos": [
     {{
       "numero": 1,
-      "titulo": "Título inédito dinâmico para o Diagnóstico",
+      "titulo": "Título inédito dinâmico para Problema e Compreensão",
       "prompt_imagem": "Cinematic moody photography of two people sitting apart in quiet tension inside a warm living room at night, 8k",
       "paragrafos": [
-        "Parágrafo 1 — EMOÇÃO: Toque na dor {dor_central}. Mostre o custo invisível da rotina automática e da falta de clareza mental.",
-        "Parágrafo 2 — HISTÓRIA: Conte um breve fato, estudo ou metáfora inspirada no livro {livro_base} sobre alguém que rompeu a inércia.",
-        "Parágrafo 3 — LIÇÃO: Ensinamento prático — como identificar o que estava te segurando sem perceber e dar o primeiro passo hoje."
+        "Parágrafo 1 — PROBLEMA REAL: Descreva uma situação cotidiana ligada a {dor_central} em casal, família ou amizade, de forma humana e reconhecível.",
+        "Parágrafo 2 — COMPREENSÃO PSICOLÓGICA: Explique por que esse comportamento acontece (mecanismos de defesa, expectativas, medo ou padrão emocional) com base em {livro_base}.",
+        "Parágrafo 3 — ORIENTAÇÃO INICIAL: Apresente a mudança de postura prática que interrompe esse ciclo hoje."
       ]
     }},
     {{
       "numero": 2,
-      "titulo": "Título inédito dinâmico para o Controle ou Perspectiva",
+      "titulo": "Título inédito dinâmico para Comunicação e Limites",
       "prompt_imagem": "Cinematic warm moody photography of two friends talking seriously over coffee at a quiet evening cafe, 8k",
       "paragrafos": [
-        "Parágrafo 1 — EMOÇÃO: A dificuldade de manter o foco e o cérebro que prefere o sofrimento conhecido à mudança.",
-        "Parágrafo 2 — HISTÓRIA: Metáfora ou exemplo prático do livro {livro_base} sobre o controle dos próprios impulsos.",
-        "Parágrafo 3 — LIÇÃO: Ensinamento prático — A técnica exata para dominar a própria atenção e reprogramar a mentalidade."
+        "Parágrafo 1 — SITUAÇÃO PRÁTICA: Mostre o momento exato da conversa ou convivência em que o conflito ou afastamento costuma acontecer.",
+        "Parágrafo 2 — EXEMPLO REAL: Ilustre com base em {livro_base} a diferença entre reagir no impulso e responder com maturidade emocional.",
+        "Parágrafo 3 — ATITUDE APLICÁVEL: Dê um modelo claro do que dizer ou fazer na prática (diferenciando conflito comum de relação abusiva, quando aplicável)."
       ]
     }},
     {{
       "numero": 3,
-      "titulo": "Título inédito dinâmico para Ação e Planejamento",
+      "titulo": "Título inédito dinâmico para Passo a Passo e Transformação",
       "prompt_imagem": "Cinematic warm photography of a family gathered together talking and smiling around a dinner table at night, 8k",
       "paragrafos": [
-        "Parágrafo 1 — EMOÇÃO: O sentimento de trabalhar exausto sem nunca sentir que está chegando a algum lugar.",
-        "Parágrafo 2 — HISTÓRIA: Um insight poderoso do livro {livro_base} sobre planejamento, antecipação e escolha de metas reais.",
-        "Parágrafo 3 — LIÇÃO: Ensinamento prático — Como desenhar um plano à prova de desculpas para a sua semana."
+        "Parágrafo 1 — CONSISTÊNCIA NO COTIDIANO: Explique como pequenas mudanças repetidas constroem confiança e respeito duradouros.",
+        "Parágrafo 2 — DIREÇÃO PRÁTICA: Traga um princípio aplicável de {livro_base} para fortalecer comunicação, reciprocidade ou limites.",
+        "Parágrafo 3 — RESULTADO ESPERADO: Mostre a melhoria real na convivência ao aplicar esses passos com constância."
       ]
     }}
   ],

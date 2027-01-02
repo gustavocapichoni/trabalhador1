@@ -623,10 +623,10 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         - Tom do dia: {sentimento_escolhido.upper() if sentimento_escolhido else 'CLAREZA E AÇÃO'}
 
         CRIE UMA SEQUÊNCIA DE EXATAMENTE {num_slides_story} FRASES CONECTADAS (ENTRE 10 E 15 PALAVRAS POR FRASE):
-        - SLIDE 1 (ARMADILHA DA MANHÃ): Aponte um erro concreto que trava a produtividade logo ao acordar (10 a 15 palavras). Nada de clichê motivacional.
-        - SLIDES INTERMEDIÁRIOS (AÇÃO PRÁTICA DE HOJE): Entregue uma regra ou micro-hábito específico que a pessoa aplica em 5 minutos hoje para destravar o dia.
-        - SLIDE FINAL (CRITÉRIO DE EXECUÇÃO): Feche com uma instrução direta de comportamento mensurável para hoje.
-        - PROIBIDO: Frases genéricas de autoajuda ("seja sua melhor versão", "acredite no processo"), tom poético vago ou listas abstratas.
+        - SLIDE 1 (PROBLEMA REAL): Apresente uma situação concreta do cotidiano em casal, família ou amizades (10 a 15 palavras). Nada de clichê.
+        - SLIDES INTERMEDIÁRIOS (COMPREENSÃO + ORIENTAÇÃO): Explique brevemente por que esse comportamento acontece na psicologia humana e ensine uma atitude prática aplicável hoje.
+        - SLIDE FINAL (PASSO A PASSO + RESULTADO ESPERADO): Feche com uma instrução direta de comportamento para melhorar o vínculo hoje.
+        - PROIBIDO: Frases genéricas de autoajuda ("seja sua melhor versão", "acredite no processo"), generalizações ou incentivo a permanecer em relação abusiva.
         - NÃO inclua CTA, convite para seguir ou qualquer chamada para ação.
         - Não use ponto de exclamação.
         - Escolha se quer usar música de fundo ou não no story (true ou false).
@@ -634,9 +634,9 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         Responda APENAS em formato JSON válido assim (o array 'frase' DEVE ter EXATAMENTE {num_slides_story} itens):
         {{
           "frase": [
-            "Slide 1 (Armadilha prática da manhã - 10 a 15 palavras)",
-            "Slide 2 (Regra prática aplicável hoje - 10 a 15 palavras)",
-            "Slide {num_slides_story} (Critério direto de execução - 10 a 15 palavras)"
+            "Slide 1 (Situação real de relacionamento - 10 a 15 palavras)",
+            "Slide 2 (Por que acontece + orientação prática - 10 a 15 palavras)",
+            "Slide {num_slides_story} (Atitude prática e resultado esperado - 10 a 15 palavras)"
           ],
           "usar_musica": true
         }}
@@ -743,42 +743,32 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         - Regra do título da capa: {regra_gancho_prompt}
         - Todo o carrossel DEVE ser construído como continuação direta e coerente desse gancho ({descricao_categoria}).
 
-        2. SLIDES DE CONTEÚDO (entre 5 e 7 slides — enxuto, direto e de leitura rápida):
-        - Cada slide: frase curtíssima e cirúrgica de 5 a 10 palavras. Sem textão e sem rodeios.
+        2. SLIDES DE CONTEÚDO (entre 5 e 7 slides — didático, direto e de leitura rápida):
+        - Cada slide: frase clara e cirúrgica de 6 a 12 palavras. Sem textão, sem generalizações e sem fórmulas mágicas.
         - PROIBIDO usar "..." em todo slide — use no máximo 1 vez por carrossel, somente quando criar tensão real.
-        - NÃO repita o texto da capa no Slide 1 — o Slide 1 já deve continuar a provocação da capa.
-        - A sequência dos slides deve seguir esta arquitetura narrativa FLUIDA:
+        - NÃO repita o texto da capa no Slide 1 — o Slide 1 já deve continuar a situação da capa.
+        - A sequência dos slides deve seguir obrigatoriamente esta jornada educativa:
 
-          SLIDE 1 — CONTINUAÇÃO DO GANCHO (Aprofundamento):
-          Parta diretamente da afirmação/pergunta da capa "{gancho}" e puxe o leitor para dentro do raciocínio.
+          SLIDE 1 — PROBLEMA (Situação real):
+          Parta diretamente da capa "{gancho}" e apresente uma situação concreta que as pessoas vivenciam em casal, família ou amizades.
           Deve respeitar o mecanismo psicológico: {descricao_categoria}
 
-          SLIDES 2-3 — ABERTURA DE LOOP (Efeito Zeigarnik):
-          Abra um ciclo de curiosidade sem fechá-lo. Aprofunde a provocação do gancho.
-          O leitor deve sentir que precisa virar o slide para descobrir o que vem a seguir.
-          PROIBIDO entregar a solução aqui.
+          SLIDE 2 — COMPREENSÃO (Por que isso acontece):
+          Explique a raiz psicológica ou emocional desse comportamento (defesa, medo de rejeição, expectativa não dita, falta de escuta) em linguagem acessível.
 
-          SLIDES 4-5 — DOR DO COTIDIANO (Identificação visceral):
-          Nomeie a dor concreta e reconhecível do dia a dia do leitor.
-          Seja específico. O leitor deve pensar: "Isso sou eu. Exatamente."
-          Bata na ferida antes de curar.
+          SLIDES 3-4 — ORIENTAÇÃO & PASSO A PASSO (Como agir na prática):
+          Ensine atitudes práticas e dê um exemplo concreto do que falar ou fazer no cotidiano (ex: trocar acusação por pedido claro, definir um limite com calma).
 
-          SLIDES 6-7 (se houver) — VIRADA E INSIGHT:
-          Entregue a verdade prática ou o contraste que muda a perspectiva.
-          Uma lição crua, madura, aplicável. Sem moralismo barato.
-          Exemplos de formato: "Nem todo afastamento é perda. Alguns é só livramento."
-                               "Pra cobrar de 10 a 10, você não pode ser nove e meio."
+          SLIDE 5-6 (se houver) — EXEMPLO REAL OU CUIDADO IMPORTANTE:
+          Mostre como aplicar em uma situação real do dia a dia e, se o tema envolver limites/desrespeito, diferencie conflito comum de padrão abusivo que exige proteção e ajuda especializada.
 
-          SLIDE FINAL — XEQUE-MATE:
-          Frase reflexiva e poderosa para o leitor guardar mentalmente.
-          Deve criar o desejo de salvar ou compartilhar. Feche com impacto, sem conclusão bonita e embalada.
+          SLIDE FINAL — RESULTADO ESPERADO:
+          Mostre como essa pequena mudança transforma o vínculo (mais confiança, diálogo limpo, respeito mútuo). Feche com uma ideia prática que dê vontade de salvar ou compartilhar.
 
-        VALOR PERCEBIDO DO CARROSSEL (OBRIGATÓRIO — LEI DO RECHEIO):
-        - Cada slide deve ENTREGAR valor crescente — o leitor deve sentir que está desvendando um mecanismo oculto sobre a mente, o comportamento ou a maestria pessoal.
-        - Os slides 4-5 DEVEM trazer sabedoria bíblica, estoica ou psicológica aplicável — não conselhos genéricos.
-        - Explique primeiro: por que isso acontece (causa), qual é o erro invisível (diagnóstico), qual princípio resolve (solução prática).
-        - O slide final deve ser tão forte que o leitor precise salvar ou enviar para alguém. Esse é o teste de qualidade.
-        - PROIBIDO encerrar com frases motivacionais genéricas. Feche com uma verdade que doa ou liberta.
+        VALOR PERCEBIDO DO CARROSSEL (OBRIGATÓRIO — CONTEÚDO EDUCATIVO):
+        - O leitor deve terminar o carrossel sabendo algo novo e tendo pelo menos uma atitude prática para colocar em ação hoje.
+        - Os slides intermediários DEVEM trazer psicologia aplicada e exemplos reais — nunca conselhos genéricos ou frases prontas.
+        - PROIBIDO encerrar com clichês motivacionais. Feche com clareza prática e humana.
 
         3. LEGENDA:
         - Reforce a provocação do carrossel em 3-4 linhas usando linguagem direta, madura e próxima.
@@ -805,8 +795,8 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
     elif tipo in ["reels", "reels_noite"]:
         prompt = f"""
         Você é o mentor de sabedoria prática em Relacionamentos (Casais, Família e Amigos) do perfil @codigodasabedoria.8.
-        FOCO EXCLUSIVO: Dinâmica humana, limites, comunicação, leitura de sinais e respeito nas relações (sem tom religioso e sem papo de produtividade genérica).
-        Sua missão é criar uma CENA ÚNICA DE ALTÍSSIMO IMPACTO para Reels/Shorts, que quebra o scroll nos primeiros 3 segundos.
+        FOCO EXCLUSIVO: Relacionamentos (Amor, Família e Amizades) — psicologia prática, comunicação, limites e construção de vínculos saudáveis.
+        Sua missão é criar uma CENA ÚNICA DE ALTÍSSIMO IMPACTO para Reels no Instagram, que pare o scroll e entregue uma orientação prática real.
 
         TEMA CENTRAL OBRIGATÓRIO DE HOJE:
         - Obra / Filosofia: {detalhes_tema['nome']}
@@ -829,13 +819,13 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
            - Os blocos PROBLEMA, SOLUÇÃO e a LEGENDA devem ser criados como continuação direta e natural desse gancho, conectados ao tema de hoje ({detalhes_tema['nome']}).
 
         2. PROBLEMA (CENTRO - 3 A 6 PALAVRAS DE PESO):
-           - O erro prático direto que trava o resultado (nada de frase genérica).
-           - Exemplo de referência: "VOCÊ PLANEJA DEMAIS E EXECUTA ZERO." ou "SUA ATENÇÃO ESTÁ FRAGMENTADA."
+           - A situação ou erro de comunicação/limite que trava a relação (nada de frase genérica ou de produtividade).
+           - Exemplo de referência: "VOCÊ ATACA EM VEZ DE PEDIR." ou "EVITAR CONVERSA SÓ GERA DISTÂNCIA."
 
-        3. SOLUÇÃO (BASE - 3 A 6 PALAVRAS PRÁTICAS — ENTREGUE A REGRA NA TELA):
+        3. SOLUÇÃO (BASE - 3 A 6 PALAVRAS PRÁTICAS — ENTREGUE A ORIENTAÇÃO NA TELA):
            - PROIBIDO usar clickbait vazio como "A CHAVE ESTÁ NA LEGENDA." ou "LEIA A LEGENDA.".
-           - Entregue uma REGRA PRÁTICA DIRETA na tela que faça a pessoa querer salvar o vídeo.
-           - Exemplo de referência: "DEFINA UMA ÚNICA PRIORIDADE HOJE." ou "CORTE 80% DAS TAREFAS."
+           - Entregue uma ATITUDE PRÁTICA DIRETA na tela que o leitor possa aplicar hoje.
+           - Exemplo de referência: "DESCREVA O FATO SEM ACUSAR." ou "COLOQUE O LIMITE COM CALMA."
 
         ══════════════════════════════════════════════════════════════════════
         REGRAS INQUEBRÁVEIS DE ESCRITA:
@@ -846,7 +836,7 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         - Fale de igual para igual, como um irmão ou amigo leal que não passa a mão na cabeça.
         - FOCAR ESTRITAMENTE NO TEMA DO DIA: Extraia a aplicação prática de {detalhes_tema['nome']} sem citar nome de livro ou autor.
         - NÃO use pontos de exclamação no texto da tela.
-        - LEGENDA (2 a 4 linhas diretas): Explique em 2 linhas COMO aplicar a regra da tela na prática hoje e termine com uma pergunta rápida de 1 toque ("Qual dessas duas você faz mais?", "Sim ou não?", "Consegue aplicar hoje?") OU com: "Se quiser o guia visual completo da semana, comenta 'SABEDORIA'." NÃO use hashtags.
+        - LEGENDA (3 a 4 linhas didáticas): Explique em 1 frase POR QUE esse comportamento acontece na psicologia humana, dê 1 passo prático de como aplicar a orientação da tela hoje e termine com uma pergunta rápida de 1 toque ("Qual dessas duas você faz mais?", "Sim ou não?", "Consegue aplicar hoje?") OU com: "Se quiser o guia visual completo da semana, comenta 'SABEDORIA'." NÃO use hashtags.
 
         Responda APENAS em formato JSON válido assim:
         {{
@@ -892,10 +882,10 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
         - O arco narrativo deve ter coerencia: Slide 1 = Gancho literal acima, Slide 2 = Regra ou padrao concreto vivido na pratica (nao frase poetica), Slide 3 = Fechamento direto de acao ou criterio que da vontade de salvar
 
         EXEMPLOS DE TOM (nao copie — inspire-se):
-        - "A consistência bate o talento todos os dias."
-        - "Não espere as condições perfeitas."
-        - "Faça no escuro o que vai te destacar no claro."
-        - "Minha liberdade e fidelidade aos meus valores."
+        - "Fale do que incomoda sem atacar quem voce ama."
+        - "Limite claro evita ressentimento silencioso em casa."
+        - "Ouvir sem defender abre caminho para a solucao."
+        - "Confianca se constroi com coerencia nos pequenos dias."
 
         UNIVERSO VISUAL OBRIGATÓRIO:
         Queries em inglês de RELACIONAMENTOS HUMANOS em estética noturna/quente e cinematográfica: casal conversando de perto, mãos dadas, amigos em diálogo no café à noite, família à mesa em luz quente.
@@ -927,9 +917,9 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
 
         CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES CONECTADOS, DIRETOS E HUMANOS:
 
-        - Slide 1 (GANCHO OBRIGATÓRIO): {regra_gancho_prompt}
-        - Slide 2 (QUEBRA DE DESCULPA / VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras (ex: "Não espere as condições perfeitas.").
-        - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras que fecha a ideia e dá vontade de salvar (ex: "Faça no escuro o que vai te destacar no claro."). NÃO coloque "siga o perfil" no slide.
+        - Slide 1 (GANCHO / SITUAÇÃO REAL): {regra_gancho_prompt}
+        - Slide 2 (COMPREENSÃO + ORIENTAÇÃO): Explique em 5 a 8 palavras por que isso acontece e qual atitude prática resolve (ex: "Troque a acusação por um pedido claro.").
+        - Slide 3 (PASSO PRÁTICO / RESULTADO): Sentença firme de 5 a 9 palavras com a ação aplicável hoje e o ganho no vínculo (ex: "Ouvir com calma muda o clima da conversa."). NÃO coloque "siga o perfil" no slide.
 
         PEXELS QUERY — UM ÚNICO VÍDEO DE FUNDO LIMPO E ATMOSFÉRICO:
         Crie UMA ÚNICA query em inglês com cenário limpo (montanha, neblina, chuva, floresta, tempestade ou estrada vazia):
@@ -959,14 +949,14 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
 
         {instrucoes_copy}{instrucoes_livros}
 
-        CRIE UMA SEQUÊNCIA NARRATIVA EXATA DE 6 SLIDES seguindo a estrutura de 6 Fases de Alta Retenção:
+        CRIE UMA SEQUÊNCIA NARRATIVA EXATA DE 6 SLIDES seguindo a jornada educativa:
 
-        - Slide 1 / Fase 1 (GANCHO NOTURNO — 0-2s): Declaração ousada ou contraste que para o scroll. NÃO comece com perguntas fracas. Use afirmações que gerem choque de realidade. (entre 10 e 15 palavras)
-        - Slide 2 / Fase 2 (DIAGNÓSTICO — 2-6s): Identifique com precisão o estado emocional/mental real de quem chegou cansado em casa. Fale com "você" de forma íntima e verdadeira. (entre 10 e 15 palavras)
-        - Slide 3 / Fase 3 (A CAUSA OCULTA): Revele o mecanismo por trás do problema — a causa real que ninguém fala. (entre 10 e 15 palavras)
-        - Slide 4 / Fase 4 (PRINCÍPIO PRÁTICO DE SABEDORIA): Entregue o ensinamento bíblico, estoico ou psicológico que resolve o conflito. Esta é a fase do "UAU" — o leitor deve querer salvar o vídeo. (entre 10 e 15 palavras)
-        - Slide 5 / Fase 5 (APLICAÇÃO IMEDIATA): Frase marcante que conecta o princípio à noite do leitor — o que ele faz AGORA com essa sabedoria. (entre 10 e 15 palavras)
-        - Slide 6 / Fase 6 (FECHAMENTO NOTURNO): Sentença serena e firme para carregar antes de dormir. Sem CTA. (entre 10 e 15 palavras)
+        - Slide 1 / Fase 1 (PROBLEMA — 0-2s): Situação real e reconhecível em casal, família ou amizades que para o scroll. (entre 8 e 14 palavras)
+        - Slide 2 / Fase 2 (COMPREENSÃO — 2-6s): Mostre por que esse comportamento acontece usando psicologia/comportamento humano acessível. (entre 10 e 15 palavras)
+        - Slide 3 / Fase 3 (ORIENTAÇÃO): Ensine a mudança de postura prática que interrompe o desgaste. (entre 10 e 15 palavras)
+        - Slide 4 / Fase 4 (PASSO A PASSO — PARTE 1): Primeira atitude concreta ou frase real para aplicar na conversa ou convivência. (entre 10 e 15 palavras)
+        - Slide 5 / Fase 5 (PASSO A PASSO — PARTE 2): Segunda atitude prática de consolidação ou limite saudável (lembrando que conflito comum se resolve com diálogo, mas abuso exige proteção). (entre 10 e 15 palavras)
+        - Slide 6 / Fase 6 (RESULTADO ESPERADO): Mostre a melhoria real no vínculo com essa pequena mudança. Sem CTA na tela. (entre 10 e 15 palavras)
 
         LEGENDA:
         - Máximo 3 linhas. Complementa o ensinamento com um reflexo prático da sabedoria entregue.
@@ -995,9 +985,9 @@ def gerar_conteudo_gemini(tipo, custom_tema=None, custom_mensagem=None, modo_tex
 
         CRIE UMA SEQUÊNCIA NARRATIVA DE EXATAMENTE 3 SLIDES — tom firme, direto, humano e sem "filosofês" (PROIBIDO clichês como "a noite chegou", "mais um dia se passou", "fim do dia" ou "antes de dormir"):
 
-        - Slide 1 (GANCHO OBRIGATÓRIO): {regra_gancho_prompt}
-        - Slide 2 (VERDADE PRÁTICA): Continuação natural do Slide 1 em 5 a 8 palavras, fácil de ler em 1 segundo, ligada ao tema {detalhes_tema['nome']}.
-        - Slide 3 (FECHAMENTO DE IMPACTO): Sentença firme de 5 a 9 palavras que fecha o raciocínio para a pessoa salvar. Deixe convites (seguir ou 'SABEDORIA') apenas na legenda.
+        - Slide 1 (GANCHO / SITUAÇÃO REAL): {regra_gancho_prompt}
+        - Slide 2 (COMPREENSÃO + ORIENTAÇÃO): Explique em 5 a 8 palavras o mecanismo psicológico ou atitude prática ligada ao tema {detalhes_tema['nome']}.
+        - Slide 3 (PASSO PRÁTICO / RESULTADO): Sentença firme de 5 a 9 palavras com a mudança aplicável hoje para fortalecer o vínculo. Deixe convites (seguir ou 'SABEDORIA') apenas na legenda.
 
         PEXELS QUERY — CENÁRIO NOTURNO LIMPO E ATMOSFÉRICO:
         Crie UMA ÚNICA query em inglês escolhendo um cenário limpo e sem poluição visual:

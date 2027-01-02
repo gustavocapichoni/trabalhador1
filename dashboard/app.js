@@ -10,7 +10,6 @@ const db = firebase.firestore();
 let postsData = [];
 let metricasIG = {};
 let metricasContaIG = {};
-let metricasYT = {};
 let leadsData = [];
 let leadsCount = 0;
 let filtroAtivo = 'todos';
@@ -25,7 +24,6 @@ let chartLeadsOrigem = null;
 
 // Configurações de exibição dos gráficos
 let igMetricaAtiva = 'reach';
-let ytMetricaAtiva = 'views';
 let igZoomCount = 15;
 let ytZoomCount = 15;
 
@@ -80,15 +78,6 @@ function mudarMétricaIG(metrica, element) {
     element.classList.add('active-ig');
     const nome = NOMES_METRICAS[metrica] || metrica;
     document.getElementById('ig-chart-title').innerText = `📈 ${nome} por postagem (Instagram)`;
-    renderGraficos();
-}
-
-function mudarMétricaYT(metrica, element) {
-    ytMetricaAtiva = metrica;
-    document.querySelectorAll('#yt-metrics .mcard').forEach(c => c.classList.remove('active-yt'));
-    element.classList.add('active-yt');
-    const nome = NOMES_METRICAS[metrica] || metrica;
-    document.getElementById('yt-chart-title').innerText = `📈 ${nome} por vídeo (YouTube)`;
     renderGraficos();
 }
 
@@ -394,23 +383,6 @@ function renderMetricasIG() {
     renderTrend('trend-ig-profile_visits', trends['profile_visits']);
     renderTrend('trend-ig-follows', trends['follows']);
     renderTrend('trend-ig-avg_watch', trends['ig_reels_avg_watch_time']);
-}
-
-// ── MÉTRICAS YOUTUBE ─────────────────────────────────────
-function renderMetricasYT() {
-    let views = 0, likes = 0, comments = 0, shares = 0, minutes = 0;
-    Object.values(metricasYT).forEach(m => {
-        views += m.views || 0;
-        likes += m.likes || 0;
-        comments += m.comments || 0;
-        shares += m.shares || 0;
-        minutes += m.watch_time_minutes || m.estimated_minutes_watched || m.estimatedMinutesWatched || 0;
-    });
-    document.getElementById('yt-views').innerText = fmt(views);
-    document.getElementById('yt-likes').innerText = fmt(likes);
-    document.getElementById('yt-comments').innerText = fmt(comments);
-    document.getElementById('yt-shares').innerText = fmt(shares);
-    document.getElementById('yt-minutes').innerText = minutes > 0 ? fmt(Math.round(minutes)) + ' min' : '--';
 }
 
 // ── GRÁFICOS ─────────────────────────────────────────────
